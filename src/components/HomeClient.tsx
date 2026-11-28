@@ -22,9 +22,23 @@ import ContactModal from '@/components/ContactModal';
 import FloatingActions from '@/components/FloatingActions';
 import AiAssistant from '@/components/AiAssistant';
 import Reveal from '@/components/Reveal';
-import { Product, PRODUCTS } from '@/data/products';
+import type { Product } from '@/data/products';
+import type { Locale } from '@/i18n/config';
+import { useLocale, useProducts } from '@/i18n/I18nProvider';
+
+// İletişim formuna ön doldurulan konu başlıkları
+const TOPICS: Record<Locale, { process: string; general: string }> = {
+  tr: { process: 'İş Süreci & Proje Başlatma', general: 'Genel Danışmanlık' },
+  en: { process: 'Work process & project kickoff', general: 'General consulting' },
+  de: { process: 'Ablauf & Projektstart', general: 'Allgemeine Beratung' },
+  ru: { process: 'Процесс работы и запуск проекта', general: 'Общая консультация' },
+  ar: { process: 'آلية العمل وبدء المشروع', general: 'استشارة عامة' },
+};
 
 export default function HomeClient() {
+  const locale = useLocale();
+  const PRODUCTS = useProducts();
+  const topics = TOPICS[locale];
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [prefilledContactProduct, setPrefilledContactProduct] = useState<string>('');
@@ -85,7 +99,7 @@ export default function HomeClient() {
       </div>
 
       {/* 6. 4-Step Agile Work & Delivery Process */}
-      <Reveal><WorkProcess onOpenContact={() => handleOpenContact('İş Süreci & Proje Başlatma')} /></Reveal>
+      <Reveal><WorkProcess onOpenContact={() => handleOpenContact(topics.process)} /></Reveal>
 
       {/* 7. Interactive Scope & Cost Configurator */}
       <Reveal><ProjectCalculator 
@@ -121,7 +135,7 @@ export default function HomeClient() {
       <Reveal><Testimonials /></Reveal>
 
       <Reveal><FaqSection 
-        onOpenContact={() => handleOpenContact('Genel Danışmanlık')}
+        onOpenContact={() => handleOpenContact(topics.general)}
       /></Reveal>
 
       {/* 16. Footer & High-Conversion Banner */}

@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { PORTFOLIO } from '@/data/products';
-import { BASE, intentPath, intentsIn, type Lang } from '@/data/intent';
+import { BASE, intentPath, intentsIn, LANGS, type Lang } from '@/data/intent';
+import { getPortfolio } from '@/data/localized';
+import { localePath, type Locale } from '@/i18n/config';
+import LanguageSwitcher from '@/i18n/LanguageSwitcher';
 import { CONTACT, jsonLdString, projectPath } from '@/lib/seo';
 
-/** Alt sayfalar (projeler, blog, hizmetler) için sunucuda çizilen sade üst ve alt bölüm; tr/en/de. */
+/** Alt sayfalar (projeler, blog, hizmetler) için sunucuda çizilen sade üst ve alt bölüm; beş dil. */
 export function JsonLd({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />;
 }
@@ -21,26 +23,40 @@ const T = {
     ctaTopic: (t: string) => `Ein Projekt wie ${t} geplant?`, ctaTitle: 'Sprechen wir über Ihr Projekt',
     ctaLead: 'Schreiben oder rufen Sie uns an; wir klären den Umfang und senden Ihnen ein schriftliches Angebot.', whatsapp: 'Per WhatsApp schreiben',
     tagline: 'Websites, SaaS-Produkte und individuelle Software.', place: 'Pendik, Istanbul, Türkei', home: 'Startseite', allProjects: 'Alle Projekte', llms: 'KI-Zusammenfassung (llms.txt)' },
-} satisfies Record<Lang, unknown>;
+  ru: { nav: 'Главное меню', services: 'Услуги', projects: 'Проекты', blog: 'Блог', quote: 'Запросить предложение', crumbs: 'Навигационная цепочка',
+    ctaTopic: (t: string) => `Планируете проект, похожий на ${t}?`, ctaTitle: 'Давайте обсудим ваш проект',
+    ctaLead: 'Напишите или позвоните нам: вместе уточним объём работ, и мы пришлём вам письменное предложение.', whatsapp: 'Написать в WhatsApp',
+    tagline: 'Корпоративные сайты, SaaS-продукты и разработка ПО на заказ.', place: 'Пендик, Стамбул, Турция', home: 'Главная', allProjects: 'Все проекты', llms: 'Сводка для ИИ (llms.txt)' },
+  ar: { nav: 'القائمة الرئيسية', services: 'الخدمات', projects: 'المشاريع', blog: 'المدونة', quote: 'اطلب عرض سعر', crumbs: 'مسار الصفحة',
+    ctaTopic: (t: string) => `هل تخطط لمشروع مشابه لـ ${t}؟`, ctaTitle: 'لنتحدث عن مشروعك',
+    ctaLead: 'راسلنا أو اتصل بنا، وسنحدد معًا نطاق العمل ثم نرسل إليك عرض سعر مكتوبًا.', whatsapp: 'راسلنا عبر واتساب',
+    tagline: 'مواقع مؤسسية ومنتجات SaaS وبرمجيات مخصصة.', place: 'بنديك، إسطنبول، تركيا', home: 'الرئيسية', allProjects: 'جميع المشاريع', llms: 'ملخص للذكاء الاصطناعي (llms.txt)' },
+} satisfies Record<Locale, unknown>;
 
-export const chromeText = (lang: Lang) => T[lang];
+export const chromeText = (lang: Locale) => T[lang];
 
-export function SiteHeader({ lang = 'tr' }: { lang?: Lang }) {
+/** Hizmet sayfaları yalnız tr/en/de yazıldı; Rusça ve Arapça ziyaretçi İngilizce dizine gider. */
+const hasIntent = (l: Locale): l is Lang => (LANGS as readonly string[]).includes(l);
+const servicesHref = (l: Locale) => (hasIntent(l) ? BASE[l] : BASE.en);
+const phoneText = (l: Locale) => (l === 'tr' ? CONTACT.phoneDisplay : '+90 532 725 50 98');
+const LANG_LABEL: Record<Locale, string> = { tr: 'Dil', en: 'Language', de: 'Sprache', ru: 'Язык', ar: 'اللغة' };
+
+export function SiteHeader({ lang = 'tr' }: { lang?: Locale }) {
   const t = T[lang];
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-        <Link href="/" className="font-bold tracking-tight text-lg text-[#1D1D1F]">
+        <Link href={localePath(lang, '/')} className="font-bold tracking-tight text-lg text-[#1D1D1F]">
           YSNSOFT
         </Link>
         <nav aria-label={t.nav} className="flex items-center gap-0.5 sm:gap-2 text-sm font-medium text-[#515154]">
-          <Link href={BASE[lang]} className="px-2.5 sm:px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F]">
+          <Link href={servicesHref(lang)} className="px-2.5 sm:px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F]">
             {t.services}
           </Link>
-          <Link href="/projeler" className="px-2.5 sm:px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F]">
+          <Link href={localePath(lang, '/projeler')} className="px-2.5 sm:px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F]">
             {t.projects}
           </Link>
-          <Link href="/blog" className="hidden sm:inline px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F]">
+          <Link href={localePath(lang, '/blog')} className="hidden sm:inline px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F]">
             {t.blog}
           </Link>
           <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="apple-pill-btn px-3.5 sm:px-4 py-2 text-sm whitespace-nowrap">
@@ -52,7 +68,7 @@ export function SiteHeader({ lang = 'tr' }: { lang?: Lang }) {
   );
 }
 
-export function Breadcrumbs({ items, lang = 'tr' }: { items: { name: string; href?: string }[]; lang?: Lang }) {
+export function Breadcrumbs({ items, lang = 'tr' }: { items: { name: string; href?: string }[]; lang?: Locale }) {
   return (
     <nav aria-label={T[lang].crumbs} className="text-xs text-[#6E6E73]">
       <ol className="flex flex-wrap items-center gap-1.5">
@@ -75,7 +91,7 @@ export function Breadcrumbs({ items, lang = 'tr' }: { items: { name: string; hre
   );
 }
 
-export function ContactCta({ topic, lang = 'tr' }: { topic?: string; lang?: Lang }) {
+export function ContactCta({ topic, lang = 'tr' }: { topic?: string; lang?: Locale }) {
   const t = T[lang];
   return (
     <section className="apple-card p-6 sm:p-8 text-center">
@@ -87,10 +103,10 @@ export function ContactCta({ topic, lang = 'tr' }: { topic?: string; lang?: Lang
         <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="apple-pill-btn px-5 py-2.5 text-sm">
           {t.whatsapp}
         </a>
-        <a href={CONTACT.phoneHref} className="apple-pill-btn-secondary px-5 py-2.5 text-sm">
-          {lang === 'tr' ? CONTACT.phoneDisplay : '+90 532 725 50 98'}
+        <a href={CONTACT.phoneHref} dir="ltr" className="apple-pill-btn-secondary px-5 py-2.5 text-sm">
+          {phoneText(lang)}
         </a>
-        <a href={`mailto:${CONTACT.email}`} className="apple-pill-btn-secondary px-5 py-2.5 text-sm">
+        <a href={`mailto:${CONTACT.email}`} dir="ltr" className="apple-pill-btn-secondary px-5 py-2.5 text-sm">
           {CONTACT.email}
         </a>
       </div>
@@ -98,8 +114,11 @@ export function ContactCta({ topic, lang = 'tr' }: { topic?: string; lang?: Lang
   );
 }
 
-export function SiteFooter({ lang = 'tr' }: { lang?: Lang }) {
+export function SiteFooter({ lang = 'tr' }: { lang?: Locale }) {
   const t = T[lang];
+  const intents = hasIntent(lang)
+    ? intentsIn(lang).map((p) => ({ key: p.key, href: intentPath(lang, p.content[lang]!.slug), name: p.content[lang]!.h1 }))
+    : [];
   return (
     <footer className="mt-20 border-t border-black/[0.06] bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-3 text-sm">
@@ -109,45 +128,44 @@ export function SiteFooter({ lang = 'tr' }: { lang?: Lang }) {
             {t.tagline} {t.place}.
           </p>
           <p className="mt-3 text-[#515154]">
-            <a href={CONTACT.phoneHref} className="hover:underline">{lang === 'tr' ? CONTACT.phoneDisplay : '+90 532 725 50 98'}</a>
+            <a href={CONTACT.phoneHref} dir="ltr" className="hover:underline">{phoneText(lang)}</a>
             <br />
-            <a href={`mailto:${CONTACT.email}`} className="hover:underline">{CONTACT.email}</a>
+            <a href={`mailto:${CONTACT.email}`} dir="ltr" className="hover:underline">{CONTACT.email}</a>
           </p>
-          <div className="font-semibold text-[#1D1D1F] mt-6 mb-3">{t.services}</div>
-          <ul className="space-y-2 text-[#515154]">
-            {intentsIn(lang).map((p) => (
-              <li key={p.key}>
-                <Link href={intentPath(lang, p.content[lang]!.slug)} className="hover:text-[#1D1D1F] hover:underline">
-                  {p.content[lang]!.h1}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {intents.length > 0 && (
+            <>
+              <div className="font-semibold text-[#1D1D1F] mt-6 mb-3">{t.services}</div>
+              <ul className="space-y-2 text-[#515154]">
+                {intents.map((p) => (
+                  <li key={p.key}>
+                    <Link href={p.href} className="hover:text-[#1D1D1F] hover:underline">
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
         <div className="sm:col-span-2">
           <div className="font-semibold text-[#1D1D1F] mb-3">{t.projects}</div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[#515154]">
-            {PORTFOLIO.map((p) => (
+            {getPortfolio(lang).map((p) => (
               <li key={p.id}>
-                <Link href={projectPath(p)} className="hover:text-[#1D1D1F] hover:underline">
+                <Link href={localePath(lang, projectPath(p))} className="hover:text-[#1D1D1F] hover:underline">
                   {p.name}
                 </Link>
               </li>
             ))}
           </ul>
           <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-[#515154]">
-            <Link href="/" className="hover:underline">{t.home}</Link>
-            <Link href={BASE[lang]} className="hover:underline">{t.services}</Link>
-            <Link href="/projeler" className="hover:underline">{t.allProjects}</Link>
-            <Link href="/blog" className="hover:underline">{t.blog}</Link>
+            <Link href={localePath(lang, '/')} className="hover:underline">{t.home}</Link>
+            <Link href={servicesHref(lang)} className="hover:underline">{t.services}</Link>
+            <Link href={localePath(lang, '/projeler')} className="hover:underline">{t.allProjects}</Link>
+            <Link href={localePath(lang, '/blog')} className="hover:underline">{t.blog}</Link>
             <a href="/llms.txt" className="hover:underline">{t.llms}</a>
           </div>
-          {lang === 'tr' && (
-            <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-[#6E6E73] text-xs">
-              <Link href={BASE.en} className="hover:underline" hrefLang="en">English</Link>
-              <Link href={BASE.de} className="hover:underline" hrefLang="de">Deutsch</Link>
-            </div>
-          )}
+          <LanguageSwitcher locale={lang} variant="inline" label={LANG_LABEL[lang]} className="mt-4 text-[#6E6E73] text-xs" />
         </div>
       </div>
     </footer>

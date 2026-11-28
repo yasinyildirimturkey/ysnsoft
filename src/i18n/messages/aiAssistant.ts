@@ -1,0 +1,248 @@
+import type { Locale } from '@/i18n/config';
+
+const tr = {
+  ariaLabel: 'YSNSOFT AI Asistan',
+  orbSubtitle: 'Canlı Çözüm Asistanı',
+  headerSubtitle: 'Çözüm Mimarisi & SaaS Danışmanı',
+  greeting:
+    'Merhaba! Ben YSNSOFT Akıllı Çözüm Danışmanı. Portföyümüzdeki KGLEX (Hukuk & UYAP), HaritaPlan (3D CBS/3194 Md. 18), Panelde (Emlak SaaS) veya özel yazılım hedefleriniz hakkında size nasıl yardımcı olabilirim?',
+  now: 'Şimdi',
+  // Karşılama mesajının altındaki hazır sorular (düğme metni)
+  starters: {
+    kglex: '⚖️ KGLEX UYAP Botu',
+    hg: '🏛️ HG & Açıkel Hukuk',
+    harita: '🗺️ HaritaPlan 3194 Md. 18',
+    samatya: '🍱 Samatya Mezecisi POS',
+    panelde: '🏢 Panelde Emlak SaaS',
+    demo: '📅 Canlı Demo Randevusu',
+  },
+  // Hazır soru düğmesine basılınca asistana gönderilen soru
+  questions: {
+    kglex: 'KGLEX UYAP bot sistemi ve hukuk bürosu özellikleri nelerdir?',
+    hg: 'HG Avukatlık ve Açıkel Law çok dilli hukuk portalları ve online tahsilat özellikleri nelerdir?',
+    harita: 'HaritaPlan 3194 Madde 18 DOP hesabı nasıl çalışıyor?',
+    samatya: 'Tarihi Samatya Mezecisi QR menü ve restoran mutfak POS sipariş sistemi nasıl çalışır?',
+    panelde: 'Panelde emlak SaaS mimarisi ve multi-tenant yapısı hakkında bilgi ver.',
+  },
+  actions: {
+    quote: '📄 Teklif Al',
+    appointment: '📅 Randevu Talep Et',
+    viewKglex: '🌐 kglex.com Canlı İncele',
+    legalAppointment: '📅 Hukuk Çözüm Mimarından Randevu Al',
+    viewHarita: '🌐 haritaplan.com Canlı İncele',
+    openSimulator: '🧮 3D Simülatörü Aç',
+    viewPanelde: '🌐 panelde.com Canlı İncele',
+    architecture: '🏢 Mimari Şeması',
+    estimate: '🧮 Kapsam ve Maliyet Hesapla',
+    demo30: '📅 30 Dk Demo Randevusu Al',
+    priceCalc: '🧮 Fiyat Hesaplayıcı',
+  },
+  // Soru + yanıtta aranan (küçük harfli) anahtar sözcükler: hangi öneri düğmelerinin çıkacağını belirler
+  keywords: {
+    legal: ['kglex', 'hukuk', 'uyap'],
+    map: ['harita', 'dop', '3194'],
+    realEstate: ['panelde', 'emlak'],
+    price: ['fiyat', 'maliyet', 'bütçe'],
+  },
+  errorUnavailable: 'Asistan şu anda yanıt veremiyor. Lütfen biraz sonra tekrar deneyin.',
+  errorConnection: 'Bağlantı sırasında bir hata oluştu. Lütfen tekrar deneyiniz.',
+  thinking: 'YSNSOFT AI düşünüyor...',
+  placeholder: 'Örn: KGLEX UYAP botu ve HaritaPlan nasıl çalışır?...',
+  footerNote: 'YSNSOFT Akıllı Çözüm & Mimari Danışmanı',
+};
+
+export type Messages = typeof tr;
+
+const en: Messages = {
+  ariaLabel: 'YSNSOFT AI Assistant',
+  orbSubtitle: 'Live Solutions Assistant',
+  headerSubtitle: 'Solution Architecture & SaaS Advisor',
+  greeting:
+    'Hello! I am the YSNSOFT Smart Solutions Advisor. How can I help you with KGLEX (Law & UYAP), HaritaPlan (3D GIS / 3194 Md. 18) or Panelde (Real Estate SaaS) from our portfolio, or with your custom software goals?',
+  now: 'Now',
+  starters: {
+    kglex: '⚖️ KGLEX UYAP Bot',
+    hg: '🏛️ HG & Açıkel Law',
+    harita: '🗺️ HaritaPlan 3194 Md. 18',
+    samatya: '🍱 Samatya Mezecisi POS',
+    panelde: '🏢 Panelde Real Estate SaaS',
+    demo: '📅 Live Demo Appointment',
+  },
+  questions: {
+    kglex: 'What are the features of the KGLEX UYAP bot system and its law firm tools?',
+    hg: 'What are the features of the HG Avukatlık and Açıkel Law multilingual legal portals and their online payment collection?',
+    harita: 'How does the HaritaPlan DOP calculation under Article 18 of Law 3194 work?',
+    samatya: 'How does the Tarihi Samatya Mezecisi QR menu and restaurant kitchen POS ordering system work?',
+    panelde: 'Tell me about the Panelde real estate SaaS architecture and its multi-tenant structure.',
+  },
+  actions: {
+    quote: '📄 Get a Quote',
+    appointment: '📅 Request an Appointment',
+    viewKglex: '🌐 See kglex.com Live',
+    legalAppointment: '📅 Book a Legal Solutions Architect',
+    viewHarita: '🌐 See haritaplan.com Live',
+    openSimulator: '🧮 Open the 3D Simulator',
+    viewPanelde: '🌐 See panelde.com Live',
+    architecture: '🏢 Architecture Diagram',
+    estimate: '🧮 Estimate Scope and Cost',
+    demo30: '📅 Book a 30-Min Demo',
+    priceCalc: '🧮 Price Calculator',
+  },
+  keywords: {
+    legal: ['kglex', 'law', 'legal', 'uyap'],
+    map: ['haritaplan', 'map', 'dop', '3194', 'zoning'],
+    realEstate: ['panelde', 'real estate'],
+    price: ['price', 'pricing', 'cost', 'budget'],
+  },
+  errorUnavailable: 'The assistant cannot respond right now. Please try again shortly.',
+  errorConnection: 'A connection error occurred. Please try again.',
+  thinking: 'YSNSOFT AI is thinking...',
+  placeholder: 'e.g. How do the KGLEX UYAP bot and HaritaPlan work?...',
+  footerNote: 'YSNSOFT Smart Solutions & Architecture Advisor',
+};
+
+const de: Messages = {
+  ariaLabel: 'YSNSOFT KI-Assistent',
+  orbSubtitle: 'Live-Lösungsassistent',
+  headerSubtitle: 'Berater für Lösungsarchitektur & SaaS',
+  greeting:
+    'Guten Tag! Ich bin der intelligente Lösungsberater von YSNSOFT. Wie kann ich Ihnen zu KGLEX (Recht & UYAP), HaritaPlan (3D-GIS / 3194 Md. 18) oder Panelde (Immobilien-SaaS) aus unserem Portfolio oder zu Ihren Zielen für individuelle Software weiterhelfen?',
+  now: 'Jetzt',
+  starters: {
+    kglex: '⚖️ KGLEX UYAP-Bot',
+    hg: '🏛️ HG & Açıkel Law',
+    harita: '🗺️ HaritaPlan 3194 Md. 18',
+    samatya: '🍱 Samatya Mezecisi POS',
+    panelde: '🏢 Panelde Immobilien-SaaS',
+    demo: '📅 Live-Demo-Termin',
+  },
+  questions: {
+    kglex: 'Welche Funktionen bieten das KGLEX UYAP-Bot-System und die Werkzeuge für Anwaltskanzleien?',
+    hg: 'Welche Funktionen bieten die mehrsprachigen Rechtsportale von HG Avukatlık und Açıkel Law und deren Online-Zahlungseinzug?',
+    harita: 'Wie funktioniert die DOP-Berechnung nach Artikel 18 des Gesetzes Nr. 3194 in HaritaPlan?',
+    samatya: 'Wie funktionieren das QR-Menü und das Küchen-POS-Bestellsystem von Tarihi Samatya Mezecisi?',
+    panelde: 'Bitte informieren Sie mich über die Immobilien-SaaS-Architektur und die Multi-Tenant-Struktur von Panelde.',
+  },
+  actions: {
+    quote: '📄 Angebot anfordern',
+    appointment: '📅 Termin anfragen',
+    viewKglex: '🌐 kglex.com live ansehen',
+    legalAppointment: '📅 Termin mit dem Legal-Lösungsarchitekten',
+    viewHarita: '🌐 haritaplan.com live ansehen',
+    openSimulator: '🧮 3D-Simulator öffnen',
+    viewPanelde: '🌐 panelde.com live ansehen',
+    architecture: '🏢 Architekturschema',
+    estimate: '🧮 Umfang und Kosten berechnen',
+    demo30: '📅 30-Min.-Demo-Termin buchen',
+    priceCalc: '🧮 Preisrechner',
+  },
+  keywords: {
+    legal: ['kglex', 'recht', 'kanzlei', 'anwalt', 'uyap'],
+    map: ['haritaplan', 'karte', 'dop', '3194', 'umlegung'],
+    realEstate: ['panelde', 'immobilie'],
+    price: ['preis', 'kosten', 'budget'],
+  },
+  errorUnavailable: 'Der Assistent kann im Moment nicht antworten. Bitte versuchen Sie es in Kürze erneut.',
+  errorConnection: 'Bei der Verbindung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
+  thinking: 'YSNSOFT AI denkt nach...',
+  placeholder: 'z. B. Wie funktionieren der KGLEX UYAP-Bot und HaritaPlan?...',
+  footerNote: 'YSNSOFT – intelligenter Lösungs- & Architekturberater',
+};
+
+const ru: Messages = {
+  ariaLabel: 'ИИ-ассистент YSNSOFT',
+  orbSubtitle: 'Онлайн-ассистент по решениям',
+  headerSubtitle: 'Консультант по архитектуре решений и SaaS',
+  greeting:
+    'Здравствуйте! Я интеллектуальный консультант YSNSOFT по решениям. Чем могу помочь: рассказать о продуктах нашего портфолио — KGLEX (право и UYAP), HaritaPlan (3D-ГИС / 3194 Md. 18), Panelde (SaaS для недвижимости) — или обсудить ваши задачи по индивидуальной разработке?',
+  now: 'Сейчас',
+  starters: {
+    kglex: '⚖️ KGLEX: бот UYAP',
+    hg: '🏛️ HG & Açıkel Law',
+    harita: '🗺️ HaritaPlan 3194 Md. 18',
+    samatya: '🍱 Samatya Mezecisi POS',
+    panelde: '🏢 Panelde: SaaS для недвижимости',
+    demo: '📅 Запись на живое демо',
+  },
+  questions: {
+    kglex: 'Какие возможности у бот-системы KGLEX для UYAP и у её функций для юридических бюро?',
+    hg: 'Какие возможности у многоязычных юридических порталов HG Avukatlık и Açıkel Law и у их онлайн-приёма платежей?',
+    harita: 'Как в HaritaPlan работает расчёт DOP по статье 18 Закона № 3194?',
+    samatya: 'Как работают QR-меню и кухонная POS-система заказов Tarihi Samatya Mezecisi?',
+    panelde: 'Расскажите об архитектуре SaaS для недвижимости Panelde и её мультитенантной структуре.',
+  },
+  actions: {
+    quote: '📄 Получить предложение',
+    appointment: '📅 Запросить встречу',
+    viewKglex: '🌐 Открыть kglex.com',
+    legalAppointment: '📅 Встреча с архитектором юридических решений',
+    viewHarita: '🌐 Открыть haritaplan.com',
+    openSimulator: '🧮 Открыть 3D-симулятор',
+    viewPanelde: '🌐 Открыть panelde.com',
+    architecture: '🏢 Схема архитектуры',
+    estimate: '🧮 Рассчитать объём и стоимость',
+    demo30: '📅 Записаться на 30-минутное демо',
+    priceCalc: '🧮 Калькулятор цены',
+  },
+  keywords: {
+    legal: ['kglex', 'юрид', 'право', 'адвокат', 'uyap'],
+    map: ['haritaplan', 'карт', 'dop', '3194', 'гис'],
+    realEstate: ['panelde', 'недвижим'],
+    price: ['цен', 'стоимост', 'бюджет'],
+  },
+  errorUnavailable: 'Ассистент сейчас не может ответить. Пожалуйста, повторите попытку чуть позже.',
+  errorConnection: 'Произошла ошибка соединения. Пожалуйста, повторите попытку.',
+  thinking: 'YSNSOFT AI думает...',
+  placeholder: 'Например: как работают бот KGLEX для UYAP и HaritaPlan?...',
+  footerNote: 'YSNSOFT — интеллектуальный консультант по решениям и архитектуре',
+};
+
+const ar: Messages = {
+  ariaLabel: 'مساعد YSNSOFT بالذكاء الاصطناعي',
+  orbSubtitle: 'مساعد الحلول المباشر',
+  headerSubtitle: 'مستشار هندسة الحلول وSaaS',
+  greeting:
+    'مرحبًا! أنا مستشار الحلول الذكي في YSNSOFT. كيف يمكنني مساعدتكم بشأن منتجات محفظتنا: KGLEX (القانون وUYAP)، وHaritaPlan (نظم معلومات جغرافية ثلاثية الأبعاد / 3194 Md. 18)، وPanelde (SaaS للعقارات)، أو بشأن أهدافكم في البرمجيات الخاصة؟',
+  now: 'الآن',
+  starters: {
+    kglex: '⚖️ روبوت UYAP من KGLEX',
+    hg: '🏛️ HG & Açıkel Law',
+    harita: '🗺️ HaritaPlan 3194 Md. 18',
+    samatya: '🍱 Samatya Mezecisi POS',
+    panelde: '🏢 Panelde: SaaS للعقارات',
+    demo: '📅 موعد عرض تجريبي حي',
+  },
+  questions: {
+    kglex: 'ما مزايا نظام روبوت UYAP في KGLEX وخصائصه لمكاتب المحاماة؟',
+    hg: 'ما مزايا البوابات القانونية متعددة اللغات لـ HG Avukatlık و Açıkel Law وخاصية التحصيل عبر الإنترنت فيها؟',
+    harita: 'كيف يعمل حساب DOP وفق المادة 18 من القانون رقم 3194 في HaritaPlan؟',
+    samatya: 'كيف يعمل نظام قائمة QR ونظام طلبات نقاط البيع لمطبخ المطعم في Tarihi Samatya Mezecisi؟',
+    panelde: 'أعطني معلومات عن بنية SaaS العقارية في Panelde وهيكلها متعدد المستأجرين.',
+  },
+  actions: {
+    quote: '📄 اطلب عرض سعر',
+    appointment: '📅 اطلب موعدًا',
+    viewKglex: '🌐 تصفّح kglex.com مباشرة',
+    legalAppointment: '📅 احجز موعدًا مع مهندس الحلول القانونية',
+    viewHarita: '🌐 تصفّح haritaplan.com مباشرة',
+    openSimulator: '🧮 افتح المحاكي ثلاثي الأبعاد',
+    viewPanelde: '🌐 تصفّح panelde.com مباشرة',
+    architecture: '🏢 مخطط البنية',
+    estimate: '🧮 احسب النطاق والتكلفة',
+    demo30: '📅 احجز عرضًا تجريبيًا لمدة 30 دقيقة',
+    priceCalc: '🧮 حاسبة الأسعار',
+  },
+  keywords: {
+    legal: ['kglex', 'قانون', 'محاما', 'uyap'],
+    map: ['haritaplan', 'خرائط', 'خريطة', 'dop', '3194'],
+    realEstate: ['panelde', 'عقار'],
+    price: ['سعر', 'أسعار', 'تكلفة', 'ميزانية'],
+  },
+  errorUnavailable: 'يتعذّر على المساعد الرد حاليًا. يُرجى المحاولة مرة أخرى بعد قليل.',
+  errorConnection: 'حدث خطأ أثناء الاتصال. يُرجى المحاولة مرة أخرى.',
+  thinking: 'YSNSOFT AI يفكّر...',
+  placeholder: 'مثال: كيف يعمل روبوت UYAP في KGLEX وHaritaPlan؟...',
+  footerNote: 'YSNSOFT — مستشار الحلول الذكية والبنية',
+};
+
+export const aiAssistant: Record<Locale, Messages> = { tr, en, de, ru, ar };

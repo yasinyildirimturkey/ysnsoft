@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { PRODUCTS, Product } from '@/data/products';
+import { Product } from '@/data/products';
+import { useT, useLocale, useProducts } from '@/i18n/I18nProvider';
+import { fmt } from '@/i18n/format';
 import { 
   Globe, 
   ExternalLink, 
@@ -28,9 +30,12 @@ import {
 } from 'lucide-react';
 
 export default function LiveSiteShowcase() {
+  const t = useT('liveSiteShowcase');
+  const locale = useLocale();
+  const products = useProducts();
   // Örnek kurulumlar (isDemo) gerçek müşteri sitesi olmadığı için bu bölümde gösterilmez.
-  const [allProducts, setAllProducts] = useState<Product[]>(() => PRODUCTS.filter(p => !p.isDemo));
-  const [selectedProduct, setSelectedProduct] = useState<Product>(PRODUCTS[0]);
+  const [allProducts, setAllProducts] = useState<Product[]>(() => products.filter(p => !p.isDemo));
+  const [selectedProduct, setSelectedProduct] = useState<Product>(products[0]);
   const [deviceView, setDeviceView] = useState<'desktop' | 'mobile'>('desktop');
   const [viewMode, setViewMode] = useState<'interactive' | 'proxy'>('interactive');
   const [iframeKey, setIframeKey] = useState(0);
@@ -41,9 +46,11 @@ export default function LiveSiteShowcase() {
       .then(json => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
           const mapped: Product[] = json.data.map((s: any) => {
-            const existing = PRODUCTS.find(p => p.displayDomain === s.domain || p.id === s.id);
+            const existing = products.find(p => p.displayDomain === s.domain || p.id === s.id);
             if (existing) {
-              return { ...existing, ...s, displayDomain: s.domain };
+              const merged = { ...existing, ...s, displayDomain: s.domain };
+              // Panel kaydındaki metinler Türkçedir; diğer dillerde çevrilmiş ürün metinleri korunur
+              return locale === 'tr' ? merged : { ...merged, name: existing.name, tagline: existing.tagline, features: existing.features };
             }
             return {
               id: s.id,
@@ -51,7 +58,7 @@ export default function LiveSiteShowcase() {
               tagline: s.tagline || s.name,
               category: 'saas' as any,
               categoryLabel: s.category || 'Web & SaaS',
-              badge: s.status === 'active' ? 'Canlıda Yayında' : 'Geliştiriliyor',
+              badge: s.status === 'active' ? t.badgeLive : t.badgeDev,
               shortDesc: s.description || s.tagline,
               longDesc: s.description || s.tagline,
               metrics: [],
@@ -64,7 +71,7 @@ export default function LiveSiteShowcase() {
             };
           });
           // Panelde kayıtlı olmayan portföy projeleri de vitrinde kalsın
-          const missing = PRODUCTS.filter(p => !p.isDemo && !mapped.some(m => m.id === p.id || m.displayDomain === p.displayDomain));
+          const missing = products.filter(p => !p.isDemo && !mapped.some(m => m.id === p.id || m.displayDomain === p.displayDomain));
           setAllProducts([...mapped, ...missing]);
         }
       })
@@ -91,14 +98,14 @@ export default function LiveSiteShowcase() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="section-eyebrow">
             <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Canlı Web Siteleri & Sistem İstasyonu</span>
+            <span>{t.eyebrow}</span>
           </div>
           <h2 className="section-title">
-            Gerçek domainler, <br />
-            <span>canlıda çalışan web sitelerimiz.</span>
+            {t.titleA} <br />
+            <span>{t.titleB}</span>
           </h2>
           <p className="section-lead">
-            Aşağıdaki cihaz konsolundan istediğiniz projemizi seçin; tarayıcıda canlı olarak inceleyin veya tek tıkla doğrudan resmi adresine gidin.
+            {t.lead}
           </p>
 
           {/* Product Selectors */}
@@ -135,14 +142,14 @@ export default function LiveSiteShowcase() {
                 <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
                 
                 {/* URL Bar */}
-                <div className="ml-2 flex items-center gap-1.5 px-3 py-1 bg-white rounded-lg border border-black/[0.06] text-xs font-mono text-[#1D1D1F] shadow-2xs">
+                <div dir="ltr" className="ms-2 flex items-center gap-1.5 px-3 py-1 bg-white rounded-lg border border-black/[0.06] text-xs font-mono text-[#1D1D1F] shadow-2xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
                   <span className="font-semibold">{selectedProduct.liveUrl}</span>
                 </div>
 
                 <button
                   onClick={handleRefresh}
-                  title="Yeniden Yükle"
+                  title={t.reload}
                   className="p-1.5 hover:bg-white rounded-lg text-gray-500 hover:text-black transition-colors"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -160,7 +167,7 @@ export default function LiveSiteShowcase() {
                     }`}
                   >
                     <Sparkles className="w-3 h-3" />
-                    <span>İnteraktif Konsol</span>
+                    <span>{t.modeInteractive}</span>
                   </button>
                   <button
                     onClick={() => setViewMode('proxy')}
@@ -168,7 +175,7 @@ export default function LiveSiteShowcase() {
                       viewMode === 'proxy' ? 'bg-[#0071E3] text-white shadow-2xs' : 'text-[#6E6E73]'
                     }`}
                   >
-                    Canlı Site (Web)
+                    {t.modeLive}
                   </button>
                 </div>
 
@@ -176,7 +183,7 @@ export default function LiveSiteShowcase() {
                 <div className="flex items-center bg-white p-1 rounded-lg border border-black/[0.06]">
                   <button
                     onClick={() => setDeviceView('desktop')}
-                    title="Masaüstü Görünümü"
+                    title={t.desktopView}
                     className={`p-1.5 rounded-md transition-all ${
                       deviceView === 'desktop' ? 'bg-[#0071E3] text-white' : 'text-[#6E6E73]'
                     }`}
@@ -185,7 +192,7 @@ export default function LiveSiteShowcase() {
                   </button>
                   <button
                     onClick={() => setDeviceView('mobile')}
-                    title="Mobil Görünümü"
+                    title={t.mobileView}
                     className={`p-1.5 rounded-md transition-all ${
                       deviceView === 'mobile' ? 'bg-[#0071E3] text-white' : 'text-[#6E6E73]'
                     }`}
@@ -200,7 +207,7 @@ export default function LiveSiteShowcase() {
                   rel="noopener noreferrer"
                   className="apple-pill-btn px-4 py-1.5 text-xs font-semibold flex items-center gap-1.5 shadow-xs whitespace-nowrap"
                 >
-                  <span>Yeni Sekmede Aç</span>
+                  <span>{t.openNewTab}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -217,15 +224,15 @@ export default function LiveSiteShowcase() {
                     <div className="absolute top-2 left-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-black/[0.06] shadow-xs flex items-center justify-between text-[11px] text-[#515154] z-10">
                       <div className="flex items-center gap-1.5 truncate">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#0071E3] shrink-0" />
-                        <span className="truncate">Same-Origin & CSP Korumalı Canlı Görünüm</span>
+                        <span className="truncate">{t.secureNotice}</span>
                       </div>
                       <a
                         href={selectedProduct.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0071E3] font-semibold hover:underline flex items-center gap-0.5 shrink-0 ml-2"
+                        className="text-[#0071E3] font-semibold hover:underline flex items-center gap-0.5 shrink-0 ms-2"
                       >
-                        <span>Yeni Sekmede Aç</span>
+                        <span>{t.openNewTab}</span>
                         <ExternalLink className="w-2.5 h-2.5" />
                       </a>
                     </div>
@@ -242,8 +249,8 @@ export default function LiveSiteShowcase() {
                     <div className="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-xl border border-black/[0.08] shadow-lg flex items-center justify-between z-20">
                       <div className="flex items-center gap-2 text-xs">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="font-semibold text-[#1D1D1F]">Canlı Görünüm Aktif:</span>
-                        <span className="text-[#515154] font-mono">{selectedProduct.displayDomain}</span>
+                        <span className="font-semibold text-[#1D1D1F]">{t.liveActive}</span>
+                        <span dir="ltr" className="text-[#515154] font-mono">{selectedProduct.displayDomain}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
@@ -251,7 +258,7 @@ export default function LiveSiteShowcase() {
                           onClick={() => setViewMode('interactive')}
                           className="px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0071E3] text-xs font-semibold transition-colors"
                         >
-                          İnteraktif Konsola Geç
+                          {t.switchInteractive}
                         </button>
                         <a
                           href={selectedProduct.liveUrl}
@@ -259,7 +266,7 @@ export default function LiveSiteShowcase() {
                           rel="noopener noreferrer"
                           className="px-3 py-1 rounded-lg bg-[#1D1D1F] hover:bg-black text-white text-xs font-semibold flex items-center gap-1 transition-colors"
                         >
-                          <span>Siteye Git</span>
+                          <span>{t.goToSite}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
@@ -294,7 +301,7 @@ export default function LiveSiteShowcase() {
                               activeTab === 'dashboard' ? 'bg-white text-blue-600 shadow-2xs' : 'text-[#6E6E73]'
                             }`}
                           >
-                            Canlı Arayüz
+                            {t.tabDashboard}
                           </button>
                           <button
                             onClick={() => setActiveTab('modules')}
@@ -302,7 +309,7 @@ export default function LiveSiteShowcase() {
                               activeTab === 'modules' ? 'bg-white text-blue-600 shadow-2xs' : 'text-[#6E6E73]'
                             }`}
                           >
-                            Modül Detayı
+                            {t.tabModules}
                           </button>
                         </div>
                       </div>
@@ -315,10 +322,10 @@ export default function LiveSiteShowcase() {
                             <div className="p-4 bg-white rounded-2xl border border-gray-200/80 shadow-2xs space-y-3">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-bold text-[#1D1D1F] flex items-center gap-1.5">
-                                  <Scale className="w-4 h-4 text-blue-600" /> UYAP Otonom Dava & İcra Sorgu Konsolu
+                                  <Scale className="w-4 h-4 text-blue-600" /> {t.uyap.title}
                                 </span>
                                 <span className="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
-                                  Robot Aktif (0.33.45)
+                                  {t.uyap.robotActive}
                                 </span>
                               </div>
 
@@ -327,30 +334,30 @@ export default function LiveSiteShowcase() {
                                   type="text"
                                   value={simUyapQuery}
                                   onChange={e => setSimUyapQuery(e.target.value)}
-                                  placeholder="Dosya No / Esas No Giriniz..."
+                                  placeholder={t.uyap.placeholder}
                                   className="flex-1 px-3 py-2 text-xs bg-[#F5F5F7] rounded-xl border border-gray-200 font-mono"
                                 />
                                 <button
                                   type="button"
-                                  onClick={() => alert(`${simUyapQuery} için UYAP safahat kaydı getirildi: Tensip zaptı hazırlandı, mazeret onaylandı.`)}
+                                  onClick={() => alert(fmt(t.uyap.alert, { query: simUyapQuery }))}
                                   className="px-4 py-2 bg-[#0071E3] hover:bg-blue-600 text-white rounded-xl text-xs font-semibold"
                                 >
-                                  UYAP Sorgula
+                                  {t.uyap.button}
                                 </button>
                               </div>
 
                               <div className="grid grid-cols-3 gap-2 pt-2 text-[11px]">
                                 <div className="p-2 bg-[#F5F5F7] rounded-xl">
-                                  <span className="text-gray-500 block">Mahkeme:</span>
-                                  <strong className="text-[#1D1D1F]">İstanbul 14. Asliye Ticaret</strong>
+                                  <span className="text-gray-500 block">{t.uyap.courtLabel}</span>
+                                  <strong className="text-[#1D1D1F]">{t.uyap.courtValue}</strong>
                                 </div>
                                 <div className="p-2 bg-[#F5F5F7] rounded-xl">
-                                  <span className="text-gray-500 block">Son Safahat:</span>
-                                  <strong className="text-emerald-700">Tensip Zaptı Düzenlendi</strong>
+                                  <span className="text-gray-500 block">{t.uyap.lastStageLabel}</span>
+                                  <strong className="text-emerald-700">{t.uyap.lastStageValue}</strong>
                                 </div>
                                 <div className="p-2 bg-[#F5F5F7] rounded-xl">
-                                  <span className="text-gray-500 block">Duruşma:</span>
-                                  <strong className="text-blue-700">18 Kasım 2026 10:30</strong>
+                                  <span className="text-gray-500 block">{t.uyap.hearingLabel}</span>
+                                  <strong className="text-blue-700">{t.uyap.hearingValue}</strong>
                                 </div>
                               </div>
                             </div>
@@ -361,16 +368,16 @@ export default function LiveSiteShowcase() {
                             <div className="p-4 bg-white rounded-2xl border border-gray-200/80 shadow-2xs space-y-3">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-bold text-[#1D1D1F] flex items-center gap-1.5">
-                                  <Compass className="w-4 h-4 text-emerald-600" /> 3194 Sayılı İmar Kanunu Md. 18 DOP Hesap Motoru
+                                  <Compass className="w-4 h-4 text-emerald-600" /> {t.dop.title}
                                 </span>
                                 <span className="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
-                                  DOP: %{(simDopRatio * 100).toFixed(2)} (Yasal Sınır İçinde)
+                                  {fmt(t.dop.badge, { pct: (simDopRatio * 100).toFixed(2) })}
                                 </span>
                               </div>
 
                               <div className="space-y-1">
                                 <div className="flex items-center justify-between text-xs text-gray-600">
-                                  <span>DOP Terk Oranı Kaydırıcısı:</span>
+                                  <span>{t.dop.slider}</span>
                                   <span className="font-mono font-bold text-emerald-700">{(simDopRatio * 100).toFixed(2)}%</span>
                                 </div>
                                 <input
@@ -386,15 +393,15 @@ export default function LiveSiteShowcase() {
 
                               <div className="grid grid-cols-3 gap-2 pt-1 text-[11px]">
                                 <div className="p-2 bg-[#F5F5F7] rounded-xl">
-                                  <span className="text-gray-500 block">Kadastro Alanı:</span>
-                                  <strong className="text-[#1D1D1F]">124.500 m²</strong>
+                                  <span className="text-gray-500 block">{t.dop.cadastralLabel}</span>
+                                  <strong className="text-[#1D1D1F]">{t.dop.cadastralValue}</strong>
                                 </div>
                                 <div className="p-2 bg-[#F5F5F7] rounded-xl">
-                                  <span className="text-gray-500 block">Kamuya Terk:</span>
+                                  <span className="text-gray-500 block">{t.dop.publicLabel}</span>
                                   <strong className="text-emerald-700">{Math.round(124500 * simDopRatio)} m²</strong>
                                 </div>
                                 <div className="p-2 bg-[#F5F5F7] rounded-xl">
-                                  <span className="text-gray-500 block">Net İmar Parseli:</span>
+                                  <span className="text-gray-500 block">{t.dop.netLabel}</span>
                                   <strong className="text-blue-700">{Math.round(124500 * (1 - simDopRatio))} m²</strong>
                                 </div>
                               </div>
@@ -406,7 +413,7 @@ export default function LiveSiteShowcase() {
                             <div className="p-4 bg-white rounded-2xl border border-gray-200/80 shadow-2xs space-y-3">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-bold text-[#1D1D1F] flex items-center gap-1.5">
-                                  <Building className="w-4 h-4 text-blue-600" /> Çok Dilli Uluslararası Hukuk Portalı
+                                  <Building className="w-4 h-4 text-blue-600" /> {t.portal.title}
                                 </span>
                                 <div className="flex items-center gap-1 bg-gray-100 p-0.5 rounded-lg text-[11px] font-bold">
                                   {(['TR', 'EN', 'DE'] as const).map(l => (
@@ -423,14 +430,10 @@ export default function LiveSiteShowcase() {
 
                               <div className="p-3 bg-[#F5F5F7] rounded-xl text-xs space-y-2">
                                 <div className="font-semibold text-[#1D1D1F]">
-                                  {simLang === 'TR' && 'Uluslararası Ticaret, Şirketler Hukuku & Tahkim'}
-                                  {simLang === 'EN' && 'International Commercial Law, Corporate & Arbitration'}
-                                  {simLang === 'DE' && 'Internationales Wirtschaftsrecht, Unternehmen & Schiedsverfahren'}
+                                  {t.portal.samples[simLang].title}
                                 </div>
                                 <p className="text-[11px] text-gray-600">
-                                  {simLang === 'TR' && 'Müvekkillerimiz için online dosya takibi, randevu alma ve güvenli sanal POS ödeme entegrasyonu.'}
-                                  {simLang === 'EN' && 'Online case tracking, consultation scheduling and secure payment infrastructure for clients.'}
-                                  {simLang === 'DE' && 'Online-Fallverfolgung, Terminvereinbarung und sichere Zahlungsinfrastruktur für Mandanten.'}
+                                  {t.portal.samples[simLang].desc}
                                 </p>
                               </div>
                             </div>
@@ -444,7 +447,7 @@ export default function LiveSiteShowcase() {
                                   <Cpu className="w-4 h-4 text-purple-600" /> {selectedProduct.categoryLabel}
                                 </span>
                                 <span className="text-[11px] bg-purple-100 text-purple-800 font-bold px-2 py-0.5 rounded-full">
-                                  Canlıda Yayında
+                                  {t.badgeLive}
                                 </span>
                               </div>
                               <p className="text-xs text-gray-700 leading-relaxed">
@@ -469,7 +472,7 @@ export default function LiveSiteShowcase() {
                         <div className="space-y-3 animate-in fade-in text-xs">
                           <div className="p-3.5 bg-white rounded-2xl border border-gray-200/80 space-y-2">
                             <h4 className="font-bold text-[#1D1D1F] flex items-center gap-1.5">
-                              <Zap className="w-4 h-4 text-amber-500" /> Mimari Katmanlar ve Çekirdek Servisler
+                              <Zap className="w-4 h-4 text-amber-500" /> {t.modulesTitle}
                             </h4>
                             <p className="text-gray-600 text-[11px]">
                               {selectedProduct.longDesc}
@@ -489,7 +492,7 @@ export default function LiveSiteShowcase() {
 
                     {/* Bottom Status Bar */}
                     <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                      <span className="text-xs font-mono text-[#6E6E73] flex items-center gap-1.5">
+                      <span dir="ltr" className="text-xs font-mono text-[#6E6E73] flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
                         Domain: https://{selectedProduct.displayDomain}
                       </span>
@@ -499,7 +502,7 @@ export default function LiveSiteShowcase() {
                         rel="noopener noreferrer"
                         className="apple-pill-btn px-4 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-xs"
                       >
-                        <span>Resmi Canlı Siteye Git</span>
+                        <span>{t.goOfficial}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -519,7 +522,7 @@ export default function LiveSiteShowcase() {
                       rel="noopener noreferrer"
                       className="apple-pill-btn px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap"
                     >
-                      Siteye Git ({selectedProduct.displayDomain}) ↗
+                      {fmt(t.goToSiteDomain, { domain: selectedProduct.displayDomain })}
                     </a>
                   </div>
                 </div>

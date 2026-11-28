@@ -18,23 +18,31 @@ import {
   Camera,
   ShoppingBag
 } from 'lucide-react';
+import { useT, useLocale } from '@/i18n/I18nProvider';
+import { LOCALE_TAGS } from '@/i18n/config';
+import { fmt } from '@/i18n/format';
 
 export default function InteractiveSandbox() {
+  const t = useT('interactiveSandbox');
+  const locale = useLocale();
+  const numberTag = LOCALE_TAGS[locale];
   const [activeTab, setActiveTab] = useState<'kglex' | 'harita' | 'hg' | 'flamant'>('kglex');
   const [deviceMode, setDeviceMode] = useState<'desktop' | 'mobile'>('desktop');
 
   // KGLEX UYAP Robot Simulator State
-  const [uyapCases, setUyapCases] = useState([
-    { no: '2026/418 Esas', court: 'İstanbul 4. Asliye Ticaret', client: 'Arı Lojistik A.Ş.', status: 'Duruşma 14.11.2026', uyapSynced: true },
-    { no: '2026/892 İcra', court: 'Bakırköy 2. İcra Dairesi', client: 'Bora Teknoloji Ltd.', status: 'Haciz Emri Tebliğ Edildi', uyapSynced: true },
-    { no: '2026/105 Esas', court: 'Çağlayan 11. İş Mahkemesi', client: 'Selin Aksoy', status: 'Bilirkişi Raporu Geldi', uyapSynced: true }
-  ]);
+  // Robotun eklediği dosyalar; hazır örnek dosyalar etkin dilde t.kglex.cases içinden gelir
+  const [addedCases, setAddedCases] = useState<{ no: string; client: string }[]>([]);
+  const uyapCases = [
+    ...addedCases.map(c => ({ no: c.no, court: t.kglex.newCourt, client: c.client, status: t.kglex.newStatus })),
+    ...t.kglex.cases
+  ];
   const [newCaseNo, setNewCaseNo] = useState('');
   const [newClient, setNewClient] = useState('');
   const [robotScanning, setRobotScanning] = useState(false);
 
   // HG & Açıkel Law Simulator State
-  const [hgLang, setHgLang] = useState<'TR' | 'EN' | 'DE'>('TR');
+  // Portal demosu TR/EN/DE sunar; başlangıç dili site diline uyar (ru/ar için TR)
+  const [hgLang, setHgLang] = useState<'TR' | 'EN' | 'DE'>(locale === 'en' ? 'EN' : locale === 'de' ? 'DE' : 'TR');
   const [hgFeeBase, setHgFeeBase] = useState<number>(45000);
   const [hgFeeCurrency, setHgFeeCurrency] = useState<'TRY' | 'USD' | 'EUR'>('TRY');
 
@@ -45,9 +53,9 @@ export default function InteractiveSandbox() {
 
     setTimeout(() => {
       setRobotScanning(false);
-      setUyapCases([
-        { no: newCaseNo, court: 'Ankara 8. Fikri Sınai Mahkemesi', client: newClient, status: 'UYAP Robotu Tarafından Çekildi', uyapSynced: true },
-        ...uyapCases
+      setAddedCases([
+        { no: newCaseNo, client: newClient },
+        ...addedCases
       ]);
       setNewCaseNo('');
       setNewClient('');
@@ -78,33 +86,11 @@ export default function InteractiveSandbox() {
 
   // Flamantyou AI Cilt Analizi State
   const [skinType, setSkinType] = useState<'karma' | 'kuru' | 'yagli'>('karma');
-  const [skinReport, setSkinReport] = useState<{ hydration: string; barrier: string; recipe: string[] }>({
-    hydration: '%78 İdeal Nem',
-    barrier: '%85 Sağlıklı Bariyer',
-    recipe: ['Hyalüronik Asit B5 Serum', 'Centella Yatıştırıcı Tonik', 'Mineral Filtreli Güneş Kremi']
-  });
+  // Rapor metni etkin dilde t.flamant.reports içinden, seçili cilt tipine göre gelir
+  const skinReport: { hydration: string; barrier: string; recipe: string[] } = t.flamant.reports[skinType];
 
   const handleAnalyzeSkin = (type: 'karma' | 'kuru' | 'yagli') => {
     setSkinType(type);
-    if (type === 'kuru') {
-      setSkinReport({
-        hydration: '%42 Düşük Nem (Destek Gerekli)',
-        barrier: '%60 Hassaslaşmış Bariyer',
-        recipe: ['Seramid Yoğun Nemlendirici Krem', 'Skualen Besleyici Yağ', 'Nazik Köpük Temizleyici']
-      });
-    } else if (type === 'yagli') {
-      setSkinReport({
-        hydration: '%68 Dengeli Nem',
-        barrier: '%72 Sebum Fazlalığı',
-        recipe: ['Niasinamid %10 + Çinko Serum', 'Salisilik Asit Gözenek Toniği', 'Su Bazlı Jel Nemlendirici']
-      });
-    } else {
-      setSkinReport({
-        hydration: '%78 İdeal Nem',
-        barrier: '%85 Sağlıklı Bariyer',
-        recipe: ['Hyalüronik Asit B5 Serum', 'Centella Yatıştırıcı Tonik', 'Mineral Filtreli Güneş Kremi']
-      });
-    }
   };
 
   return (
@@ -115,14 +101,14 @@ export default function InteractiveSandbox() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="section-eyebrow">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Gerçek Ürün Simülatörü</span>
+            <span>{t.eyebrow}</span>
           </div>
           <h2 className="section-title">
-            Ürünlerimizi şimdi <br />
-            <span>canlı olarak test edin.</span>
+            {t.titleA} <br />
+            <span>{t.titleB}</span>
           </h2>
           <p className="section-lead">
-            KGLEX UYAP robotu, HaritaPlan DOP hesap motoru ve Flamantyou AI cilt analizi laboratuvarı burada. İstediğiniz modülü seçip canlı kod üzerinde deneyin.
+            {t.lead}
           </p>
 
           {/* Selector Tabs */}
@@ -134,7 +120,7 @@ export default function InteractiveSandbox() {
                   activeTab === 'kglex' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#515154] hover:text-[#1D1D1F]'
                 }`}
               >
-                KGLEX UYAP Robotu
+                {t.tabs.kglex}
               </button>
               <button
                 onClick={() => setActiveTab('harita')}
@@ -142,7 +128,7 @@ export default function InteractiveSandbox() {
                   activeTab === 'harita' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#515154] hover:text-[#1D1D1F]'
                 }`}
               >
-                HaritaPlan 3194 Md. 18
+                {t.tabs.harita}
               </button>
               <button
                 onClick={() => setActiveTab('hg')}
@@ -150,7 +136,7 @@ export default function InteractiveSandbox() {
                   activeTab === 'hg' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#515154] hover:text-[#1D1D1F]'
                 }`}
               >
-                HG & Açıkel Hukuk
+                {t.tabs.hg}
               </button>
               <button
                 onClick={() => setActiveTab('flamant')}
@@ -158,21 +144,21 @@ export default function InteractiveSandbox() {
                   activeTab === 'flamant' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#515154] hover:text-[#1D1D1F]'
                 }`}
               >
-                Flamantyou AI Cilt Analizi
+                {t.tabs.flamant}
               </button>
             </div>
 
             <div className="hidden sm:flex items-center gap-1 bg-[#F5F5F7] p-1 rounded-xl">
               <button
                 onClick={() => setDeviceMode('desktop')}
-                title="Masaüstü"
+                title={t.desktop}
                 className={`p-2 rounded-lg transition-all ${deviceMode === 'desktop' ? 'bg-white text-[#0071E3] shadow-xs' : 'text-[#6E6E73]'}`}
               >
                 <Monitor className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setDeviceMode('mobile')}
-                title="Mobil"
+                title={t.mobile}
                 className={`p-2 rounded-lg transition-all ${deviceMode === 'mobile' ? 'bg-white text-[#0071E3] shadow-xs' : 'text-[#6E6E73]'}`}
               >
                 <Smartphone className="w-4 h-4" />
@@ -191,15 +177,17 @@ export default function InteractiveSandbox() {
                 <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
                 <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
                 <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                <span className="ml-2 text-xs font-medium text-[#6E6E73]">
-                  {activeTab === 'kglex' && 'kglex-uyap-robot.live.ysnsoft.com'}
-                  {activeTab === 'harita' && 'haritaplan-geoplan.live.ysnsoft.com'}
-                  {activeTab === 'flamant' && 'flamantyou-ai-skin.live.ysnsoft.com'}
+                <span className="ms-2 text-xs font-medium text-[#6E6E73]">
+                  <span dir="ltr">
+                    {activeTab === 'kglex' && 'kglex-uyap-robot.live.ysnsoft.com'}
+                    {activeTab === 'harita' && 'haritaplan-geoplan.live.ysnsoft.com'}
+                    {activeTab === 'flamant' && 'flamantyou-ai-skin.live.ysnsoft.com'}
+                  </span>
                 </span>
               </div>
               <div className="flex items-center gap-2 text-xs text-[#10B981] font-medium">
                 <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-                <span>Canlı Motor Aktif</span>
+                <span>{t.liveEngine}</span>
               </div>
             </div>
 
@@ -210,12 +198,12 @@ export default function InteractiveSandbox() {
                   <div>
                     <h5 className="text-base font-semibold text-[#1D1D1F] flex items-center gap-2">
                       <Scale className="w-4 h-4 text-[#0071E3]" />
-                      <span>KGLEX Otonom UYAP Taraması & Dava Takip Masası</span>
+                      <span>{t.kglex.title}</span>
                     </h5>
-                    <p className="text-xs text-[#6E6E73]">Arka plan Python botu UYAP portallarına bağlanıp yeni evrakları otomatik listeler.</p>
+                    <p className="text-xs text-[#6E6E73]">{t.kglex.desc}</p>
                   </div>
                   <span className="text-xs font-semibold text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded-full">
-                    UYAP v4.8 Uyumlu
+                    {t.kglex.badge}
                   </span>
                 </div>
 
@@ -223,14 +211,14 @@ export default function InteractiveSandbox() {
                 <form onSubmit={handleScanUyap} className="bg-[#F5F5F7] p-4 rounded-xl border border-black/[0.05] mb-6 flex flex-col sm:flex-row items-center gap-2.5">
                   <input
                     type="text"
-                    placeholder="Dosya No (örn: 2026/784 Esas)"
+                    placeholder={t.kglex.caseNoPlaceholder}
                     value={newCaseNo}
                     onChange={e => setNewCaseNo(e.target.value)}
                     className="w-full sm:w-1/3 px-3 py-2 text-xs bg-white rounded-lg border border-black/[0.08] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
                   />
                   <input
                     type="text"
-                    placeholder="Müvekkil Adı (örn: Kaya İnşaat A.Ş.)"
+                    placeholder={t.kglex.clientPlaceholder}
                     value={newClient}
                     onChange={e => setNewClient(e.target.value)}
                     className="w-full sm:flex-1 px-3 py-2 text-xs bg-white rounded-lg border border-black/[0.08] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
@@ -241,7 +229,7 @@ export default function InteractiveSandbox() {
                     className="w-full sm:w-auto apple-pill-btn px-5 py-2 text-xs font-medium flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50"
                   >
                     <Search className="w-3.5 h-3.5" />
-                    <span>{robotScanning ? 'UYAP Taranıyor...' : 'Robotu Tetikle'}</span>
+                    <span>{robotScanning ? t.kglex.scanning : t.kglex.trigger}</span>
                   </button>
                 </form>
 
@@ -254,12 +242,12 @@ export default function InteractiveSandbox() {
                           <span>{c.no}</span>
                           <span className="text-[11px] text-[#6E6E73] font-normal">({c.court})</span>
                         </div>
-                        <span className="text-[#515154] mt-0.5 block">Müvekkil: {c.client}</span>
+                        <span className="text-[#515154] mt-0.5 block">{fmt(t.kglex.client, { name: c.client })}</span>
                       </div>
-                      <div className="text-right">
+                      <div className="text-end">
                         <span className="text-[#0071E3] font-semibold block">{c.status}</span>
                         <span className="text-[11px] text-[#10B981] flex items-center gap-1 justify-end mt-0.5">
-                          <CheckCircle2 className="w-3 h-3" /> UYAP Eşitlendi
+                          <CheckCircle2 className="w-3 h-3" /> {t.kglex.synced}
                         </span>
                       </div>
                     </div>
@@ -275,18 +263,18 @@ export default function InteractiveSandbox() {
                   <div>
                     <h5 className="text-base font-semibold text-[#1D1D1F] flex items-center gap-2">
                       <Compass className="w-4 h-4 text-[#10B981]" />
-                      <span>HaritaPlan 3194 Sayılı Kanun Madde 18 & DOP Hesap Motoru</span>
+                      <span>{t.harita.title}</span>
                     </h5>
-                    <p className="text-xs text-[#6E6E73]">Düzenleme Ortaklık Payı, ifraz/tevhid ve resmi dağıtım cetveli üretimi.</p>
+                    <p className="text-xs text-[#6E6E73]">{t.harita.desc}</p>
                   </div>
                   <span className="text-xs font-semibold text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded-full">
-                    HKMO 2026 Tarifesi
+                    {t.harita.badge}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                   <div>
-                    <label className="text-xs font-medium text-[#1D1D1F] block mb-1">Ada Numarası</label>
+                    <label className="text-xs font-medium text-[#1D1D1F] block mb-1">{t.harita.ada}</label>
                     <input
                       type="text"
                       value={ada}
@@ -295,7 +283,7 @@ export default function InteractiveSandbox() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-[#1D1D1F] block mb-1">Parsel Numarası</label>
+                    <label className="text-xs font-medium text-[#1D1D1F] block mb-1">{t.harita.parsel}</label>
                     <input
                       type="text"
                       value={parsel}
@@ -304,7 +292,7 @@ export default function InteractiveSandbox() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-[#1D1D1F] block mb-1">Toplam Brüt Alan (m²)</label>
+                    <label className="text-xs font-medium text-[#1D1D1F] block mb-1">{t.harita.totalArea}</label>
                     <input
                       type="number"
                       value={totalArea}
@@ -319,26 +307,26 @@ export default function InteractiveSandbox() {
                   className="apple-pill-btn px-6 py-2.5 text-xs font-medium flex items-center gap-2 mb-6"
                 >
                   <Calculator className="w-3.5 h-3.5" />
-                  <span>DOP ve Net İmar Parselini Hesapla</span>
+                  <span>{t.harita.calculate}</span>
                 </button>
 
                 {dopResult && (
                   <div className="bg-[#F5F5F7] p-5 rounded-xl border border-black/[0.05]">
                     <span className="text-xs font-semibold text-[#1D1D1F] block mb-3">
-                      Hesaplama Sonucu (Ada: {ada} / Parsel: {parsel})
+                      {fmt(t.harita.result, { ada, parsel })}
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="bg-white p-3.5 rounded-lg border border-black/[0.04]">
-                        <span className="text-[11px] text-[#6E6E73]">DOP Oranı (Kanuni Sınır: %45)</span>
-                        <h6 className="text-lg font-bold text-[#0071E3] mt-1">%{dopResult.dopRatio.toFixed(1)}</h6>
+                        <span className="text-[11px] text-[#6E6E73]">{t.harita.ratioLabel}</span>
+                        <h6 className="text-lg font-bold text-[#0071E3] mt-1">{fmt(t.percent, { n: dopResult.dopRatio.toFixed(1) })}</h6>
                       </div>
                       <div className="bg-white p-3.5 rounded-lg border border-black/[0.04]">
-                        <span className="text-[11px] text-[#6E6E73]">Kamuya Terk (DOP Alanı)</span>
-                        <h6 className="text-lg font-bold text-[#F59E0B] mt-1">{dopResult.dopArea.toLocaleString('tr-TR')} m²</h6>
+                        <span className="text-[11px] text-[#6E6E73]">{t.harita.dopAreaLabel}</span>
+                        <h6 className="text-lg font-bold text-[#F59E0B] mt-1">{dopResult.dopArea.toLocaleString(numberTag)} m²</h6>
                       </div>
                       <div className="bg-white p-3.5 rounded-lg border border-black/[0.04]">
-                        <span className="text-[11px] text-[#6E6E73]">Malike Verilecek Net İmar Parseli</span>
-                        <h6 className="text-lg font-bold text-[#10B981] mt-1">{dopResult.netArea.toLocaleString('tr-TR')} m²</h6>
+                        <span className="text-[11px] text-[#6E6E73]">{t.harita.netLabel}</span>
+                        <h6 className="text-lg font-bold text-[#10B981] mt-1">{dopResult.netArea.toLocaleString(numberTag)} m²</h6>
                       </div>
                     </div>
                   </div>
@@ -353,10 +341,10 @@ export default function InteractiveSandbox() {
                   <div>
                     <h5 className="text-base font-semibold text-[#1D1D1F] flex items-center gap-2">
                       <Scale className="w-4 h-4 text-[#0071E3]" />
-                      <span>HG & Açıkel Hukuk Çok Dilli Müvekkil Portalı & Vekalet Ücret Motoru</span>
+                      <span>{t.hg.title}</span>
                     </h5>
                     <p className="text-xs text-[#6E6E73]">
-                      Uluslararası tahkim, şirket danışmanlığı, online vekalet sözleşmesi ve Sanal POS harç tahsilatı
+                      {t.hg.desc}
                     </p>
                   </div>
                   
@@ -377,16 +365,12 @@ export default function InteractiveSandbox() {
                 </div>
 
                 {/* Multilingual Banner */}
-                <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-200/60 text-xs mb-5">
+                <div dir="ltr" lang={hgLang.toLowerCase()} className="p-4 rounded-xl bg-blue-50/60 border border-blue-200/60 text-xs mb-5">
                   <span className="font-bold text-[#0071E3] block mb-1">
-                    {hgLang === 'TR' && '🇹🇷 Uluslararası Dava, Tahkim & Kurumsal Şirketler Hukuku'}
-                    {hgLang === 'EN' && '🇬🇧 International Commercial Arbitration & Cross-Border Corporate Law'}
-                    {hgLang === 'DE' && '🇩🇪 Internationale Schiedsgerichtsbarkeit & Wirtschaftsrecht'}
+                    {t.hg.portal[hgLang].title}
                   </span>
                   <p className="text-blue-900/80 leading-relaxed text-[11px]">
-                    {hgLang === 'TR' && 'Müvekkillerimiz 256-bit şifreli portala giriş yaparak dava dosyalarını, duruşma tutanaklarını ve bilirkişi raporlarını canlı izleyebilir.'}
-                    {hgLang === 'EN' && 'Clients access encrypted portals to review hearing transcripts, expert witness reports and execute retainer agreements.'}
-                    {hgLang === 'DE' && 'Mandanten erhalten verschlüsselten Zugang zu Verhandlungsprotokollen, Gutachten und Honorarvereinbarungen.'}
+                    {t.hg.portal[hgLang].body}
                   </p>
                 </div>
 
@@ -394,7 +378,7 @@ export default function InteractiveSandbox() {
                 <div className="p-4 bg-[#F5F5F7] rounded-xl border border-black/[0.05] space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <span className="text-xs font-semibold text-[#1D1D1F]">
-                      Online Vekalet & Danışmanlık Ücreti Hesabı:
+                      {t.hg.feeTitle}
                     </span>
                     <div className="flex items-center gap-2">
                       {(['TRY', 'USD', 'EUR'] as const).map(c => (
@@ -413,17 +397,16 @@ export default function InteractiveSandbox() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-[11px] text-[#515154] block mb-1">Dava / Danışmanlık Türü</label>
+                      <label className="text-[11px] text-[#515154] block mb-1">{t.hg.typeLabel}</label>
                       <select className="w-full px-3 py-2 text-xs bg-white rounded-xl border border-black/[0.08] font-medium">
-                        <option>Ticari Dava & Tahkim Sözleşmesi</option>
-                        <option>Yabancı Sermaye & Şirket Kuruluşu</option>
-                        <option>Kira & Gayrimenkul Hukuku</option>
-                        <option>Fikri & Sınai Mülkiyet / Marka</option>
+                        {t.hg.types.map((label, i) => (
+                          <option key={i}>{label}</option>
+                        ))}
                       </select>
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-[#515154] block mb-1">Baz Danışmanlık Tutarı</label>
+                      <label className="text-[11px] text-[#515154] block mb-1">{t.hg.baseLabel}</label>
                       <input
                         type="number"
                         value={hgFeeBase}
@@ -433,21 +416,21 @@ export default function InteractiveSandbox() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-[#515154] block mb-1">KDV (%20) Dahil Toplam</label>
+                      <label className="text-[11px] text-[#515154] block mb-1">{t.hg.totalLabel}</label>
                       <div className="px-3 py-2 text-xs bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 font-mono font-bold">
-                        {hgFeeCurrency === 'TRY' ? '₺' : hgFeeCurrency === 'USD' ? '$' : '€'}{(hgFeeBase * 1.2).toLocaleString('tr-TR')}
+                        <span dir="ltr">{hgFeeCurrency === 'TRY' ? '₺' : hgFeeCurrency === 'USD' ? '$' : '€'}{(hgFeeBase * 1.2).toLocaleString(numberTag)}</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-black/[0.06] text-xs">
-                    <span className="text-[#6E6E73] text-[11px]">Entegre Iyzico Sanal POS ile anında 3D Secure kredi kartı tahsilatı</span>
+                    <span className="text-[#6E6E73] text-[11px]">{t.hg.posNote}</span>
                     <button
                       type="button"
-                      onClick={() => alert(`HG Avukatlık & Açıkel Law demo tahsilat simülasyonu: ${hgFeeCurrency} ${(hgFeeBase * 1.2).toLocaleString('tr-TR')} için 3D Secure oturumu başlatıldı.`)}
+                      onClick={() => alert(fmt(t.hg.alert, { currency: hgFeeCurrency, amount: (hgFeeBase * 1.2).toLocaleString(numberTag) }))}
                       className="apple-pill-btn px-4 py-1.5 text-xs font-semibold"
                     >
-                      Online Tahsilat Başlat
+                      {t.hg.start}
                     </button>
                   </div>
                 </div>
@@ -461,33 +444,29 @@ export default function InteractiveSandbox() {
                   <div>
                     <h5 className="text-base font-semibold text-[#1D1D1F] flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#EC4899]" />
-                      <span>Flamantyou Yapay Zeka Cilt Analizi & Ürün Reçetesi Motoru</span>
+                      <span>{t.flamant.title}</span>
                     </h5>
-                    <p className="text-xs text-[#6E6E73]">Kamera taraması ve anket verileriyle kullanıcıya özel bakım protokolü çıkarır.</p>
+                    <p className="text-xs text-[#6E6E73]">{t.flamant.desc}</p>
                   </div>
                   <span className="text-xs font-semibold text-[#EC4899] bg-[#EC4899]/10 px-3 py-1 rounded-full">
-                    %94 Doğruluk
+                    {t.flamant.badge}
                   </span>
                 </div>
 
                 <div className="mb-6">
-                  <span className="text-xs font-semibold text-[#1D1D1F] block mb-2">Cilt Tipini Simüle Edin:</span>
+                  <span className="text-xs font-semibold text-[#1D1D1F] block mb-2">{t.flamant.simulate}</span>
                   <div className="flex gap-2">
-                    {[
-                      { id: 'karma', label: 'Karma / Normal' },
-                      { id: 'kuru', label: 'Kuru / Nemsiz' },
-                      { id: 'yagli', label: 'Yağlı / Akneye Eğilimli' }
-                    ].map(t => (
+                    {(['karma', 'kuru', 'yagli'] as const).map(id => (
                       <button
-                        key={t.id}
-                        onClick={() => handleAnalyzeSkin(t.id as any)}
+                        key={id}
+                        onClick={() => handleAnalyzeSkin(id)}
                         className={`px-4 py-2 rounded-xl text-xs font-medium border transition-all ${
-                          skinType === t.id
+                          skinType === id
                             ? 'bg-[#EC4899] text-white border-[#EC4899] shadow-xs'
                             : 'bg-[#F5F5F7] text-[#1D1D1F] border-black/[0.06]'
                         }`}
                       >
-                        {t.label}
+                        {t.flamant.types[id]}
                       </button>
                     ))}
                   </div>
@@ -496,17 +475,17 @@ export default function InteractiveSandbox() {
                 <div className="bg-[#F5F5F7] p-5 rounded-xl border border-black/[0.05]">
                   <div className="grid grid-cols-2 gap-3 mb-4">
                     <div className="bg-white p-3.5 rounded-lg border border-black/[0.04]">
-                      <span className="text-[11px] text-[#6E6E73]">Nem Seviyesi</span>
+                      <span className="text-[11px] text-[#6E6E73]">{t.flamant.hydrationLabel}</span>
                       <h6 className="text-base font-bold text-[#1D1D1F] mt-1">{skinReport.hydration}</h6>
                     </div>
                     <div className="bg-white p-3.5 rounded-lg border border-black/[0.04]">
-                      <span className="text-[11px] text-[#6E6E73]">Bariyer Sağlığı</span>
+                      <span className="text-[11px] text-[#6E6E73]">{t.flamant.barrierLabel}</span>
                       <h6 className="text-base font-bold text-[#1D1D1F] mt-1">{skinReport.barrier}</h6>
                     </div>
                   </div>
 
                   <span className="text-xs font-semibold text-[#1D1D1F] block mb-2">
-                    AI Tarafından Önerilen Özel Bakım Reçetesi:
+                    {t.flamant.recipeTitle}
                   </span>
                   <div className="space-y-2">
                     {skinReport.recipe.map((r, idx) => (

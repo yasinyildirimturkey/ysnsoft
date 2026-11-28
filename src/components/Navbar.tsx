@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Layers, ArrowRight, Menu, X, Calendar } from 'lucide-react';
+import { useT, useLocale, useLocalePath } from '@/i18n/I18nProvider';
+import LanguageSwitcher from '@/i18n/LanguageSwitcher';
 
 interface NavbarProps {
   onOpenContact: (productName?: string) => void;
@@ -9,16 +11,20 @@ interface NavbarProps {
 }
 
 // Sayfa içi bölümler — sıra, sayfadaki sırayla aynı olmalı (scroll-spy buna güvenir)
+// key: etiketin çeviri anahtarı (navbar.links)
 const SECTION_LINKS = [
-  { id: 'products', label: 'Ürünler' },
-  { id: 'live-sites', label: 'Canlı Siteler' },
-  { id: 'sandbox', label: 'Simülatör' },
-  { id: 'cases', label: 'Vakalar' },
-  { id: 'calculator', label: 'Fiyat' },
-  { id: 'faq', label: 'SSS' },
+  { id: 'products', key: 'products' },
+  { id: 'live-sites', key: 'liveSites' },
+  { id: 'sandbox', key: 'sandbox' },
+  { id: 'cases', key: 'cases' },
+  { id: 'calculator', key: 'calculator' },
+  { id: 'faq', key: 'faq' },
 ] as const;
 
 export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
+  const t = useT('navbar');
+  const locale = useLocale();
+  const lp = useLocalePath();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState<string>('');
@@ -84,16 +90,16 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
       {/* İçeriğe atla — yalnızca klavye odağında görünür */}
       <a
         href="#products"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#1D1D1F] focus:text-white focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#1D1D1F] focus:text-white focus:text-sm focus:font-medium"
       >
-        İçeriğe atla
+        {t.skip}
       </a>
 
       <div className={`transition-[padding] duration-300 ${scrolled ? 'py-2.5' : 'py-4'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav
-            aria-label="Ana menü"
-            className={`relative flex items-center justify-between gap-4 pl-3 pr-2.5 py-2 rounded-full border transition-[background-color,box-shadow,border-color] duration-300 overflow-hidden ${
+            aria-label={t.navLabel}
+            className={`relative flex items-center justify-between gap-4 ps-3 pe-2.5 py-2 rounded-full border transition-[background-color,box-shadow,border-color] duration-300 overflow-hidden ${
               scrolled || mobileMenuOpen
                 ? 'bg-white/85 backdrop-blur-xl backdrop-saturate-150 border-black/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.06)]'
                 : 'bg-white/60 backdrop-blur-md border-black/[0.05]'
@@ -103,8 +109,8 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
             <button
               type="button"
               onClick={() => go('hero')}
-              aria-label="YSNSOFT — sayfa başına dön"
-              className="flex items-center gap-2.5 group shrink-0 rounded-full pr-2"
+              aria-label={t.logoLabel}
+              className="flex items-center gap-2.5 group shrink-0 rounded-full pe-2"
             >
               <span className="w-9 h-9 rounded-full bg-[#1D1D1F] flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:rotate-[-8deg]">
                 <Layers className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -130,30 +136,34 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                           : 'text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04]'
                       }`}
                     >
-                      {link.label}
+                      {t.links[link.key]}
                     </button>
                   </li>
                 );
               })}
               <li>
                 <a
-                  href="/blog"
+                  href={lp('/blog')}
                   className="px-3 py-2 text-[13px] font-medium rounded-full text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors"
                 >
-                  Blog
+                  {t.blog}
                 </a>
               </li>
             </ul>
 
             {/* Sağ taraf: ikincil ve birincil eylemler */}
             <div className="flex items-center gap-1.5 shrink-0">
+              {/* Dil seçici: md ve üstünde her zaman görünür; yer daralınca (lg–xl arası) Demo düğmesi gizlenir */}
+              <div className="hidden md:block">
+                <LanguageSwitcher locale={locale} variant="menu" label={t.language} />
+              </div>
               <button
                 type="button"
                 onClick={() => go('demo')}
-                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium text-[#1D1D1F] hover:bg-black/[0.05] rounded-full transition-colors"
+                className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium text-[#1D1D1F] hover:bg-black/[0.05] rounded-full transition-colors"
               >
                 <Calendar className="w-4 h-4 text-[#0071E3]" aria-hidden="true" />
-                <span>Demo</span>
+                <span>{t.demo}</span>
               </button>
               <button
                 type="button"
@@ -162,10 +172,12 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                   setMobileMenuOpen(false);
                   onOpenContact();
                 }}
-                className="apple-pill-btn px-4 py-2.5 text-[13px] font-semibold flex items-center gap-1.5 group/cta"
+                className="apple-pill-btn px-4 py-2.5 text-[13px] font-semibold flex items-center gap-1.5 group/cta whitespace-nowrap"
               >
-                <span>Teklif Alın</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/cta:translate-x-0.5" aria-hidden="true" />
+                {/* Dar ekranda kısa metin: uzun dillerde (ru/de) menü düğmesi ekrandan taşmasın */}
+                <span className="sm:hidden">{t.ctaShort}</span>
+                <span className="hidden sm:inline">{t.cta}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 transition-transform group-hover/cta:translate-x-0.5 rtl:group-hover/cta:-translate-x-0.5" aria-hidden="true" />
               </button>
 
               {/* Mobil menü düğmesi */}
@@ -174,7 +186,7 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"
-                aria-label={mobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
+                aria-label={mobileMenuOpen ? t.closeMenu : t.openMenu}
                 className="lg:hidden w-10 h-10 flex items-center justify-center text-[#1D1D1F] rounded-full hover:bg-black/[0.05] transition-colors"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -184,7 +196,7 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
             {/* Okuma ilerleme çizgisi */}
             <span
               aria-hidden="true"
-              className="absolute left-0 bottom-0 h-[2px] w-full origin-left bg-[#0071E3] transition-opacity duration-300"
+              className="absolute start-0 bottom-0 h-[2px] w-full origin-left rtl:origin-right bg-[#0071E3] transition-opacity duration-300"
               style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 0.9 : 0 }}
             />
           </nav>
@@ -202,13 +214,13 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                       type="button"
                       onClick={() => go(link.id)}
                       aria-current={activeId === link.id ? 'true' : undefined}
-                      className={`w-full text-left px-4 py-3 text-[15px] font-medium rounded-2xl transition-colors ${
+                      className={`w-full text-start px-4 py-3 text-[15px] font-medium rounded-2xl transition-colors ${
                         activeId === link.id
                           ? 'bg-black/[0.05] text-[#1D1D1F]'
                           : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                       }`}
                     >
-                      {link.label}
+                      {t.links[link.key]}
                     </button>
                   </li>
                 ))}
@@ -218,11 +230,15 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
 
               <ul className="flex flex-col">
                 <li>
-                  <a href="/blog" className="block px-4 py-3 text-[15px] font-medium text-[#1D1D1F] rounded-2xl hover:bg-black/[0.04]">
-                    Ar-Ge & Blog
+                  <a href={lp('/blog')} className="block px-4 py-3 text-[15px] font-medium text-[#1D1D1F] rounded-2xl hover:bg-black/[0.04]">
+                    {t.blogMobile}
                   </a>
                 </li>
               </ul>
+
+              <div className="my-2 mx-4 border-t border-black/[0.06]" />
+
+              <LanguageSwitcher locale={locale} variant="inline" label={t.language} className="px-4 py-2 text-[13px] text-[#515154]" />
 
               <div className="grid grid-cols-2 gap-2 p-2 pt-3">
                 <button
@@ -231,7 +247,7 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                   className="apple-pill-btn-secondary py-3 text-sm font-medium flex items-center justify-center gap-2"
                 >
                   <Calendar className="w-4 h-4 text-[#0071E3]" aria-hidden="true" />
-                  Demo Randevusu
+                  {t.demoMobile}
                 </button>
                 <button
                   type="button"
@@ -241,7 +257,7 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                   }}
                   className="apple-pill-btn py-3 text-sm font-semibold"
                 >
-                  Teklif Alın
+                  {t.cta}
                 </button>
               </div>
             </div>

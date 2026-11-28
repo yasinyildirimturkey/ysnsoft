@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { Product } from '@/data/products';
+import { useT } from '@/i18n/I18nProvider';
+import { fmt } from '@/i18n/format';
 import { 
   X, 
   CheckCircle2, 
@@ -28,6 +30,7 @@ interface ProductModalProps {
 export default function ProductModal({ product, onClose, onRequestQuote }: ProductModalProps) {
   const [activeScreenTab, setActiveScreenTab] = useState<'overview' | 'live' | 'specs'>('overview');
   const [copied, setCopied] = useState(false);
+  const t = useT('productModal');
 
   if (!product) return null;
 
@@ -66,11 +69,11 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyLink}
-              title="Site Adresini Kopyala"
+              title={t.copyTitle}
               className="p-2 text-[#515154] hover:text-[#1D1D1F] rounded-full hover:bg-black/5 transition-colors text-xs flex items-center gap-1.5"
             >
               {copied ? <Check className="w-4 h-4 text-[#10B981]" /> : <Copy className="w-4 h-4" />}
-              <span className="hidden sm:inline">{copied ? 'Kopyalandı' : 'Adresi Paylaş'}</span>
+              <span className="hidden sm:inline">{copied ? t.copied : t.share}</span>
             </button>
             <button
               onClick={onClose}
@@ -100,7 +103,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
               rel="noopener noreferrer"
               className="apple-pill-btn px-5 py-2.5 text-xs font-semibold flex items-center justify-center gap-2 shadow-md shadow-[#0071E3]/20 shrink-0 self-start sm:self-center"
             >
-              <span>Canlı Siteyi Ziyaret Et</span>
+              <span>{t.visitLive}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -118,7 +121,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                       : 'text-[#515154] hover:text-[#1D1D1F]'
                   }`}
                 >
-                  Modül Detayları
+                  {t.tabOverview}
                 </button>
                 <button
                   onClick={() => setActiveScreenTab('live')}
@@ -128,7 +131,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                       : 'text-[#515154] hover:text-[#1D1D1F]'
                   }`}
                 >
-                  Canlı Site Önizleme ({product.displayDomain})
+                  {fmt(t.tabLive, { domain: product.displayDomain })}
                 </button>
                 <button
                   onClick={() => setActiveScreenTab('specs')}
@@ -138,13 +141,13 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                       : 'text-[#515154] hover:text-[#1D1D1F]'
                   }`}
                 >
-                  Mimari & Güvenlik
+                  {t.tabSpecs}
                 </button>
               </div>
 
               <div className="text-xs text-[#10B981] font-semibold hidden md:flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping" />
-                Yayında & Aktif
+                {t.statusLive}
               </div>
             </div>
 
@@ -152,7 +155,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
             {activeScreenTab === 'live' && (
               <div className="bg-white rounded-xl p-4 border border-black/[0.06] shadow-sm animate-in fade-in duration-150">
                 <div className="flex items-center justify-between pb-3 border-b border-black/[0.04] mb-3">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#6E6E73]">
+                  <div dir="ltr" className="flex items-center gap-2 text-xs font-mono text-[#6E6E73]">
                     <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                     <span>{product.liveUrl}</span>
                   </div>
@@ -162,7 +165,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                     rel="noopener noreferrer"
                     className="text-xs font-semibold text-[#0071E3] hover:underline flex items-center gap-1"
                   >
-                    <span>Yeni Sekmede Tam Ekran Aç</span>
+                    <span>{t.openFullscreen}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -177,7 +180,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                   />
                   {/* Subtle overlay bar allowing direct open if iframe is restricted */}
                   <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-black/[0.1] text-xs font-medium flex items-center gap-2 shadow-sm">
-                    <span className="text-[#515154]">Site açılmıyorsa:</span>
+                    <span className="text-[#515154]">{t.ifNotLoading}</span>
                     <a
                       href={product.liveUrl}
                       target="_blank"
@@ -197,7 +200,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                 <div className="flex items-center justify-between pb-3 border-b border-black/[0.04] mb-4">
                   <div className="text-xs font-semibold text-[#1D1D1F] flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#0071E3]" />
-                    <span>{product.name} — Sistem Mimarisi & Açıklama</span>
+                    <span>{fmt(t.overviewHeading, { name: product.name })}</span>
                   </div>
                   <span className="text-[11px] font-medium text-[#6E6E73] bg-[#F5F5F7] px-2.5 py-0.5 rounded-md">
                     {product.displayDomain}
@@ -223,7 +226,7 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
             {activeScreenTab === 'specs' && (
               <div className="bg-white rounded-xl p-5 border border-black/[0.06] shadow-sm animate-in fade-in duration-150">
                 <span className="text-xs font-semibold text-[#1D1D1F] block mb-4">
-                  Kullanılan Teknolojiler & Güvenlik Standartları
+                  {t.specsHeading}
                 </span>
                 
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -237,15 +240,15 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                 <div className="space-y-2 text-xs text-[#515154]">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                    <span>Uçtan Uca AES-256 Şifreleme ve TLS 1.3 Protokolü</span>
+                    <span>{t.specs[0]}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-[#F59E0B]" />
-                    <span>Cloudflare Edge Caching & Otomatik DDoS Koruması</span>
+                    <span>{t.specs[1]}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#0071E3]" />
-                    <span>RESTful & GraphQL API Uç Noktaları ile Kolay Entegrasyon</span>
+                    <span>{t.specs[2]}</span>
                   </div>
                 </div>
               </div>
@@ -265,8 +268,8 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
           {/* Conversion Action Footer */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-black/[0.06]">
             <div>
-              <span className="text-xs text-[#6E6E73]">Şirketinize Özel Kurulum</span>
-              <p className="text-sm font-semibold text-[#1D1D1F]">Canlı demo ve özel fiyat teklifi için hazırız.</p>
+              <span className="text-xs text-[#6E6E73]">{t.footerEyebrow}</span>
+              <p className="text-sm font-semibold text-[#1D1D1F]">{t.footerText}</p>
             </div>
 
             <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -286,8 +289,8 @@ export default function ProductModal({ product, onClose, onRequestQuote }: Produ
                 }}
                 className="w-full sm:w-auto apple-pill-btn px-6 py-3 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-md shadow-[#0071E3]/20"
               >
-                <span>Bu Ürün İçin Teklif Al</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t.requestQuote}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
             </div>
           </div>

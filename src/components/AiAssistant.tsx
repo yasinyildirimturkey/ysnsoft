@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, X, Send, Bot, User, ArrowRight, ExternalLink, Calendar, Calculator, CheckCircle2 } from 'lucide-react';
+import { useT, useLocale } from '@/i18n/I18nProvider';
 
 interface Message {
   id: string;
@@ -15,6 +16,8 @@ interface Message {
 }
 
 export default function AiAssistant() {
+  const t = useT('aiAssistant');
+  const locale = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -29,16 +32,16 @@ export default function AiAssistant() {
     {
       id: 'init-1',
       sender: 'ai',
-      text: 'Merhaba! Ben YSNSOFT Akıllı Çözüm Danışmanı. Portföyümüzdeki KGLEX (Hukuk & UYAP), HaritaPlan (3D CBS/3194 Md. 18), Panelde (Emlak SaaS) veya özel yazılım hedefleriniz hakkında size nasıl yardımcı olabilirim?',
-      time: 'Şimdi',
+      text: t.greeting,
+      time: t.now,
       provider: 'YSNSOFT AI',
       actions: [
-        { label: '⚖️ KGLEX UYAP Botu', action: 'ask_kglex' },
-        { label: '🏛️ HG & Açıkel Hukuk', action: 'ask_hg' },
-        { label: '🗺️ HaritaPlan 3194 Md. 18', action: 'ask_harita' },
-        { label: '🍱 Samatya Mezecisi POS', action: 'ask_samatya' },
-        { label: '🏢 Panelde Emlak SaaS', action: 'ask_panelde' },
-        { label: '📅 Canlı Demo Randevusu', action: 'schedule_demo' }
+        { label: t.starters.kglex, action: 'ask_kglex' },
+        { label: t.starters.hg, action: 'ask_hg' },
+        { label: t.starters.harita, action: 'ask_harita' },
+        { label: t.starters.samatya, action: 'ask_samatya' },
+        { label: t.starters.panelde, action: 'ask_panelde' },
+        { label: t.starters.demo, action: 'schedule_demo' }
       ]
     }
   ]);
@@ -78,7 +81,7 @@ export default function AiAssistant() {
       const res = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: apiMessages })
+        body: JSON.stringify({ messages: apiMessages, lang: locale })
       });
 
       const data = await res.json().catch(() => null);
@@ -87,11 +90,12 @@ export default function AiAssistant() {
           id: 'ai-err-' + Date.now(),
           sender: 'ai',
           error: true,
-          text: data?.error || 'Asistan şu anda yanıt veremiyor. Lütfen biraz sonra tekrar deneyin.',
+          // Sunucu hata metinleri Türkçedir; diğer dillerde çevrilmiş genel mesaj gösterilir
+          text: (locale === 'tr' ? data?.error : null) || t.errorUnavailable,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           actions: [
-            { label: '📄 Teklif Al', action: 'quote_modal' },
-            { label: '📅 Randevu Talep Et', action: 'schedule_demo' }
+            { label: t.actions.quote, action: 'quote_modal' },
+            { label: t.actions.appointment, action: 'schedule_demo' }
           ]
         }]);
         return;
@@ -100,22 +104,23 @@ export default function AiAssistant() {
 
       const q = (query + ' ' + replyText).toLowerCase();
       let actions: { label: string; action: string; url?: string }[] = [];
+      const has = (words: string[]) => words.some((w) => q.includes(w));
 
-      if (q.includes('kglex') || q.includes('hukuk') || q.includes('uyap')) {
-        actions.push({ label: '🌐 kglex.com Canlı İncele', action: 'link', url: 'https://kglex.com' });
-        actions.push({ label: '📅 Hukuk Çözüm Mimarından Randevu Al', action: 'schedule_demo' });
-      } else if (q.includes('harita') || q.includes('dop') || q.includes('3194')) {
-        actions.push({ label: '🌐 haritaplan.com Canlı İncele', action: 'link', url: 'https://haritaplan.com' });
-        actions.push({ label: '🧮 3D Simülatörü Aç', action: 'jump_sandbox' });
-      } else if (q.includes('panelde') || q.includes('emlak')) {
-        actions.push({ label: '🌐 panelde.com Canlı İncele', action: 'link', url: 'https://panelde.com' });
-        actions.push({ label: '🏢 Mimari Şeması', action: 'jump_architecture' });
-      } else if (q.includes('fiyat') || q.includes('maliyet') || q.includes('bütçe')) {
-        actions.push({ label: '🧮 Kapsam ve Maliyet Hesapla', action: 'jump_calculator' });
-        actions.push({ label: '📄 Teklif Al', action: 'quote_modal' });
+      if (has(t.keywords.legal)) {
+        actions.push({ label: t.actions.viewKglex, action: 'link', url: 'https://kglex.com' });
+        actions.push({ label: t.actions.legalAppointment, action: 'schedule_demo' });
+      } else if (has(t.keywords.map)) {
+        actions.push({ label: t.actions.viewHarita, action: 'link', url: 'https://haritaplan.com' });
+        actions.push({ label: t.actions.openSimulator, action: 'jump_sandbox' });
+      } else if (has(t.keywords.realEstate)) {
+        actions.push({ label: t.actions.viewPanelde, action: 'link', url: 'https://panelde.com' });
+        actions.push({ label: t.actions.architecture, action: 'jump_architecture' });
+      } else if (has(t.keywords.price)) {
+        actions.push({ label: t.actions.estimate, action: 'jump_calculator' });
+        actions.push({ label: t.actions.quote, action: 'quote_modal' });
       } else {
-        actions.push({ label: '📅 30 Dk Demo Randevusu Al', action: 'schedule_demo' });
-        actions.push({ label: '🧮 Fiyat Hesaplayıcı', action: 'jump_calculator' });
+        actions.push({ label: t.actions.demo30, action: 'schedule_demo' });
+        actions.push({ label: t.actions.priceCalc, action: 'jump_calculator' });
       }
 
       const aiMsg: Message = {
@@ -135,7 +140,7 @@ export default function AiAssistant() {
           id: 'ai-err-' + Date.now(),
           sender: 'ai',
           error: true,
-          text: 'Bağlantı sırasında bir hata oluştu. Lütfen tekrar deneyiniz.',
+          text: t.errorConnection,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
@@ -151,15 +156,15 @@ export default function AiAssistant() {
     }
 
     if (act.action === 'ask_kglex') {
-      handleSend('KGLEX UYAP bot sistemi ve hukuk bürosu özellikleri nelerdir?');
+      handleSend(t.questions.kglex);
     } else if (act.action === 'ask_hg') {
-      handleSend('HG Avukatlık ve Açıkel Law çok dilli hukuk portalları ve online tahsilat özellikleri nelerdir?');
+      handleSend(t.questions.hg);
     } else if (act.action === 'ask_harita') {
-      handleSend('HaritaPlan 3194 Madde 18 DOP hesabı nasıl çalışıyor?');
+      handleSend(t.questions.harita);
     } else if (act.action === 'ask_samatya') {
-      handleSend('Tarihi Samatya Mezecisi QR menü ve restoran mutfak POS sipariş sistemi nasıl çalışır?');
+      handleSend(t.questions.samatya);
     } else if (act.action === 'ask_panelde') {
-      handleSend('Panelde emlak SaaS mimarisi ve multi-tenant yapısı hakkında bilgi ver.');
+      handleSend(t.questions.panelde);
     } else if (act.action === 'schedule_demo' || act.action === 'jump_scheduler') {
       setIsOpen(false);
       document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
@@ -184,9 +189,9 @@ export default function AiAssistant() {
       {/* Floating Apple Intelligence Orb */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="YSNSOFT AI Asistan"
+        aria-label={t.ariaLabel}
         aria-expanded={isOpen}
-        className={`fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5 p-2.5 sm:pl-3 sm:pr-4 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.14)] transition-all duration-300 ${
+        className={`fixed bottom-5 end-4 sm:bottom-6 sm:end-6 z-40 flex items-center gap-2.5 p-2.5 sm:ps-3 sm:pe-4 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.14)] transition-all duration-300 ${
           isOpen
             ? 'bg-[#1D1D1F] text-white scale-95'
             : 'bg-white/95 backdrop-blur-xl border border-blue-200/60 text-[#1D1D1F] hover:shadow-[0_12px_36px_rgba(0,113,227,0.22)] group'
@@ -196,18 +201,18 @@ export default function AiAssistant() {
           <Sparkles className="w-4 h-4" />
           <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 opacity-40 blur-sm group-hover:opacity-75 transition-opacity" />
         </div>
-        <div className="text-left hidden sm:block">
+        <div className="text-start hidden sm:block">
           <div className="text-xs font-semibold leading-tight flex items-center gap-1.5">
             YSNSOFT AI
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" aria-hidden="true" />
           </div>
-          <div className="text-[11px] text-[#6E6E73] font-medium leading-none">Canlı Çözüm Asistanı</div>
+          <div className="text-[11px] text-[#6E6E73] font-medium leading-none">{t.orbSubtitle}</div>
         </div>
       </button>
 
       {/* Chat Window */}
       {isOpen && (
-        <div role="dialog" aria-label="YSNSOFT AI Asistan" className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[calc(100dvh-7rem)] flex flex-col bg-white/95 backdrop-blur-2xl rounded-3xl border border-gray-200/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div role="dialog" aria-label={t.ariaLabel} className="fixed bottom-20 sm:bottom-24 end-4 sm:end-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[calc(100dvh-7rem)] flex flex-col bg-white/95 backdrop-blur-2xl rounded-3xl border border-gray-200/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
           {/* Header */}
           <div className="px-5 py-3.5 border-b border-gray-100 bg-gradient-to-r from-[#F5F5F7] to-white flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -221,7 +226,7 @@ export default function AiAssistant() {
                     Intelligence
                   </span>
                 </h3>
-                <p className="text-xs text-[#6E6E73]">Çözüm Mimarisi & SaaS Danışmanı</p>
+                <p className="text-xs text-[#6E6E73]">{t.headerSubtitle}</p>
               </div>
             </div>
             
@@ -248,11 +253,13 @@ export default function AiAssistant() {
                   </div>
                 )}
                 <div className={`max-w-[85%] ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
+                  {/* dir="auto": mesajın yönü kendi diline göre (Arapça sayfada İngilizce soru, ya da tersi) */}
                   <div
+                    dir="auto"
                     className={`p-3.5 rounded-2xl leading-relaxed whitespace-pre-wrap ${
                       msg.sender === 'user'
-                        ? 'bg-[#0071E3] text-white rounded-br-none shadow-sm'
-                        : 'bg-[#F5F5F7] text-[#1D1D1F] rounded-bl-none border border-gray-200/50'
+                        ? 'bg-[#0071E3] text-white rounded-ee-none shadow-sm'
+                        : 'bg-[#F5F5F7] text-[#1D1D1F] rounded-es-none border border-gray-200/50'
                     }`}
                   >
                     {msg.text}
@@ -274,11 +281,12 @@ export default function AiAssistant() {
                     </div>
                   )}
 
-                  <div className="text-[11px] text-[#6E6E73] mt-1 px-1 flex items-center justify-between">
+                  <div className="text-[11px] text-[#6E6E73] mt-1 px-1 flex items-center justify-between gap-3">
                     <span>{msg.time}</span>
-                    <span className="font-semibold text-blue-600">
-                      YSNSOFT AI
-                    </span>
+                    {/* Gönderen etiketi yalnız asistan mesajında (eskiden ziyaretçinin mesajında da "YSNSOFT AI" yazıyordu) */}
+                    {msg.sender !== 'user' && (
+                      <span className="font-semibold text-blue-600">YSNSOFT AI</span>
+                    )}
                   </div>
                 </div>
                 {msg.sender === 'user' && (
@@ -294,11 +302,11 @@ export default function AiAssistant() {
                 <div className="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
                   <Bot className="w-4 h-4" />
                 </div>
-                <div className="bg-[#F5F5F7] px-4 py-3 rounded-2xl rounded-bl-none border border-gray-200/50 flex items-center gap-1.5">
+                <div className="bg-[#F5F5F7] px-4 py-3 rounded-2xl rounded-es-none border border-gray-200/50 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-blue-500 animate-bounce" />
                   <span className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:0.2s]" />
                   <span className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:0.4s]" />
-                  <span className="text-xs text-[#6E6E73] ml-2">YSNSOFT AI düşünüyor...</span>
+                  <span className="text-xs text-[#6E6E73] ms-2">{t.thinking}</span>
                 </div>
               </div>
             )}
@@ -318,7 +326,7 @@ export default function AiAssistant() {
                 type="text"
                 value={input}
                 onChange={e => setInput(e.target.value)}
-                placeholder="Örn: KGLEX UYAP botu ve HaritaPlan nasıl çalışır?..."
+                placeholder={t.placeholder}
                 className="flex-1 bg-transparent text-xs text-[#1D1D1F] placeholder-gray-400 focus:outline-none"
               />
               <button
@@ -326,11 +334,11 @@ export default function AiAssistant() {
                 disabled={!input.trim()}
                 className="w-7 h-7 rounded-xl bg-[#0071E3] hover:bg-blue-600 disabled:opacity-40 text-white flex items-center justify-center transition-opacity shrink-0"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 rtl:-scale-x-100" />
               </button>
             </form>
             <div className="text-[11px] text-center text-gray-400 mt-2 flex items-center justify-center gap-1.5">
-              <span>YSNSOFT Akıllı Çözüm & Mimari Danışmanı</span>
+              <span>{t.footerNote}</span>
             </div>
           </div>
         </div>

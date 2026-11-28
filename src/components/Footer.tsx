@@ -2,7 +2,9 @@
 
 import React from 'react';
 import { Layers, ArrowRight, MessageCircle, Mail, Phone } from 'lucide-react';
-import { PORTFOLIO } from '@/data/products';
+import { useT, useLocale, useLocalePath, usePortfolio } from '@/i18n/I18nProvider';
+import LanguageSwitcher from '@/i18n/LanguageSwitcher';
+import { SERVICE_LINKS_TR } from '@/data/intent-links';
 
 interface FooterProps {
   onOpenContact: (productName?: string) => void;
@@ -10,6 +12,10 @@ interface FooterProps {
 }
 
 export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
+  const t = useT('footer');
+  const locale = useLocale();
+  const lp = useLocalePath();
+  const PORTFOLIO = usePortfolio();
   return (
     <footer className="bg-[#F5F5F7] border-t border-black/[0.08] pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,13 +23,13 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
         {/* High Conversion Banner (Apple CTA) */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-black/[0.08] shadow-sm mb-20 text-center max-w-4xl mx-auto">
           <span className="text-xs font-semibold text-[#0071E3] uppercase tracking-wider block mb-3">
-            Harekete Geçin
+            {t.eyebrow}
           </span>
           <h3 className="text-3xl sm:text-4xl font-semibold text-[#1D1D1F] tracking-tight mb-4">
-            Şirketinizi kanıtlanmış yazılım gücüyle ölçeklendirin.
+            {t.title}
           </h3>
           <p className="text-base text-[#515154] max-w-xl mx-auto mb-8 font-normal">
-            KGLEX, HaritaPlan, Panelde gibi çalışan büyük SaaS ürünlerimizi keşfedin veya şirketinizin vizyonunu birlikte hayata geçirelim.
+            {t.lead}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -31,8 +37,8 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
               onClick={() => onOpenContact()}
               className="w-full sm:w-auto apple-pill-btn px-8 py-4 text-sm font-medium flex items-center justify-center gap-2 shadow-lg shadow-[#0071E3]/20"
             >
-              <span>Ücretsiz Demo & Teklif İste</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{t.ctaPrimary}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </button>
             <a
               href="https://wa.me/905327255098"
@@ -41,7 +47,7 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
               className="w-full sm:w-auto apple-pill-btn-secondary px-6 py-4 text-sm font-medium flex items-center justify-center gap-2 border border-black/[0.08]"
             >
               <MessageCircle className="w-4 h-4 text-[#10B981]" />
-              <span>WhatsApp Hızlı Danışma</span>
+              <span>{t.ctaWhatsapp}</span>
             </a>
           </div>
         </div>
@@ -60,38 +66,38 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
               </span>
             </div>
             <p className="leading-relaxed text-[#6E6E73] max-w-sm mb-3">
-              Hukuk teknolojileri (KGLEX), Harita & CBS (HaritaPlan), Multi-Tenant yönetim (Panelde) ve e-ticaret alanında canlıda çalışan büyük SaaS ve web sistemleri üreten yazılım evi.
+              {t.about}
             </p>
             <div className="text-xs text-[#1D1D1F] font-semibold mb-3 flex flex-col gap-1">
               <a href="tel:05327255098" className="hover:text-blue-600 transition-colors">
-                📞 0532 725 50 98
+                📞 <span dir="ltr">{t.phone}</span>
               </a>
               <span className="text-[#6E6E73] font-normal text-[11px]">
-                📍 Pendik / İstanbul • destek@ysnsoft.com
+                📍 {t.address} • <span dir="ltr">destek@ysnsoft.com</span>
               </span>
             </div>
             <div className="flex items-center gap-2 text-[11px] text-[#10B981] font-medium">
               <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-              <span>Projeler canlıda</span>
+              <span>{t.live}</span>
             </div>
           </div>
 
           {/* Col 1: Canlı Ürünlerimiz */}
           <div>
             <h5 className="font-semibold text-[#1D1D1F] mb-3 text-xs tracking-wider uppercase">
-              Ürünlerimiz
+              {t.productsTitle}
             </h5>
             <ul className="space-y-2.5">
               {PORTFOLIO.map((p) => (
                 <li key={p.id}>
-                  <a href={`/projeler/${p.id}`} className="hover:text-[#1D1D1F] transition-colors">
+                  <a href={lp(`/projeler/${p.id}`)} className="hover:text-[#1D1D1F] transition-colors">
                     {p.name}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="/projeler" className="text-[#0071E3] font-semibold hover:underline">
-                  Tüm projeler
+                <a href={lp('/projeler')} className="text-[#0071E3] font-semibold hover:underline">
+                  {t.allProjects}
                 </a>
               </li>
             </ul>
@@ -100,39 +106,47 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
           {/* Col 2: Çözümlerimiz */}
           <div>
             <h5 className="font-semibold text-[#1D1D1F] mb-3 text-xs tracking-wider uppercase">
-              Çözümlerimiz
+              {t.solutionsTitle}
             </h5>
             <ul className="space-y-2.5">
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">UYAP Robot Otomasyonu</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">3194 Md. 18 & DOP Motoru</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Multi-Tenant Emlak Portalları</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Kamera ile AI Cilt Analizi</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Restoran Masadan QR Sipariş</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Lüks Villa & VIP Rezervasyon</span></li>
+              {/* Hizmet sayfaları tr/en/de yazıldı; başlık listesi yalnız Türkçe istemciye gönderilir */}
+              {locale === 'tr' && SERVICE_LINKS_TR.map((i) => (
+                <li key={i.slug}>
+                  <a href={`/hizmetler/${i.slug}`} className="hover:text-[#1D1D1F] transition-colors">
+                    {i.title}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={locale === 'tr' ? '/hizmetler' : locale === 'de' ? '/de/leistungen' : '/en/services'}
+                  className="text-[#0071E3] font-semibold hover:underline"
+                >
+                  {t.allServices}
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Col 3: Kurumsal */}
           <div>
             <h5 className="font-semibold text-[#1D1D1F] mb-3 text-xs tracking-wider uppercase">
-              Kurumsal
+              {t.companyTitle}
             </h5>
             <ul className="space-y-2.5">
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Hakkımızda</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">KVKK & Veri Güvenliği</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Gizlilik Politikası</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">SLA & Hizmet Şartları</span></li>
-              <li><span className="hover:text-[#1D1D1F] cursor-pointer">Kariyer</span></li>
+              {t.company.map((item) => (
+                <li key={item}><span className="hover:text-[#1D1D1F] cursor-pointer">{item}</span></li>
+              ))}
               <li>
-                <a href="/blog" className="hover:text-[#1D1D1F] transition-colors flex items-center gap-1.5">
-                  <span>Ar-Ge & Mühendislik Blogu</span>
-                  <span className="text-[11px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded font-semibold">Yeni</span>
+                <a href={lp('/blog')} className="hover:text-[#1D1D1F] transition-colors flex items-center gap-1.5">
+                  <span>{t.blog}</span>
+                  <span className="text-[11px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded font-semibold">{t.badgeNew}</span>
                 </a>
               </li>
               <li>
                 <a href="/admin" className="text-[#0071E3] font-semibold hover:underline flex items-center gap-1">
-                  <span>Yönetim Portalı (Admin)</span>
-                  <span className="text-[11px] bg-[#0071E3]/10 px-1.5 py-0.5 rounded">Giriş</span>
+                  <span>{t.admin}</span>
+                  <span className="text-[11px] bg-[#0071E3]/10 px-1.5 py-0.5 rounded">{t.badgeLogin}</span>
                 </a>
               </li>
             </ul>
@@ -142,9 +156,12 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
 
         {/* Bottom Copyright */}
         <div className="pt-8 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#6E6E73] gap-4">
-          <p>© 2026 YSNSOFT. Tüm hakları saklıdır.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-x-6 gap-y-3">
+            <p>{t.copyright}</p>
+            <LanguageSwitcher locale={locale} variant="inline" label={t.language} />
+          </div>
           <div className="flex items-center gap-6">
-            <span>Türkiye & Global Bulut Altyapısı</span>
+            <span>{t.infra}</span>
             <span>Designed with Apple Minimalist Philosophy</span>
           </div>
         </div>

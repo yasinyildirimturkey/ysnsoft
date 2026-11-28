@@ -1,95 +1,60 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Layers, 
-  Cpu, 
-  Database, 
-  Cloud, 
-  Terminal, 
-  Lock, 
-  Zap, 
-  CheckCircle2, 
+import {
+  ShieldCheck,
+  Layers,
+  Cpu,
+  Database,
+  Cloud,
+  Terminal,
+  Lock,
+  Zap,
+  CheckCircle2,
   Network,
   Bot
 } from 'lucide-react';
+import { useT } from '@/i18n/I18nProvider';
+
+// Metinler (title, badge, tech, description) çeviri sözlüğünden aynı sırayla gelir
+const LAYERS = [
+  { id: 'client', icon: Layers, color: '#0071E3' },
+  { id: 'gateway', icon: Network, color: '#10B981' },
+  { id: 'intelligence', icon: Bot, color: '#8B5CF6' },
+  { id: 'data', icon: Database, color: '#F59E0B' },
+  { id: 'security', icon: ShieldCheck, color: '#EC4899' }
+];
 
 export default function ArchitectureBlueprint() {
+  const t = useT('architectureBlueprint');
   const [activeLayer, setActiveLayer] = useState<'client' | 'gateway' | 'intelligence' | 'data' | 'security'>('client');
 
-  const layers = [
-    {
-      id: 'client',
-      title: '1. İstemci & Edge Katmanı',
-      icon: Layers,
-      color: '#0071E3',
-      badge: 'Turbopack Edge',
-      tech: ['Next.js 16 App Router', 'React 19', 'Three.js 3D WebGL', 'Expo / React Native Mobil'],
-      description: 'Kullanıcının karşılaştığı tüm ekranlar coğrafi olarak en yakın sunucudan milisaniyeler içinde yüklenir. Three.js ile 3D harita gabarisi doğrudan tarayıcıda işlenir.'
-    },
-    {
-      id: 'gateway',
-      title: '2. API Ağ Geçidi & Soketler',
-      icon: Network,
-      color: '#10B981',
-      badge: 'Ultra Düşük Gecikme',
-      tech: ['Node.js & Express 4', 'Socket.IO Canlı İletişim', 'RESTful & GraphQL', 'Rate Limiting & CORS'],
-      description: 'Panelde’nin emlak danışmanlarını anlık senkronize eden, sanal POS ve e-fatura hareketlerini yöneten yüksek verimli servis mimarisi.'
-    },
-    {
-      id: 'intelligence',
-      title: '3. Robotik & Yapay Zeka Çekirdeği',
-      icon: Bot,
-      color: '#8B5CF6',
-      badge: 'Otonom Otomasyon',
-      tech: ['Python UYAP Botu', 'OCR Belge Ayrıştırıcı', 'Yerel LLM RAG', 'TensorFlow Cilt Analizi'],
-      description: 'KGLEX için UYAP portallarını 7/24 tarayan otonom robotlar ve Flamantyou için kamera görüntüsünden cilt tipini tespit eden yapay zeka modelleri.'
-    },
-    {
-      id: 'data',
-      title: '4. Veri & Önbellek Mimarisi',
-      icon: Database,
-      color: '#F59E0B',
-      badge: 'Yüksek Erişilebilirlik',
-      tech: ['PostgreSQL & Prisma ORM', 'MariaDB (Sequelize)', 'Redis In-Memory Cache', 'Cloudflare R2 / S3'],
-      description: 'Milyonlarca UYAP evrakını, kadastro parsel verilerini ve e-ticaret siparişlerini mikrosaniyeler içinde indeksleyen, otomatik çoğaltmalı veri tabanı kümesi.'
-    },
-    {
-      id: 'security',
-      title: '5. Kurumsal Güvenlik & KVKK',
-      icon: ShieldCheck,
-      color: '#EC4899',
-      badge: 'ISO 27001 Uyumlu',
-      tech: ['TLS 1.3 & AES-256', 'Cloudflare WAF / Anti-DDoS', 'KVKK & GDPR Denetim Logları', 'Mobil E-İmza & KEP'],
-      description: 'Avukatların müvekkil sırları ve e-ticaret kullanıcılarının ödeme bilgileri banka düzeyinde şifreleme ve sürekli güvenlik izleme protokolleriyle korunur.'
-    }
-  ];
+  const layers = LAYERS.map((l, i) => ({ ...l, ...t.layers[i] }));
 
   const current = layers.find(l => l.id === activeLayer) || layers[0];
 
   return (
     <section className="py-16 sm:py-24 bg-[#F5F5F7] border-b border-black/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="section-eyebrow">
             <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Mühendislik & Sistem Mimarisi</span>
+            <span>{t.eyebrow}</span>
           </div>
           <h2 className="section-title">
-            Büyük ölçekler için <br />
-            <span>kaya gibi sağlam mimari.</span>
+            {t.titleA} <br />
+            <span>{t.titleB}</span>
           </h2>
           <p className="section-lead">
-            Sistemlerimizin arkasındaki 5 katmanlı yüksek performanslı bulut topolojisini interaktif olarak inceleyin.
+            {t.lead}
           </p>
         </div>
 
         {/* Interactive Architecture Stack */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-5xl mx-auto">
-          
+
           {/* Layer Selector (5 Cols) */}
           <div className="lg:col-span-5 space-y-3">
             {layers.map(layer => {
@@ -106,7 +71,7 @@ export default function ArchitectureBlueprint() {
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div 
+                    <div
                       style={{ color: layer.color, backgroundColor: `${layer.color}15` }}
                       className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                     >
@@ -128,7 +93,7 @@ export default function ArchitectureBlueprint() {
             <div className="apple-card bg-white p-6 sm:p-8 border border-black/[0.08] shadow-md min-h-[420px] flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-4 border-b border-black/[0.06] mb-6">
-                  <span 
+                  <span
                     style={{ color: current.color, backgroundColor: `${current.color}15` }}
                     className="text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
                   >
@@ -136,7 +101,7 @@ export default function ArchitectureBlueprint() {
                     <span>{current.badge}</span>
                   </span>
                   <span className="text-xs text-[#6E6E73] font-medium">
-                    Aktif Katman Özellikleri
+                    {t.activeLabel}
                   </span>
                 </div>
 
@@ -150,13 +115,13 @@ export default function ArchitectureBlueprint() {
                 {/* Tech Badges in this layer */}
                 <div className="mb-6">
                   <span className="text-xs font-bold text-[#6E6E73] uppercase tracking-wider block mb-2.5">
-                    Kullanılan Kütüphaneler & Motorlar:
+                    {t.techLabel}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {current.tech.map((t, idx) => (
+                    {current.tech.map((item, idx) => (
                       <div key={idx} className="p-3 bg-[#F5F5F7] rounded-xl border border-black/[0.04] text-xs font-semibold text-[#1D1D1F] flex items-center gap-2">
                         <CheckCircle2 style={{ color: current.color }} className="w-4 h-4 shrink-0" />
-                        <span>{t}</span>
+                        <span>{item}</span>
                       </div>
                     ))}
                   </div>
@@ -167,9 +132,9 @@ export default function ArchitectureBlueprint() {
               <div className="p-4 bg-[#F5F5F7] rounded-2xl border border-black/[0.04] flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 text-[#1D1D1F] font-medium">
                   <Lock className="w-4 h-4 text-[#10B981]" />
-                  <span>Sıfır Güven (Zero-Trust) & Otomatik Yedeklilik</span>
+                  <span>{t.callout}</span>
                 </div>
-                <span className="text-[#10B981] font-semibold">99.99% Uptime</span>
+                <span className="text-[#10B981] font-semibold">{t.uptime}</span>
               </div>
             </div>
           </div>

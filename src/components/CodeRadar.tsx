@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { Terminal, Copy, Check, Code2, Sparkles, Cpu } from 'lucide-react';
+import { useT } from '@/i18n/I18nProvider';
+import { fmt } from '@/i18n/format';
 
 const SNIPPETS = [
   {
@@ -69,7 +71,7 @@ async def run_uyap_case_scan(baro_sicil: str, e_imza_token: str):
   },
   {
     id: 'threejs-cad',
-    title: 'Three.js 3D Harita Stüdyosu',
+    title: 'Three.js 3D Map Studio',
     language: 'typescript',
     file: 'components/cad/ThreeDStudio.tsx',
     code: `import * as THREE from 'three';
@@ -135,6 +137,7 @@ function setupTenantSockets(server) {
 ];
 
 export default function CodeRadar() {
+  const t = useT('codeRadar');
   const [activeSnippet, setActiveSnippet] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -154,14 +157,14 @@ export default function CodeRadar() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="section-eyebrow">
             <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Mühendisler İçin Kod Radarı</span>
+            <span>{t.eyebrow}</span>
           </div>
           <h2 className="section-title">
-            Temiz, tip güvenli ve <br />
-            <span>üretimde çalışan kaynak kodlar.</span>
+            {t.titleA} <br />
+            <span>{t.titleB}</span>
           </h2>
           <p className="section-lead">
-            Sadece tasarım değil, arka planda en güncel yazılım standartlarına sadık kalan modüler ve test edilmiş bir mühendislik mimarisi sunuyoruz.
+            {t.lead}
           </p>
 
           {/* Snippet Tabs */}
@@ -176,7 +179,7 @@ export default function CodeRadar() {
                     : 'bg-white text-[#515154] hover:text-[#1D1D1F] border border-black/[0.06]'
                 }`}
               >
-                {s.title}
+                {t.snippetTitles[idx] ?? s.title}
               </button>
             ))}
           </div>
@@ -190,8 +193,8 @@ export default function CodeRadar() {
               <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
               <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
               <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
-              <span className="ml-3 text-xs font-mono text-[#6E6E73] hidden sm:inline">
-                {current.file}
+              <span className="ms-3 text-xs font-mono text-[#6E6E73] hidden sm:inline">
+                <span dir="ltr">{current.file}</span>
               </span>
             </div>
 
@@ -200,12 +203,12 @@ export default function CodeRadar() {
               className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white flex items-center gap-1.5 transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Kopyalandı' : 'Kodu Kopyala'}</span>
+              <span>{copied ? t.copied : t.copy}</span>
             </button>
           </div>
 
           {/* Code Viewer Body */}
-          <div className="p-5 sm:p-6 overflow-x-auto text-xs font-mono leading-relaxed text-[#D2D2D7]">
+          <div dir="ltr" className="p-5 sm:p-6 overflow-x-auto text-xs font-mono leading-relaxed text-[#D2D2D7]">
             <pre>
               <code>{current.code}</code>
             </pre>
@@ -213,8 +216,8 @@ export default function CodeRadar() {
 
           {/* Terminal Footer */}
           <div className="px-5 py-2.5 bg-black/30 border-t border-white/5 flex items-center justify-between text-[11px] text-[#6E6E73]">
-            <span>Dil: {current.language.toUpperCase()}</span>
-            <span>Zero-Downtime Deployment Ready</span>
+            <span>{fmt(t.language, { lang: current.language.toUpperCase() })}</span>
+            <span>{t.footerNote}</span>
           </div>
         </div>
 

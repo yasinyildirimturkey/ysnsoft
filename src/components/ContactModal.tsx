@@ -12,6 +12,20 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { submitLead } from '@/lib/crm-client';
+import { useT, useLocale } from '@/i18n/I18nProvider';
+
+// Sunucuya giden değerler dilden bağımsızdır; görünen metinler t.products / t.budgets içinde aynı sırayla durur
+const PRODUCT_VALUES = [
+  'KGLEX LegalTech AI',
+  'HG Avukatlık & Açıkel Law',
+  'HaritaPlan / GeoPlan',
+  'Panelde Multi-Tenant SaaS',
+  'Flamantyou Kozmetik AI',
+  'Tarihi Samatya Mezecisi',
+  'Dolphin Bodrum Luxury',
+  'Şirketimize Özel Yazılım',
+];
+const BUDGET_VALUES = ['₺50.000 - ₺100.000', '₺100.000 - ₺300.000', '₺300.000 - ₺750.000', '₺750.000+'];
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -20,6 +34,8 @@ interface ContactModalProps {
 }
 
 export default function ContactModal({ isOpen, onClose, prefilledProduct }: ContactModalProps) {
+  const t = useT('contactModal');
+  const locale = useLocale();
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -58,7 +74,8 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
       message: formData.message
     });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Talep gönderilemedi.');
+      // Sunucu hata metinleri Türkçedir; diğer dillerde çevrilmiş genel mesaj gösterilir
+      setError(locale === 'tr' && err instanceof Error ? err.message : t.error);
       setLoading(false);
       return;
     }
@@ -87,7 +104,7 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
           <div className="flex items-center gap-2.5">
             <div className="w-2.5 h-2.5 rounded-full bg-[#0071E3]" />
             <h3 className="text-base font-semibold text-[#1D1D1F]">
-              Proje & Fiyat Teklifi Alın
+              {t.title}
             </h3>
           </div>
           <button
@@ -106,22 +123,22 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h4 className="text-2xl font-semibold text-[#1D1D1F] mb-2">
-                Talebiniz Alındı!
+                {t.successTitle}
               </h4>
               <p className="text-sm text-[#515154] max-w-md mx-auto mb-6">
-                Teşekkür ederiz. Talebiniz kaydedildi ve ekibimize iletildi. İhtiyacınızı inceleyip en kısa sürede sizinle iletişime geçeceğiz.
+                {t.successBody}
               </p>
               
               <div className="bg-[#F5F5F7] p-4 rounded-2xl border border-black/[0.04] text-xs text-[#1D1D1F] max-w-sm mx-auto mb-6">
-                <span className="text-[#6E6E73] block mb-1">Doğrudan İletişim</span>
-                <strong>destek@ysnsoft.com</strong> | <strong>+90 532 725 50 98</strong>
+                <span className="text-[#6E6E73] block mb-1">{t.directContact}</span>
+                <strong dir="ltr">destek@ysnsoft.com</strong> | <strong dir="ltr">+90 532 725 50 98</strong>
               </div>
 
               <button
                 onClick={handleReset}
                 className="apple-pill-btn px-8 py-3 text-sm font-medium"
               >
-                Tamamla
+                {t.done}
               </button>
             </div>
           ) : (
@@ -129,12 +146,12 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                    Adınız Soyadınız *
+                    {t.nameLabel}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Örn: Deniz Yılmaz"
+                    placeholder={t.namePlaceholder}
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
@@ -143,12 +160,12 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
 
                 <div>
                   <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                    Şirket / Büro Adınız *
+                    {t.companyLabel}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Örn: Yılmaz Hukuk & Mühendislik"
+                    placeholder={t.companyPlaceholder}
                     value={formData.company}
                     onChange={e => setFormData({ ...formData, company: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
@@ -159,12 +176,12 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                    İş E-Posta Adresi *
+                    {t.emailLabel}
                   </label>
                   <input
                     type="email"
                     required
-                    placeholder="deniz@sirketiniz.com"
+                    placeholder={t.emailPlaceholder}
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
@@ -173,12 +190,12 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
 
                 <div>
                   <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                    Telefon Numarası *
+                    {t.phoneLabel}
                   </label>
                   <input
                     type="tel"
                     required
-                    placeholder="0532 000 00 00"
+                    placeholder={t.phonePlaceholder}
                     value={formData.phone}
                     onChange={e => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
@@ -189,48 +206,42 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                    İlgilenilen Ürün / Sistem
+                    {t.productLabel}
                   </label>
                   <select
                     value={formData.product}
                     onChange={e => setFormData({ ...formData, product: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
                   >
-                    <option value="KGLEX LegalTech AI">KGLEX LegalTech AI (Hukuk & UYAP)</option>
-                    <option value="HG Avukatlık & Açıkel Law">HG Avukatlık & Açıkel Law Portalı</option>
-                    <option value="HaritaPlan / GeoPlan">HaritaPlan (3D CBS & İmar Md. 18)</option>
-                    <option value="Panelde Multi-Tenant SaaS">Panelde Multi-Tenant Portalı</option>
-                    <option value="Flamantyou Kozmetik AI">Flamantyou Kozmetik (E-Ticaret & AI)</option>
-                    <option value="Tarihi Samatya Mezecisi">Tarihi Samatya Mezecisi (Gıda & QR)</option>
-                    <option value="Dolphin Bodrum Luxury">Bodrum Luxury (Villa & VIP Concierge)</option>
-                    <option value="Şirketimize Özel Yazılım">Şirketimize Özel Yazılım Geliştirme</option>
+                    {PRODUCT_VALUES.map((value, i) => (
+                      <option key={value} value={value}>{t.products[i]}</option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
                   <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                    Öngörülen Bütçe Ölçeği
+                    {t.budgetLabel}
                   </label>
                   <select
                     value={formData.budget}
                     onChange={e => setFormData({ ...formData, budget: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
                   >
-                    <option value="₺50.000 - ₺100.000">₺50.000 - ₺100.000 (Giriş)</option>
-                    <option value="₺100.000 - ₺300.000">₺100.000 - ₺300.000 (Standart)</option>
-                    <option value="₺300.000 - ₺750.000">₺300.000 - ₺750.000 (Kurumsal)</option>
-                    <option value="₺750.000+">₺750.000+ (Holding / Multi-Tenant)</option>
+                    {BUDGET_VALUES.map((value, i) => (
+                      <option key={value} value={value}>{t.budgets[i]}</option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-semibold text-[#1D1D1F] block mb-1">
-                  Proje Notu & Beklentileriniz
+                  {t.messageLabel}
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="Mevcut sistemleriniz, ihtiyaç duyduğunuz entegrasyonlar veya hedefleriniz..."
+                  placeholder={t.messagePlaceholder}
                   value={formData.message}
                   onChange={e => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all resize-none"
@@ -239,7 +250,7 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
 
               <div className="flex items-center gap-2 text-[11px] text-[#6E6E73] pt-1">
                 <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                <span>Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır.</span>
+                <span>{t.privacy}</span>
               </div>
 
               {error && (
@@ -253,11 +264,11 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
                   className="w-full apple-pill-btn py-3.5 text-sm font-medium flex items-center justify-center gap-2 shadow-lg shadow-[#0071E3]/25 disabled:opacity-70"
                 >
                   {loading ? (
-                    <span>İletiliyor...</span>
+                    <span>{t.sending}</span>
                   ) : (
                     <>
-                      <span>Teklif Talebini Gönder</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>{t.submit}</span>
+                      <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                     </>
                   )}
                 </button>

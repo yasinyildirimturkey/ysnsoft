@@ -2,12 +2,18 @@
 
 import React, { useState } from 'react';
 import { Calculator, ArrowRight, TrendingUp, Clock, DollarSign, Sparkles } from 'lucide-react';
+import { useT, useLocale } from '@/i18n/I18nProvider';
+import { LOCALE_TAGS } from '@/i18n/config';
+import { fmt } from '@/i18n/format';
 
 interface RoiCalculatorProps {
   onOpenContact: (summary?: string) => void;
 }
 
 export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
+  const t = useT('roiCalculator');
+  const locale = useLocale();
+  const localeTag = LOCALE_TAGS[locale];
   const [employees, setEmployees] = useState(25);
   const [monthlyTransactions, setMonthlyTransactions] = useState(2500);
 
@@ -16,45 +22,45 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
   // YSNSOFT SaaS automates ~65% of this.
   const hoursSavedPerYear = Math.round(employees * 52 * 4);
   const costSavingsPerYear = Math.round(hoursSavedPerYear * 220); // ~₺220/hour avg employer cost
-  const roiMonths = (costSavingsPerYear > 400000) ? '1.5 - 2 Ay' : '2.5 - 3 Ay';
+  const roiMonths = (costSavingsPerYear > 400000) ? t.roiFast : t.roiSlow;
 
   const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(val);
+    return new Intl.NumberFormat(localeTag, { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(val);
   };
 
   return (
     <section className="py-16 sm:py-24 bg-white border-b border-black/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="section-eyebrow">
             <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Finansal Getiri (ROI) Simülatörü</span>
+            <span>{t.eyebrow}</span>
           </div>
           <h2 className="section-title">
-            Yazılım bir masraf değil, <br />
-            <span>en karlı yatırımınızdır.</span>
+            {t.titleA} <br />
+            <span>{t.titleB}</span>
           </h2>
           <p className="section-lead">
-            Şirket büyüklüğünüzü ve işlem hacminizi girin; YSNSOFT SaaS altyapısının yılda kaç saat ve kaç lira tasarruf ettireceğini görün.
+            {t.lead}
           </p>
         </div>
 
         {/* Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
-          
+
           {/* Sliders (7 Cols) */}
           <div className="lg:col-span-7 apple-card p-6 sm:p-8 bg-[#F5F5F7] border border-black/[0.07] space-y-8">
-            
+
             {/* Slider 1: Employees */}
             <div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-sm font-semibold text-[#1D1D1F]">
-                  Aktif Çalışan / Kullanıcı Sayısı
+                  {t.employeesLabel}
                 </span>
                 <span className="text-base font-bold text-[#0071E3] bg-white px-3 py-1 rounded-full border border-black/[0.06] shadow-2xs">
-                  {employees} Kişi
+                  {fmt(t.people, { n: employees })}
                 </span>
               </div>
               <input
@@ -67,9 +73,9 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 className="w-full accent-[#0071E3] cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-[#6E6E73] mt-1.5">
-                <span>5 Kişi</span>
-                <span>100 Kişi</span>
-                <span>250+ Kişi</span>
+                <span>{t.peopleMin}</span>
+                <span>{t.peopleMid}</span>
+                <span>{t.peopleMax}</span>
               </div>
             </div>
 
@@ -77,10 +83,10 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
             <div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-sm font-semibold text-[#1D1D1F]">
-                  Aylık Ortalama Fatura & Sipariş Hacmi
+                  {t.transactionsLabel}
                 </span>
                 <span className="text-base font-bold text-[#0071E3] bg-white px-3 py-1 rounded-full border border-black/[0.06] shadow-2xs">
-                  {monthlyTransactions.toLocaleString('tr-TR')} Adet
+                  {fmt(t.units, { n: monthlyTransactions.toLocaleString(localeTag) })}
                 </span>
               </div>
               <input
@@ -93,16 +99,16 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 className="w-full accent-[#0071E3] cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-[#6E6E73] mt-1.5">
-                <span>200 İşlem</span>
-                <span>15.000 İşlem</span>
-                <span>30.000+ İşlem</span>
+                <span>{fmt(t.transactions, { n: (200).toLocaleString(localeTag) })}</span>
+                <span>{fmt(t.transactions, { n: (15000).toLocaleString(localeTag) })}</span>
+                <span>{fmt(t.transactionsMax, { n: (30000).toLocaleString(localeTag) })}</span>
               </div>
             </div>
 
             <div className="p-3.5 bg-white rounded-2xl border border-black/[0.06] text-xs text-[#515154] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#0071E3] shrink-0" />
               <span>
-                Hesaplama; otomatik e-fatura kesimi, stok senkronizasyonu ve AI müşteri desteğinin rutin iş gücünden tasarruf ettiği verilerle modellenmiştir.
+                {t.note}
               </span>
             </div>
 
@@ -111,14 +117,14 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
           {/* Results Output (5 Cols) */}
           <div className="lg:col-span-5 apple-card p-6 sm:p-8 bg-white border border-black/[0.08] shadow-md">
             <span className="text-xs font-bold uppercase tracking-wider text-[#6E6E73] block mb-4">
-              Öngörülen Yıllık Tasarruf
+              {t.resultsTitle}
             </span>
 
             <div className="space-y-5 mb-8">
               <div className="bg-[#F5F5F7] p-4 rounded-2xl border border-black/[0.04]">
                 <div className="flex items-center gap-2 text-xs text-[#6E6E73] mb-1">
                   <DollarSign className="w-4 h-4 text-[#10B981]" />
-                  <span>Tahmini Yıllık Finansal Kazanç</span>
+                  <span>{t.gainLabel}</span>
                 </div>
                 <div className="text-3xl font-bold text-[#10B981] tracking-tight">
                   {formatCurrency(costSavingsPerYear)}
@@ -129,17 +135,17 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                 <div className="bg-[#F5F5F7] p-3.5 rounded-2xl border border-black/[0.04]">
                   <div className="flex items-center gap-1.5 text-xs text-[#6E6E73] mb-1">
                     <Clock className="w-3.5 h-3.5 text-[#0071E3]" />
-                    <span>Zaman Tasarrufu</span>
+                    <span>{t.timeLabel}</span>
                   </div>
                   <div className="text-xl font-bold text-[#1D1D1F]">
-                    {hoursSavedPerYear.toLocaleString('tr-TR')} Saat
+                    {fmt(t.hours, { n: hoursSavedPerYear.toLocaleString(localeTag) })}
                   </div>
                 </div>
 
                 <div className="bg-[#F5F5F7] p-3.5 rounded-2xl border border-black/[0.04]">
                   <div className="flex items-center gap-1.5 text-xs text-[#6E6E73] mb-1">
                     <TrendingUp className="w-3.5 h-3.5 text-[#8B5CF6]" />
-                    <span>Geri Dönüş (ROI)</span>
+                    <span>{t.roiLabel}</span>
                   </div>
                   <div className="text-xl font-bold text-[#1D1D1F]">
                     {roiMonths}
@@ -149,11 +155,11 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
             </div>
 
             <button
-              onClick={() => onOpenContact(`ROI Hesaplayıcı: ${employees} Kişi, ${monthlyTransactions} İşlem, Tahmini Tasarruf: ${formatCurrency(costSavingsPerYear)}`)}
+              onClick={() => onOpenContact(fmt(t.summary, { employees, transactions: monthlyTransactions, savings: formatCurrency(costSavingsPerYear) }))}
               className="w-full apple-pill-btn py-3.5 text-sm font-medium flex items-center justify-center gap-2 shadow-md shadow-[#0071E3]/20"
             >
-              <span>Bu Tasarrufu Başlatın</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{t.cta}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </button>
           </div>
 

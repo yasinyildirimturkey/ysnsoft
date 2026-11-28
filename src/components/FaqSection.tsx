@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle, MessageSquare } from 'lucide-react';
-import { FAQS } from '@/data/faq';
+import { useT, useFaqs } from '@/i18n/I18nProvider';
 
 
 export default function FaqSection({ onOpenContact }: { onOpenContact: () => void }) {
+  const t = useT('faqSection');
+  const FAQS = useFaqs();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -20,14 +22,14 @@ export default function FaqSection({ onOpenContact }: { onOpenContact: () => voi
         <div className="text-center mb-16">
           <div className="section-eyebrow">
             <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Sıkça Sorulan Sorular</span>
+            <span>{t.eyebrow}</span>
           </div>
           <h2 className="section-title">
-            Aklınıza takılan tüm sorular, <br />
-            <span>şeffaf yanıtlar.</span>
+            {t.titleA} <br />
+            <span>{t.titleB}</span>
           </h2>
           <p className="section-lead">
-            Süreçlerimiz, geçiş planlarımız ve güvenlik altyapımız hakkında merak edilenler.
+            {t.lead}
           </p>
         </div>
 
@@ -42,7 +44,7 @@ export default function FaqSection({ onOpenContact }: { onOpenContact: () => voi
               >
                 <button
                   onClick={() => toggle(idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4"
+                  className="w-full p-5 sm:p-6 text-start flex items-center justify-between gap-4"
                 >
                   <span className="text-sm sm:text-base font-semibold text-[#1D1D1F]">
                     {faq.question}
@@ -66,15 +68,15 @@ export default function FaqSection({ onOpenContact }: { onOpenContact: () => voi
 
         {/* Support Callout */}
         <div className="mt-12 text-center p-6 bg-white rounded-2xl border border-black/[0.06] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-left">
-            <span className="text-sm font-semibold text-[#1D1D1F] block">Farklı bir sorunuz mu var?</span>
-            <p className="text-xs text-[#6E6E73]">Kıdemli yazılım mimarlarımızla doğrudan görüşün.</p>
+          <div className="text-start">
+            <span className="text-sm font-semibold text-[#1D1D1F] block">{t.calloutTitle}</span>
+            <p className="text-xs text-[#6E6E73]">{t.calloutText}</p>
           </div>
           <button
             onClick={onOpenContact}
             className="apple-pill-btn px-6 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap"
           >
-            Bize Ulaşın
+            {t.calloutCta}
           </button>
         </div>
 
