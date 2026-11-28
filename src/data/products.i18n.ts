@@ -33,12 +33,12 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
     'hgavukatlik': {
       tagline: 'Corporate Law Firm Website, Multilingual Client Portal',
       categoryLabel: 'Law Firm Portals',
-      badge: 'Multilingual (TR/EN/DE/AR)',
+      badge: '5 Languages (TR/EN/DE/RU/AR)',
       shortDesc: 'A prestigious law firm portal built for international arbitration, corporate law and case tracking, where clients review their files securely and pay online.',
       longDesc: 'Developed for HG Avukatlık and Açıkel Law, this system includes a multilingual architecture in English, German, Arabic and Russian, a secure client login area, online approval of powers of attorney and contracts, and an integrated virtual POS collection module.',
       metrics: [
         { label: 'Type', value: 'Law firm website' },
-        { label: 'Languages', value: 'TR / EN / DE / AR' },
+        { label: 'Languages', value: 'TR / EN / DE / RU / AR' },
         { label: 'Section', value: 'Client area' }
       ],
       features: [
@@ -52,15 +52,15 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'International Trade & Arbitration Law Firm Web Portal',
       categoryLabel: 'Law Firm Portals',
       badge: 'Live in Production',
-      shortDesc: 'A prestigious multilingual law office portal offering international arbitration, immigration law and corporate advisory services.',
-      longDesc: 'Developed for Açıkel Law, this infrastructure includes full SEO compatibility in English, German and Russian, an online appointment calendar and a client document sharing area.',
+      shortDesc: 'A prestigious law office portal offering international arbitration, immigration law and corporate advisory services.',
+      longDesc: 'Developed for Açıkel Law, this infrastructure includes search-engine-friendly Turkish pages, an online appointment calendar and a client document sharing area.',
       metrics: [
         { label: 'Type', value: 'Law firm website' },
-        { label: 'Languages', value: 'TR / EN / DE' },
+        { label: 'Language', value: 'Turkish' },
         { label: 'Focus', value: 'Trade & arbitration' }
       ],
       features: [
-        'Multilingual Corporate Legal Department Presentation and Articles',
+        'Corporate Legal Department Presentation and Articles',
         'Client Contact & Online Consultation Appointment Form',
         'Mobile-Friendly Modern Cupertino UI Design',
         'SSL-Secured Communication Channels Compliant with KVKK (Turkey’s Personal Data Protection Law)'
@@ -237,12 +237,12 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
     'hgavukatlik': {
       tagline: 'Website für Wirtschaftskanzleien, mehrsprachiges Mandantenportal',
       categoryLabel: 'Kanzleiportale',
-      badge: 'Mehrsprachig (TR/EN/DE/AR)',
+      badge: '5 Sprachen (TR/EN/DE/RU/AR)',
       shortDesc: 'Ein repräsentatives Kanzleiportal für internationale Schiedsverfahren, Gesellschaftsrecht und Verfahrensverfolgung, in dem Mandanten ihre Akten sicher einsehen und online bezahlen.',
       longDesc: 'Das für HG Avukatlık und Açıkel Law entwickelte System umfasst eine mehrsprachige Architektur in Englisch, Deutsch, Arabisch und Russisch, einen sicheren Login-Bereich für Mandanten, die Online-Bestätigung von Vollmachten und Verträgen sowie ein integriertes Modul für den Zahlungseinzug über virtuelles POS.',
       metrics: [
         { label: 'Art', value: 'Kanzlei-Website' },
-        { label: 'Sprachen', value: 'TR / EN / DE / AR' },
+        { label: 'Sprachen', value: 'TR / EN / DE / RU / AR' },
         { label: 'Bereich', value: 'Mandantenbereich' }
       ],
       features: [
@@ -256,15 +256,15 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'Webportal einer Kanzlei für internationales Handels- und Schiedsrecht',
       categoryLabel: 'Kanzleiportale',
       badge: 'Live im Einsatz',
-      shortDesc: 'Ein repräsentatives, mehrsprachiges Kanzleiportal mit Leistungen in den Bereichen internationale Schiedsverfahren, Ausländerrecht und Unternehmensberatung.',
-      longDesc: 'Die für Açıkel Law entwickelte Infrastruktur umfasst vollständige SEO-Konformität in Englisch, Deutsch und Russisch, einen Online-Terminkalender und einen Bereich für den Austausch von Mandantenunterlagen.',
+      shortDesc: 'Ein repräsentatives Kanzleiportal mit Leistungen in den Bereichen internationale Schiedsverfahren, Ausländerrecht und Unternehmensberatung.',
+      longDesc: 'Die für Açıkel Law entwickelte Infrastruktur umfasst suchmaschinenfreundliche türkischsprachige Seiten, einen Online-Terminkalender und einen Bereich für den Austausch von Mandantenunterlagen.',
       metrics: [
         { label: 'Art', value: 'Kanzlei-Website' },
-        { label: 'Sprachen', value: 'TR / EN / DE' },
+        { label: 'Sprache', value: 'Türkisch' },
         { label: 'Schwerpunkt', value: 'Handel & Schiedsverfahren' }
       ],
       features: [
-        'Mehrsprachige Vorstellung der Rechtsabteilung für Unternehmen und Fachartikel',
+        'Vorstellung der Rechtsabteilung für Unternehmen und Fachartikel',
         'Kontaktformular für Mandanten und Terminanfrage für die Online-Beratung',
         'Modernes, für Mobilgeräte optimiertes Cupertino-UI-Design',
         'SSL-gesicherte Kommunikationskanäle gemäß KVKK (dem türkischen Datenschutzgesetz)'
@@ -441,12 +441,12 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
     'hgavukatlik': {
       tagline: 'Корпоративный сайт юридической фирмы, многоязычный клиентский портал',
       categoryLabel: 'Юридические порталы',
-      badge: 'Многоязычный (TR/EN/DE/AR)',
+      badge: '5 языков (TR/EN/DE/RU/AR)',
       shortDesc: 'Престижный юридический портал, созданный для международного арбитража, корпоративного права и ведения дел: клиенты безопасно просматривают свои дела и платят онлайн.',
       longDesc: 'Система, разработанная для HG Avukatlık и Açıkel Law, включает многоязычную архитектуру на английском, немецком, арабском и русском языках, защищённую зону входа для клиентов, онлайн-подтверждение доверенностей и договоров и встроенный модуль приёма платежей через виртуальный POS.',
       metrics: [
         { label: 'Тип', value: 'Сайт юридической фирмы' },
-        { label: 'Языки', value: 'TR / EN / DE / AR' },
+        { label: 'Языки', value: 'TR / EN / DE / RU / AR' },
         { label: 'Раздел', value: 'Клиентский раздел' }
       ],
       features: [
@@ -460,15 +460,15 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'Веб-портал юридической фирмы по международной торговле и арбитражу',
       categoryLabel: 'Юридические порталы',
       badge: 'В эксплуатации',
-      shortDesc: 'Престижный многоязычный портал юридического бюро, оказывающего услуги в сфере международного арбитража, права иностранцев и корпоративного консалтинга.',
-      longDesc: 'Инфраструктура, разработанная для Açıkel Law, включает полную SEO-совместимость на английском, немецком и русском языках, онлайн-календарь записи на приём и раздел обмена документами с клиентами.',
+      shortDesc: 'Престижный портал юридического бюро, оказывающего услуги в сфере международного арбитража, права иностранцев и корпоративного консалтинга.',
+      longDesc: 'Инфраструктура, разработанная для Açıkel Law, включает оптимизированные для поисковых систем страницы на турецком языке, онлайн-календарь записи на приём и раздел обмена документами с клиентами.',
       metrics: [
         { label: 'Тип', value: 'Сайт юридической фирмы' },
-        { label: 'Языки', value: 'TR / EN / DE' },
+        { label: 'Язык', value: 'Турецкий' },
         { label: 'Сфера', value: 'Торговля и арбитраж' }
       ],
       features: [
-        'Многоязычная презентация корпоративного юридического департамента и статьи',
+        'Презентация корпоративного юридического департамента и статьи',
         'Форма связи для клиентов и записи на онлайн-консультацию',
         'Современный дизайн Cupertino UI, адаптированный для мобильных устройств',
         'Каналы связи с защитой SSL, соответствующие KVKK (турецкому закону о защите персональных данных)'
@@ -645,12 +645,12 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
     'hgavukatlik': {
       tagline: 'موقع مؤسسي لمكتب محاماة، وبوابة موكلين متعددة اللغات',
       categoryLabel: 'البوابات القانونية',
-      badge: 'متعدد اللغات (TR/EN/DE/AR)',
+      badge: '5 لغات (TR/EN/DE/RU/AR)',
       shortDesc: 'بوابة قانونية مرموقة طُوّرت للتحكيم الدولي وقانون الشركات ومتابعة الدعاوى، يطّلع فيها الموكلون على ملفاتهم بأمان ويدفعون عبر الإنترنت.',
       longDesc: 'يتضمن هذا النظام، الذي طُوّر لصالح HG Avukatlık و Açıkel Law، بنية متعددة اللغات بالإنجليزية والألمانية والعربية والروسية، ومنطقة دخول آمنة للموكلين، واعتماد الوكالات والعقود عبر الإنترنت، ووحدة تحصيل متكاملة عبر نقطة بيع افتراضية.',
       metrics: [
         { label: 'النوع', value: 'موقع مكتب محاماة' },
-        { label: 'اللغات', value: 'TR / EN / DE / AR' },
+        { label: 'اللغات', value: 'TR / EN / DE / RU / AR' },
         { label: 'القسم', value: 'منطقة الموكلين' }
       ],
       features: [
@@ -664,15 +664,15 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'بوابة ويب لمكتب محاماة متخصص في التجارة الدولية والتحكيم',
       categoryLabel: 'البوابات القانونية',
       badge: 'قيد التشغيل الفعلي',
-      shortDesc: 'بوابة مرموقة متعددة اللغات لمكتب محاماة يقدّم خدمات التحكيم الدولي وقانون الأجانب والاستشارات المؤسسية.',
-      longDesc: 'تتضمن هذه البنية، التي طُوّرت لصالح Açıkel Law، توافقًا كاملًا مع SEO باللغات الإنجليزية والألمانية والروسية، وتقويمًا لحجز المواعيد عبر الإنترنت، ومساحة لمشاركة مستندات الموكلين.',
+      shortDesc: 'بوابة مرموقة لمكتب محاماة يقدّم خدمات التحكيم الدولي وقانون الأجانب والاستشارات المؤسسية.',
+      longDesc: 'تتضمن هذه البنية، التي طُوّرت لصالح Açıkel Law، صفحات باللغة التركية متوافقة مع محركات البحث، وتقويمًا لحجز المواعيد عبر الإنترنت، ومساحة لمشاركة مستندات الموكلين.',
       metrics: [
         { label: 'النوع', value: 'موقع مكتب محاماة' },
-        { label: 'اللغات', value: 'TR / EN / DE' },
+        { label: 'اللغة', value: 'التركية' },
         { label: 'المجال', value: 'التجارة والتحكيم' }
       ],
       features: [
-        'تعريف متعدد اللغات بالقسم القانوني المؤسسي مع المقالات',
+        'تعريف بالقسم القانوني المؤسسي مع المقالات',
         'نموذج تواصل للموكلين وحجز موعد استشارة عبر الإنترنت',
         'تصميم عصري بواجهة Cupertino UI متوافق مع الهاتف المحمول',
         'قنوات تواصل مؤمّنة بـ SSL ومتوافقة مع KVKK (قانون حماية البيانات الشخصية التركي)'

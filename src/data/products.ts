@@ -69,12 +69,12 @@ export const PRODUCTS: Product[] = [
     tagline: 'Kurumsal Hukuk Bürosu Web Sitesi, Çok Dilli Müvekkil Portalı',
     category: 'legal',
     categoryLabel: 'Hukuk Portalları',
-    badge: 'Çok Dilli (TR/EN/DE/AR)',
+    badge: 'Çok Dilli (TR/EN/DE/RU/AR)',
     shortDesc: 'Uluslararası tahkim, şirketler hukuku ve dava takibi için geliştirilmiş; müvekkillerin güvenle dosya incelediği ve online ödeme yaptığı prestijli hukuk portalı.',
     longDesc: 'HG Avukatlık ve Açıkel Hukuk için geliştirilen bu sistem; İngilizce, Almanca, Arapça ve Rusça çok dilli mimari, güvenli müvekkil giriş alanı, online vekalet & sözleşme onayı ve entegre sanal POS tahsilat modülü içerir.',
     metrics: [
       { label: 'Tür', value: 'Hukuk bürosu sitesi' },
-      { label: 'Diller', value: 'TR / EN / DE / AR' },
+      { label: 'Diller', value: 'TR / EN / DE / RU / AR' },
       { label: 'Bölüm', value: 'Müvekkil alanı' }
     ],
     features: [
@@ -99,15 +99,15 @@ export const PRODUCTS: Product[] = [
     category: 'legal',
     categoryLabel: 'Hukuk Portalları',
     badge: 'Canlıda Yayında',
-    shortDesc: 'Uluslararası tahkim, yabancılar hukuku ve kurumsal danışmanlık hizmetleri sunan çok dilli prestijli hukuk ofisi portali.',
-    longDesc: 'Açıkel Hukuk için geliştirilmiş bu altyapı; İngilizce, Almanca ve Rusça dillerinde tam SEO uyumluluğu, online randevu takvimi ve müvekkil evrak paylaşım alanı içerir.',
+    shortDesc: 'Uluslararası tahkim, yabancılar hukuku ve kurumsal danışmanlık hizmetleri sunan prestijli hukuk ofisi portali.',
+    longDesc: 'Açıkel Hukuk için geliştirilmiş bu altyapı; arama motoru uyumlu Türkçe sayfalar, online randevu takvimi ve müvekkil evrak paylaşım alanı içerir.',
     metrics: [
       { label: 'Tür', value: 'Hukuk bürosu sitesi' },
-      { label: 'Diller', value: 'TR / EN / DE' },
+      { label: 'Dil', value: 'Türkçe' },
       { label: 'Alan', value: 'Ticaret & tahkim' }
     ],
     features: [
-      'Çok Dilli Kurumsal Hukuk Departmanı Tanıtımı ve Makaleler',
+      'Kurumsal Hukuk Departmanı Tanıtımı ve Makaleler',
       'Müvekkil İletişim & Online Danışmanlık Randevu Formu',
       'Mobil Uyumlu Modern Cupertino UI Tasarımı',
       'SSL & KVKK Uyumlu İletişim Kanalları'

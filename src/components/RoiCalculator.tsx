@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Calculator, ArrowRight, TrendingUp, Clock, DollarSign, Sparkles } from 'lucide-react';
 import { useT, useLocale } from '@/i18n/I18nProvider';
 import { LOCALE_TAGS } from '@/i18n/config';
-import { fmt } from '@/i18n/format';
+import { fmt, plural } from '@/i18n/format';
 
 interface RoiCalculatorProps {
   onOpenContact: (summary?: string) => void;
@@ -60,7 +60,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                   {t.employeesLabel}
                 </span>
                 <span className="text-base font-bold text-[#0071E3] bg-white px-3 py-1 rounded-full border border-black/[0.06] shadow-2xs">
-                  {fmt(t.people, { n: employees })}
+                  {plural(localeTag, employees, t.people, { n: employees })}
                 </span>
               </div>
               <input
@@ -86,7 +86,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                   {t.transactionsLabel}
                 </span>
                 <span className="text-base font-bold text-[#0071E3] bg-white px-3 py-1 rounded-full border border-black/[0.06] shadow-2xs">
-                  {fmt(t.units, { n: monthlyTransactions.toLocaleString(localeTag) })}
+                  {plural(localeTag, monthlyTransactions, t.units, { n: monthlyTransactions.toLocaleString(localeTag) })}
                 </span>
               </div>
               <input
@@ -138,7 +138,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     <span>{t.timeLabel}</span>
                   </div>
                   <div className="text-xl font-bold text-[#1D1D1F]">
-                    {fmt(t.hours, { n: hoursSavedPerYear.toLocaleString(localeTag) })}
+                    {plural(localeTag, hoursSavedPerYear, t.hours, { n: hoursSavedPerYear.toLocaleString(localeTag) })}
                   </div>
                 </div>
 

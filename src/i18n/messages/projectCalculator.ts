@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/config';
+import type { Plural } from '@/i18n/format';
 
 /**
  * types / scales / addons dizileri ProjectCalculator.tsx içindeki PROJECT_TYPES / SCALES / ADDONS
@@ -39,7 +40,7 @@ const tr = {
   ready: 'Hazır',
   selectedInfra: 'Seçilen Altyapı',
   timelineLabel: 'Tahmini Canlıya Alış Süresi',
-  weeksRange: '{min} - {max} Hafta',
+  weeksRange: { other: '{min} - {max} Hafta' } as Plural,
   timelineNote: 'Sprint bazlı haftalık test ortamı ve aşamalı teslimat dahildir.',
   stackLabel: 'Önerilen Mimari Yığın',
   stackNote: 'Bulut Yedekleme & SSL Koruması Dahil',
@@ -85,7 +86,7 @@ const en: Messages = {
   ready: 'Ready',
   selectedInfra: 'Selected Platform',
   timelineLabel: 'Estimated Time to Go-Live',
-  weeksRange: '{min} - {max} Weeks',
+  weeksRange: { other: '{min} - {max} Weeks' },
   timelineNote: 'Includes a sprint-based weekly test environment and phased delivery.',
   stackLabel: 'Recommended Architecture Stack',
   stackNote: 'Cloud Backup & SSL Protection Included',
@@ -129,7 +130,7 @@ const de: Messages = {
   ready: 'Bereit',
   selectedInfra: 'Gewählte Plattform',
   timelineLabel: 'Geschätzte Zeit bis zum Go-Live',
-  weeksRange: '{min} - {max} Wochen',
+  weeksRange: { other: '{min} - {max} Wochen' },
   timelineNote: 'Inklusive sprintbasierter wöchentlicher Testumgebung und stufenweiser Lieferung.',
   stackLabel: 'Empfohlener Architektur-Stack',
   stackNote: 'Cloud-Backup & SSL-Schutz inklusive',
@@ -173,7 +174,7 @@ const ru: Messages = {
   ready: 'Готово',
   selectedInfra: 'Выбранная платформа',
   timelineLabel: 'Ориентировочный срок запуска',
-  weeksRange: '{min} - {max} нед.',
+  weeksRange: { other: '{min} - {max} нед.' },
   timelineNote: 'Включены еженедельная тестовая среда по спринтам и поэтапная сдача.',
   stackLabel: 'Рекомендуемый стек архитектуры',
   stackNote: 'Облачное резервное копирование и SSL-защита включены',
@@ -217,7 +218,7 @@ const ar: Messages = {
   ready: 'جاهز',
   selectedInfra: 'المنصة المختارة',
   timelineLabel: 'المدة التقديرية حتى الإطلاق',
-  weeksRange: '{min} - {max} أسابيع',
+  weeksRange: { two: '{min} - {max} أسبوع', few: '{min} - {max} أسابيع', many: '{min} - {max} أسبوعًا', other: '{min} - {max} أسبوع' },
   timelineNote: 'يشمل بيئة اختبار أسبوعية لكل دورة عمل وتسليمًا على مراحل.',
   stackLabel: 'حزمة التقنيات المقترحة',
   stackNote: 'يشمل النسخ الاحتياطي السحابي وحماية SSL',

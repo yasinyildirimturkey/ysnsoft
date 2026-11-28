@@ -9,8 +9,9 @@ import {
   ShieldCheck,
   Cpu
 } from 'lucide-react';
-import { useT } from '@/i18n/I18nProvider';
-import { fmt } from '@/i18n/format';
+import { useLocale, useT } from '@/i18n/I18nProvider';
+import { LOCALE_TAGS } from '@/i18n/config';
+import { fmt, plural } from '@/i18n/format';
 
 interface ProjectCalculatorProps {
   onConfigureSubmit: (summary: string) => void;
@@ -44,6 +45,7 @@ const ADDONS = [
 
 export default function ProjectCalculator({ onConfigureSubmit }: ProjectCalculatorProps) {
   const t = useT('projectCalculator');
+  const locale = useLocale();
   const [selectedType, setSelectedType] = useState<string>('kglex');
   const [selectedScale, setSelectedScale] = useState<string>('growth');
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['payment-efat', 'ai-bot']);
@@ -217,7 +219,7 @@ export default function ProjectCalculator({ onConfigureSubmit }: ProjectCalculat
                   <span>{t.timelineLabel}</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-semibold text-[#1D1D1F]">
-                  {fmt(t.weeksRange, { min: estimatedWeeks - 1, max: estimatedWeeks + 1 })}
+                  {plural(LOCALE_TAGS[locale], estimatedWeeks + 1, t.weeksRange, { min: estimatedWeeks - 1, max: estimatedWeeks + 1 })}
                 </div>
                 <p className="text-[11px] text-[#6E6E73] mt-1">
                   {t.timelineNote}
