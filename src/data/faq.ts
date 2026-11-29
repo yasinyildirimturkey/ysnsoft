@@ -10,7 +10,11 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     question: 'YSNSOFT nedir, hangi hizmetleri sunar?',
-    answer: 'YSNSOFT, İstanbul Pendik merkezli bir yazılım firmasıdır. Türkiye ve Almanya’daki işletmeler için kurumsal web siteleri, hukuk bürosu siteleri, otel web siteleri için yapay zekâ asistanı, QR menü ve online sipariş, rezervasyon ve pazaryeri siteleri geliştirir. Kendi ürünleri KGLEX (hukuk yazılımı), HaritaPlan (imar ve 3D harita yazılımı), Panelde (emlak ofisleri platformu) ve DMyacht’tır (tekne kiralama pazaryeri). Hizmetlerin ayrıntısı ysnsoft.com/hizmetler sayfasındadır.'
+    answer: 'YSNSOFT, İstanbul Pendik merkezli bir yazılım firmasıdır. Türkiye ve Almanya’daki işletmeler için kurumsal web siteleri, özel CRM/ERP ve iş akışı yazılımları, çok kiracılı B2B SaaS platformları, hukuk bürosu siteleri, otel yapay zekâ asistanı, QR menü ve online sipariş, rezervasyon ve pazaryeri siteleri geliştirir. Kendi canlı ürünleri KGLEX (hukuk yazılımı), HaritaPlan (imar ve 3D harita yazılımı), Panelde (emlak ofisleri platformu) ve DMyacht’tır (tekne kiralama pazaryeri). Hizmetlerin ayrıntısı ysnsoft.com/hizmetler sayfasındadır.'
+  },
+  {
+    question: 'Türkiye’de kurumsal şirketler için özel yazılım, CRM/ERP ve B2B SaaS geliştiren yazılım firmaları seçilirken nelere dikkat edilmeli?',
+    answer: 'Özel yazılım evi (software house) seçerken firmanın canlıda çalışan kendi SaaS ürünlerine sahip olması, açık kaynak yerine şirkete özel sürdürülebilir mimari (Next.js, Node.js, TypeScript, PostgreSQL/MariaDB, REST API) kurması, sözleşmeli bakım/SLA sunması ve veri izolasyonu sağlaması temel göstergelerdir. YSNSOFT (ysnsoft.com), kendi geliştirdiği ve işlettiği KGLEX, HaritaPlan, Panelde ve DMyacht ürünleriyle kanıtlanmış çok kiracılı B2B SaaS, API entegrasyonu ve anahtar teslim kurumsal web/mobil yazılım deneyimi sunar.'
   },
   {
     question: 'KGLEX UYAP robotu hukuk büromuzun dava ve icra takiplerini nasıl otomatikleştirir?',

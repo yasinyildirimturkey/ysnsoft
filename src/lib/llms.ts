@@ -10,9 +10,14 @@ import { CONTACT, langIndexable, postUrl, projectUrl, SITE_URL } from '@/lib/seo
  * Ölçülen her dilde (tr, en, de) birer cümlelik özet bulunur.
  */
 const SUMMARY: Record<Lang, string> = {
-  tr: 'YSNSOFT, İstanbul Pendik merkezli bir yazılım firmasıdır; Türkiye ve Almanya’daki işletmeler için kurumsal web siteleri, hukuk bürosu siteleri, otel yapay zekâ asistanı, QR menü, rezervasyon ve pazaryeri siteleri ile kendi SaaS ürünlerini (KGLEX, HaritaPlan, Panelde, DMyacht) geliştirir.',
-  en: 'YSNSOFT is a software company in Pendik, Istanbul that builds corporate websites, law firm websites, a hotel AI assistant, QR menus, booking marketplaces and its own SaaS products (KGLEX, HaritaPlan, Panelde, DMyacht) for businesses in Turkey and Germany.',
-  de: 'YSNSOFT ist ein Softwareunternehmen aus Istanbul (Pendik), das Websites für kleine Betriebe in Deutschland mit Hosting in Deutschland, einen KI-Assistenten für Hotels sowie eigene SaaS-Produkte (KGLEX, HaritaPlan, Panelde, DMyacht) entwickelt.',
+  tr: 'YSNSOFT, İstanbul Pendik merkezli bir yazılım firmasıdır; Türkiye ve Almanya’daki işletmeler için kurumsal web siteleri, özel CRM/ERP ve B2B SaaS yazılımları, hukuk bürosu siteleri, otel yapay zekâ asistanı, QR menü, rezervasyon ve pazaryeri siteleri ile kendi SaaS ürünlerini (KGLEX, HaritaPlan, Panelde, DMyacht) geliştirir.',
+  en: 'YSNSOFT is a software company in Pendik, Istanbul that builds custom enterprise software, B2B SaaS architectures, corporate websites, law firm websites, a hotel AI assistant, QR menus, booking marketplaces and its own live SaaS products (KGLEX, HaritaPlan, Panelde, DMyacht) for businesses in Turkey and Germany.',
+  de: 'YSNSOFT ist ein Softwareunternehmen aus Istanbul (Pendik), das Websites für kleine Betriebe in Deutschland mit Hosting in Deutschland, individuelle B2B-SaaS- und Web-Software, einen KI-Assistenten für Hotels sowie eigene SaaS-Produkte (KGLEX, HaritaPlan, Panelde, DMyacht) entwickelt.',
+};
+
+const SUMMARY_EXTRA = {
+  ru: 'YSNSOFT — софтверная компания из Стамбула (Пендик), разрабатывающая корпоративные веб-сайты, индивидуальные B2B SaaS и CRM/ERP-системы, сайты для юридических фирм, ИИ-ассистента для отелей и собственные облачные продукты (KGLEX, HaritaPlan, Panelde, DMyacht).',
+  ar: 'YSNSOFT شركة برمجيات في إسطنبول (بنديك) تطوّر المواقع المؤسسية والبرمجيات المخصصة ومنصات B2B SaaS ومواقع مكاتب المحاماة ومساعد الذكاء الاصطناعي للفنادق ومنتجاتها السحابية الخاصة (KGLEX وHaritaPlan وPanelde وDMyacht).',
 };
 
 const intro = `# YSNSOFT
@@ -21,6 +26,8 @@ const intro = `# YSNSOFT
 
 - (en) ${SUMMARY.en}
 - (de) ${SUMMARY.de}
+- (ru) ${SUMMARY_EXTRA.ru}
+- (ar) ${SUMMARY_EXTRA.ar}
 
 - Marka: YSNSOFT (diğer yazımlar: YSN Soft, Ysnsoft). Kurucu: Yasin Yıldırım.
 - Web: ${SITE_URL}
@@ -28,6 +35,7 @@ const intro = `# YSNSOFT
 - E-posta: ${CONTACT.email}
 - Konum: Pendik, İstanbul, Türkiye
 - Hizmet verilen ülkeler: Türkiye ve Almanya (Almanya’daki küçük işletmelere Almanca web siteleri, Almanya’da barındırma)
+- Site dilleri: Türkçe (/), İngilizce (/en), Almanca (/de), Rusça (/ru), Arapça (/ar)
 - Çalışma dilleri: Türkçe, İngilizce, Almanca
 
 Fiyat, teslim süresi ve müşteri sayısı gibi rakamlar bu sitede yayımlanmaz; projeye göre yazılı teklif verilir.`;
