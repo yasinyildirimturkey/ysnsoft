@@ -204,6 +204,35 @@ async function tick() {
   }
 }
 
+// ── Posta Merkezi: 5 dakikada bir bütün aktif hesapların IMAP senkronu ──
+// Yalnız üretimde (zamanlayıcı zaten yalnız üretimde başlar; ayrıca dışa bağlantı kilidi de denetlenir).
+// Kapatma: POSTA_SENKRON_KAPALI=true. Çakışma koruması: süreç içinde bir tur bitmeden yenisi başlamaz; süreçler arasında
+// her 5 dakikalık dilimi ilk işaretleyen süreç çalıştırır (claim). Bu işaretler 1 günden eski olunca silinir.
+const POSTA_ARALIK_MS = 5 * 60_000;
+let postaCalisiyor = false;
+async function postaTick() {
+  if (postaCalisiyor || process.env.POSTA_SENKRON_KAPALI === 'true') return;
+  const { day } = berlinNow();
+  const dilim = Math.floor(Date.now() / POSTA_ARALIK_MS);
+  if (!claim('posta-senkron', `${day}-${dilim}`)) return;
+  postaCalisiyor = true;
+  try {
+    const { gercekBaglanti } = await import('@/lib/posta/baglanti');
+    if (!gercekBaglanti()) return;
+    const { tumunuSenkronla } = await import('@/lib/posta/senkron');
+    const sonuc = await tumunuSenkronla();
+    record('posta-senkron', { ok: sonuc.every((s) => !s.error), hesap: sonuc.length, alinan: sonuc.reduce((t, s) => t + s.alinan, 0), hata: sonuc.filter((s) => s.error).length });
+  } catch (e) {
+    record('posta-senkron', { ok: false, error: e instanceof Error ? e.message.slice(0, 300) : 'hata' });
+  } finally {
+    postaCalisiyor = false;
+    try {
+      const sinir = Date.now() - 86_400_000;
+      for (const f of fs.readdirSync(DIR)) if (f.startsWith('posta-senkron-') && f.endsWith('.done') && fs.statSync(path.join(DIR, f)).mtimeMs < sinir) fs.rmSync(path.join(DIR, f), { force: true });
+    } catch { /* yok say */ }
+  }
+}
+
 let started = false;
 /** Sunucu açılışında bir kez çağrılır (instrumentation.ts). */
 export function startScheduler() {
@@ -211,4 +240,8 @@ export function startScheduler() {
   started = true;
   setTimeout(() => { void tick(); }, 2 * 60_000); // açılıştan 2 dk sonra ilk bakış
   setInterval(() => { void tick(); }, TICK_MS).unref?.();
+  if (process.env.NODE_ENV === 'production') {
+    setTimeout(() => { void postaTick(); }, 3 * 60_000);
+    setInterval(() => { void postaTick(); }, POSTA_ARALIK_MS).unref?.();
+  }
 }

@@ -1,0 +1,136 @@
+'use client';
+
+import { useState } from 'react';
+import { AlertTriangle, KeyRound, Pencil, Plus, Star, Trash2 } from 'lucide-react';
+import type { PostaHesap } from '@/lib/posta/tipler';
+import { postaApi } from '@/lib/posta/istemci';
+import Pencere, { useOnay } from './Pencere';
+import HesapFormu from './HesapFormu';
+import { tamTarih } from './yardimcilar';
+
+export function AnahtarYokUyarisi() {
+  return (
+    <div role="alert" className="flex items-start gap-2.5 p-3 rounded-xl bg-red-50 border border-red-200 text-[13px] text-red-800">
+      <KeyRound className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+      <span>
+        Sunucuda <code className="font-mono font-semibold">POSTA_SIFRE_ANAHTARI</code> tanımlı değil. Parolalar şifrelenemeyeceği için
+        hesap eklenemez ve değiştirilemez. Anahtarı sunucu ortamına ekleyip uygulamayı yeniden başlatın.
+      </span>
+    </div>
+  );
+}
+
+export default function HesapYoneticisi({
+  acik,
+  kapat,
+  hesaplar,
+  anahtarVar,
+  ilkForm,
+  onDegisti,
+  duyur,
+}: {
+  acik: boolean;
+  kapat: () => void;
+  hesaplar: PostaHesap[];
+  anahtarVar: boolean;
+  /** Açılışta doğrudan "yeni hesap" formu */
+  ilkForm: boolean;
+  onDegisti: () => void;
+  duyur: (m: string, hata?: boolean) => void;
+}) {
+  // undefined: liste · null: yeni hesap · PostaHesap: düzenle
+  const [duzenlenen, setDuzenlenen] = useState<PostaHesap | null | undefined>(ilkForm ? null : undefined);
+  const { onayla, pencere } = useOnay();
+
+  const sil = async (h: PostaHesap) => {
+    const evet = await onayla({
+      baslik: `“${h.etiket}” hesabı silinsin mi?`,
+      metin: `${h.email} hesabı ve bu panelde tutulan iletilerinin yerel kopyası silinir. Sunucudaki posta kutusuna dokunulmaz; oradaki iletiler yerinde kalır.`,
+      evet: 'Hesabı sil',
+      tehlikeli: true,
+    });
+    if (!evet) return;
+    try {
+      await postaApi.hesapSil(h.id);
+      duyur(`${h.etiket} hesabı silindi.`);
+      onDegisti();
+    } catch (e) {
+      duyur(e instanceof Error ? e.message : 'Hesap silinemedi.', true);
+    }
+  };
+
+  const baslik = duzenlenen === undefined ? 'Posta hesapları' : duzenlenen === null ? 'Yeni hesap' : `${duzenlenen.etiket} — düzenle`;
+
+  return (
+    <Pencere baslik={baslik} acik={acik} kapat={kapat} genislik="sm:max-w-2xl">
+      {duzenlenen !== undefined ? (
+        <div className="space-y-4">
+          {!anahtarVar && <AnahtarYokUyarisi />}
+          <HesapFormu
+            key={duzenlenen?.id ?? 'yeni'}
+            hesap={duzenlenen}
+            hesaplar={hesaplar}
+            anahtarVar={anahtarVar}
+            onIptal={() => (ilkForm && !hesaplar.length ? kapat() : setDuzenlenen(undefined))}
+            onKaydedildi={(h) => {
+              duyur(duzenlenen ? `${h.etiket} kaydedildi.` : `${h.etiket} eklendi. İlk postalar “Yenile” ile alınır.`);
+              setDuzenlenen(undefined);
+              onDegisti();
+            }}
+          />
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {!anahtarVar && <AnahtarYokUyarisi />}
+          {hesaplar.length === 0 ? (
+            <p className="text-[14px] text-[#515154]">Henüz posta hesabı yok.</p>
+          ) : (
+            <ul className="divide-y divide-black/[0.06] rounded-2xl border border-black/[0.08]">
+              {hesaplar.map((h) => (
+                <li key={h.id} className="flex items-center gap-3 p-3">
+                  <span aria-hidden="true" className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: h.renk }} />
+                  <div className="flex-1 min-w-0">
+                    <p className="flex items-center gap-1.5 min-w-0">
+                      <span className="font-semibold text-[14px] truncate">{h.etiket}</span>
+                      {h.varsayilan && (
+                        <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-medium text-[#0071E3]">
+                          <Star className="w-3 h-3 fill-current" aria-hidden="true" /> varsayılan
+                        </span>
+                      )}
+                      {!h.aktif && <span className="shrink-0 text-[11px] font-medium text-[#6E6E73]">kapalı</span>}
+                    </p>
+                    <p className="text-[13px] text-[#515154] truncate">{h.email}</p>
+                    <p className="text-[12px] text-[#6E6E73]">
+                      Son senkron: {h.sonSenkron ? tamTarih(h.sonSenkron) : 'henüz yok'}
+                    </p>
+                    {h.sonHata && (
+                      <p className="mt-0.5 flex items-start gap-1 text-[12px] text-amber-800 break-words">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-px" aria-hidden="true" />
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{h.sonHata}</span>
+                      </p>
+                    )}
+                  </div>
+                  <button type="button" onClick={() => setDuzenlenen(h)} aria-label={`${h.etiket} hesabını düzenle`} className="w-11 h-11 flex items-center justify-center rounded-full text-[#515154] hover:bg-black/[0.05]">
+                    <Pencil className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => sil(h)} aria-label={`${h.etiket} hesabını sil`} className="w-11 h-11 flex items-center justify-center rounded-full text-[#515154] hover:text-red-600 hover:bg-red-50">
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button
+            type="button"
+            onClick={() => setDuzenlenen(null)}
+            disabled={!anahtarVar}
+            className="apple-pill-btn flex items-center justify-center gap-2 w-full sm:w-auto px-5 min-h-11 text-[14px] font-semibold"
+          >
+            <Plus className="w-4 h-4" aria-hidden="true" /> Hesap ekle
+          </button>
+        </div>
+      )}
+      {pencere}
+    </Pencere>
+  );
+}

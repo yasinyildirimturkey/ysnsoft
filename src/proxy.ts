@@ -4,17 +4,63 @@ import { OWN_DEVICE_COOKIE, ownDeviceCookieOptions, SESSION_COOKIE, verifySessio
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALES, localePath, type Locale } from '@/i18n/config';
 
 /**
- * İki görev:
- * 1. /admin sayfalarını oturumsuz ziyaretçilere kapatır. API rotaları ayrıca kendi içinde `requireAdmin`
- *    ile korunur; bu dosya yalnızca sayfa yönlendirmesi içindir, tek başına güvenlik sınırı değildir.
- * 2. Öneksiz (Türkçe) genel sayfalarda ziyaretçiyi cihazının diline yönlendirir: önce ziyaretçinin dil
+ * Üç görev:
+ * 1. /admin ve /posta sayfalarını oturumsuz ziyaretçilere kapatır. API rotaları ayrıca kendi içinde `requireAdmin` /
+ *    `requireRole` ile korunur; bu dosya yalnızca sayfa yönlendirmesi içindir, tek başına güvenlik sınırı değildir.
+ * 2. Posta alan adında (mail.ysnsoft.com; yerelde mail.localhost) "/" adresi /posta'ya yeniden yazılır ve dil
+ *    yönlendirmesi yapılmaz. /admin/login, /api/* ve statik dosyalar o alan adında da olduğu gibi çalışır.
+ * 3. Öneksiz (Türkçe) genel sayfalarda ziyaretçiyi cihazının diline yönlendirir: önce ziyaretçinin dil
  *    seçici ile seçtiği dil (çerez), yoksa tarayıcının/telefonun dil ayarı (Accept-Language).
  *    Arama motoru botları ve dil başlığı göndermeyen istekler Türkçe sayfada kalır.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return adminGate(request);
+  if (pathname === '/posta' || pathname.startsWith('/posta/')) return postaGate(request, false);
+  if (isMailHost(request)) {
+    // Posta alan adında genel site sayfalarına dil yönlendirmesi uygulanmaz
+    return pathname === '/' ? postaGate(request, true) : NextResponse.next();
+  }
   return languageRedirect(request) ?? NextResponse.next();
+}
+
+const MAIL_HOSTS = new Set(['mail.ysnsoft.com', 'mail.localhost']);
+
+/** İstek alan adı (ters vekil arkasında X-Forwarded-Host), küçük harf ve portsuz */
+function isMailHost(request: NextRequest): boolean {
+  const raw = request.headers.get('x-forwarded-host')?.split(',')[0] || request.headers.get('host') || request.nextUrl.hostname;
+  const host = raw.trim().toLowerCase().replace(/:\d+$/, '');
+  return MAIL_HOSTS.has(host);
+}
+
+/** Girişten sonra dönülebilecek yerler (açık yönlendirmeye karşı izin listesi) */
+const SONRA_ONEKLERI = ['/posta', '/admin'];
+
+/**
+ * `?sonra=` değerini doğrular: yalnız aynı kökenli, tek "/" ile başlayan ve izin listesindeki yollar.
+ * Aynı kural src/app/(tr)/admin/login/page.tsx içinde de var (istemci bileşeni bu dosyayı içe aktaramaz).
+ */
+export function guvenliSonra(raw: string | null | undefined): string | null {
+  if (!raw || raw.length > 512) return null;
+  if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return null;
+  let url: URL;
+  try {
+    url = new URL(raw, 'http://yerel.invalid');
+  } catch {
+    return null;
+  }
+  if (url.origin !== 'http://yerel.invalid') return null;
+  const p = url.pathname;
+  if (p === '/admin/login' || !SONRA_ONEKLERI.some((o) => p === o || p.startsWith(`${o}/`))) return null;
+  return p + url.search + url.hash;
+}
+
+function markOwnDevice(request: NextRequest, response: NextResponse) {
+  // Zaten girişli cihazlar da işaretlensin (yalnızca girişte değil): demo açılışları bizden sayılmaz
+  if (request.cookies.get(OWN_DEVICE_COOKIE)?.value !== '1') {
+    response.cookies.set(OWN_DEVICE_COOKIE, '1', ownDeviceCookieOptions);
+  }
+  return response;
 }
 
 function adminGate(request: NextRequest) {
@@ -24,19 +70,37 @@ function adminGate(request: NextRequest) {
   if (request.nextUrl.pathname === '/admin/davet') return NextResponse.next();
 
   if (isLoginPage) {
-    return session ? NextResponse.redirect(new URL('/admin', request.url)) : NextResponse.next();
+    if (!session) return NextResponse.next();
+    const sonra = guvenliSonra(request.nextUrl.searchParams.get('sonra')) ?? '/admin';
+    return NextResponse.redirect(new URL(sonra, request.url));
   }
 
   if (!session) {
     return NextResponse.redirect(new URL('/admin/login', request.url));
   }
 
-  // Zaten girişli cihazlar da işaretlensin (yalnızca girişte değil): demo açılışları bizden sayılmaz
-  const response = NextResponse.next();
-  if (request.cookies.get(OWN_DEVICE_COOKIE)?.value !== '1') {
-    response.cookies.set(OWN_DEVICE_COOKIE, '1', ownDeviceCookieOptions);
+  return markOwnDevice(request, NextResponse.next());
+}
+
+/** /posta: /admin ile aynı oturum şartı; oturumsuz ziyaretçi girişe, girişten sonra geri buraya döner */
+function postaGate(request: NextRequest, rewriteRoot: boolean) {
+  const session = verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+  if (!session) {
+    const sonra = rewriteRoot ? '/posta' : guvenliSonra(request.nextUrl.pathname + request.nextUrl.search) ?? '/posta';
+    const login = new URL('/admin/login', request.url);
+    login.searchParams.set('sonra', sonra);
+    return NextResponse.redirect(login);
   }
-  return response;
+  let response: NextResponse;
+  if (rewriteRoot) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/posta';
+    response = NextResponse.rewrite(url);
+  } else {
+    response = NextResponse.next();
+  }
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return markOwnDevice(request, response);
 }
 
 /**
@@ -82,6 +146,7 @@ function languageRedirect(request: NextRequest): NextResponse | null {
 }
 
 export const config = {
-  // Dil yönlendirmesi yalnız beş dilde karşılığı olan öneksiz sayfalarda çalışır
-  matcher: ['/admin', '/admin/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*'],
+  // Dil yönlendirmesi yalnız beş dilde karşılığı olan öneksiz sayfalarda çalışır; /posta oturum kapısıdır
+  // ("/" posta alan adında /posta'ya yeniden yazılır)
+  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*'],
 };

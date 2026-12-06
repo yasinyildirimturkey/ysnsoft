@@ -768,6 +768,16 @@ export default function AdminDashboardPage() {
               })}
             </div>
           ))}
+          {/* Posta Merkezi ayrı ekran (/posta); yalnız Süper Admin — yetki /api/posta/* tarafında da denetlenir */}
+          {activeUserRole === 'superadmin' && (
+            <a
+              href="/posta"
+              className="shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium rounded-full md:rounded-xl whitespace-nowrap transition-colors text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04]"
+            >
+              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="md:flex-1 text-left">Posta</span>
+            </a>
+          )}
         </nav>
 
         {/* Alt bölüm: oturum ve kısayollar (yalnızca masaüstü) */}

@@ -19,6 +19,7 @@ export const ADMIN_MODULES = [
   'seo-geo',
   'glm',
   'settings',
+  'posta',
 ] as const;
 export type AdminModule = (typeof ADMIN_MODULES)[number];
 
@@ -44,6 +45,7 @@ export const MODULE_LABELS: Record<AdminModule, string> = {
   'seo-geo': 'SEO & GEO',
   glm: 'Yapay Zekâ Stüdyosu',
   settings: 'Sistem Ayarları',
+  posta: 'Posta Merkezi',
 };
 
 const ALL_WRITE = Object.fromEntries(ADMIN_MODULES.map((m) => [m, 'write'])) as Record<AdminModule, AccessLevel>;

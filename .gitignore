@@ -70,3 +70,5 @@ next-env.d.ts
 /data/notifications.json
 /data/notif-seen.json
 /data/last-crash.json
+# Posta Merkezi: iletiler, ekler ve şifreli posta kutusu parolaları yalnız sunucuda
+/data/posta/

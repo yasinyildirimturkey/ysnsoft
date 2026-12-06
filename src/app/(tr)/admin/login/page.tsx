@@ -4,6 +4,25 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Layers, Lock, Mail, ArrowRight, ArrowLeft, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react';
 
+/**
+ * Girişten sonra dönülecek yer (`?sonra=`): yalnız aynı kökenli, tek "/" ile başlayan ve izin listesindeki yollar
+ * (açık yönlendirme olmasın). Aynı kural src/proxy.ts → guvenliSonra içinde de var.
+ */
+function guvenliSonra(raw: string | null): string | null {
+  if (!raw || raw.length > 512) return null;
+  if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return null;
+  let url: URL;
+  try {
+    url = new URL(raw, 'http://yerel.invalid');
+  } catch {
+    return null;
+  }
+  if (url.origin !== 'http://yerel.invalid') return null;
+  const p = url.pathname;
+  if (p === '/admin/login' || !['/posta', '/admin'].some((o) => p === o || p.startsWith(`${o}/`))) return null;
+  return p + url.search + url.hash;
+}
+
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
@@ -28,7 +47,13 @@ export default function AdminLoginPage() {
       const data = await res.json().catch(() => null);
 
       if (res.ok && data?.success) {
-        router.replace('/admin');
+        const sonra = guvenliSonra(new URLSearchParams(window.location.search).get('sonra'));
+        if (sonra && !sonra.startsWith('/admin')) {
+          // Posta Merkezi ayrı kök düzende: tam sayfa geçişi
+          window.location.assign(sonra);
+          return;
+        }
+        router.replace(sonra ?? '/admin');
         router.refresh();
         return;
       }
