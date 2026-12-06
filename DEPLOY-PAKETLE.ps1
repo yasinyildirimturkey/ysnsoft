@@ -5,6 +5,10 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 Write-Host "`n=== [1/4] YSNSOFT Production Build Başlatılıyor ===" -ForegroundColor Cyan
+# node:sqlite'in stderr'e yazdigi ExperimentalWarning, ErrorActionPreference='Stop' altinda
+# PowerShell'de NativeCommandError'a donusup paketlemeyi yarida kesiyordu (derleme aslinda basarili).
+# Uyariyi susturarak build adiminin bu yanlis hatayla durmasini engelliyoruz.
+$env:NODE_NO_WARNINGS = '1'
 npm run build
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path '.next\BUILD_ID')) {
   Write-Host '*** Next.js BUILD HATASI! Paketleme iptal edildi. ***' -ForegroundColor Red
