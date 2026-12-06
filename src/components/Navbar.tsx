@@ -29,6 +29,8 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Oturum durumu (null: bilinmiyor). Çerez httpOnly olduğundan JS okuyamaz; sunucudan sorulur.
+  const [oturumlu, setOturumlu] = useState<boolean | null>(null);
 
   // Kaydırma durumu + okuma ilerlemesi + aktif bölüm (tek, rAF ile sınırlanmış dinleyici)
   useEffect(() => {
@@ -65,6 +67,16 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
     };
   }, []);
 
+  // Oturum açıksa "Giriş" yerine "Panele dön" gösterilir
+  useEffect(() => {
+    let iptal = false;
+    fetch('/api/admin/session', { cache: 'no-store', credentials: 'same-origin' })
+      .then((r) => r.json())
+      .then((d) => { if (!iptal) setOturumlu(Boolean(d?.authenticated)); })
+      .catch(() => { if (!iptal) setOturumlu(false); });
+    return () => { iptal = true; };
+  }, []);
+
   // Mobil menü: Escape ile kapanır, açıkken sayfa kaymaz
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -84,6 +96,10 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
     setMobileMenuOpen(false);
     onScrollTo(id);
   };
+
+  // Tek giriş kapısı: personel/yönetim. Açık oturumda panele döndürür. (Admin yolları yerelleştirilmez.)
+  const girisHref = oturumlu ? '/admin' : '/admin/login';
+  const girisEtiket = oturumlu ? t.panel : t.giris;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
@@ -147,6 +163,14 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                   className="px-3 py-2 text-[13px] font-medium rounded-full text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors"
                 >
                   {t.blog}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={girisHref}
+                  className="px-3 py-2 text-[13px] font-medium rounded-full text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors whitespace-nowrap"
+                >
+                  {girisEtiket}
                 </a>
               </li>
             </ul>
@@ -232,6 +256,11 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                 <li>
                   <a href={lp('/blog')} className="block px-4 py-3 text-[15px] font-medium text-[#1D1D1F] rounded-2xl hover:bg-black/[0.04]">
                     {t.blogMobile}
+                  </a>
+                </li>
+                <li>
+                  <a href={girisHref} className="block px-4 py-3 text-[15px] font-medium text-[#1D1D1F] rounded-2xl hover:bg-black/[0.04]">
+                    {girisEtiket}
                   </a>
                 </li>
               </ul>
