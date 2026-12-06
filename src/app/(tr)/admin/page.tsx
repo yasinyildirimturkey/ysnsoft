@@ -778,6 +778,16 @@ export default function AdminDashboardPage() {
               <span className="md:flex-1 text-left">Posta</span>
             </a>
           )}
+          {/* Şifre Kasası ayrı ekran (/kasa); yalnız Süper Admin. İçerik tarayıcıda ana parolayla çözülür */}
+          {activeUserRole === 'superadmin' && (
+            <a
+              href="/kasa"
+              className="shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium rounded-full md:rounded-xl whitespace-nowrap transition-colors text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04]"
+            >
+              <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="md:flex-1 text-left">Kasa</span>
+            </a>
+          )}
         </nav>
 
         {/* Alt bölüm: oturum ve kısayollar (yalnızca masaüstü) */}

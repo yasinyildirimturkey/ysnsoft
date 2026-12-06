@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALES, localePath, type Loca
 
 /**
  * Üç görev:
- * 1. /admin ve /posta sayfalarını oturumsuz ziyaretçilere kapatır. API rotaları ayrıca kendi içinde `requireAdmin` /
+ * 1. /admin, /posta ve /kasa sayfalarını oturumsuz ziyaretçilere kapatır. API rotaları ayrıca kendi içinde `requireAdmin` /
  *    `requireRole` ile korunur; bu dosya yalnızca sayfa yönlendirmesi içindir, tek başına güvenlik sınırı değildir.
  * 2. Posta alan adında (mail.ysnsoft.com; yerelde mail.localhost) "/" adresi /posta'ya yeniden yazılır ve dil
  *    yönlendirmesi yapılmaz. /admin/login, /api/* ve statik dosyalar o alan adında da olduğu gibi çalışır.
@@ -17,6 +17,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return adminGate(request);
   if (pathname === '/posta' || pathname.startsWith('/posta/')) return postaGate(request, false);
+  if (pathname === '/kasa' || pathname.startsWith('/kasa/')) return postaGate(request, false, '/kasa');
   if (isMailHost(request)) {
     // Posta alan adında genel site sayfalarına dil yönlendirmesi uygulanmaz
     return pathname === '/' ? postaGate(request, true) : NextResponse.next();
@@ -34,7 +35,7 @@ function isMailHost(request: NextRequest): boolean {
 }
 
 /** Girişten sonra dönülebilecek yerler (açık yönlendirmeye karşı izin listesi) */
-const SONRA_ONEKLERI = ['/posta', '/admin'];
+const SONRA_ONEKLERI = ['/posta', '/kasa', '/admin'];
 
 /**
  * `?sonra=` değerini doğrular: yalnız aynı kökenli, tek "/" ile başlayan ve izin listesindeki yollar.
@@ -82,12 +83,18 @@ function adminGate(request: NextRequest) {
   return markOwnDevice(request, NextResponse.next());
 }
 
-/** /posta: /admin ile aynı oturum şartı; oturumsuz ziyaretçi girişe, girişten sonra geri buraya döner */
-function postaGate(request: NextRequest, rewriteRoot: boolean) {
+/**
+ * /posta ve /kasa: /admin ile aynı oturum şartı; oturumsuz ziyaretçi girişe, girişten sonra geri buraya döner.
+ * Kasa sayfası ayrıca önbelleğe alınmaz, başka sitede çerçeve içinde açılamaz ve çıkış bağlantılarında adres sızdırmaz.
+ */
+function postaGate(request: NextRequest, rewriteRoot: boolean, kok: '/posta' | '/kasa' = '/posta') {
   const session = verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
   if (!session) {
-    const sonra = rewriteRoot ? '/posta' : guvenliSonra(request.nextUrl.pathname + request.nextUrl.search) ?? '/posta';
+    const sonra = rewriteRoot ? kok : guvenliSonra(request.nextUrl.pathname + request.nextUrl.search) ?? kok;
     const login = new URL('/admin/login', request.url);
+    // Alan adı elle DEĞİŞTİRİLMEZ (06.12.2026): iisnode arkasında request.url iç adrestir (localhost:3000) ve Next,
+    // aynı kökene giden yönlendirmeyi kendisi dış adrese çevirir. Host başlığını elle yazınca canlıda
+    // "http://ysnsoft.com:3000/…" gibi ölü bir adres üretildi. /admin kapısıyla aynı yol kullanılır.
     login.searchParams.set('sonra', sonra);
     return NextResponse.redirect(login);
   }
@@ -100,6 +107,12 @@ function postaGate(request: NextRequest, rewriteRoot: boolean) {
     response = NextResponse.next();
   }
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (kok === '/kasa') {
+    response.headers.set('Cache-Control', 'private, no-store');
+    response.headers.set('Referrer-Policy', 'no-referrer');
+    response.headers.set('X-Frame-Options', 'DENY');
+    response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
+  }
   return markOwnDevice(request, response);
 }
 
@@ -148,5 +161,5 @@ function languageRedirect(request: NextRequest): NextResponse | null {
 export const config = {
   // Dil yönlendirmesi yalnız beş dilde karşılığı olan öneksiz sayfalarda çalışır; /posta oturum kapısıdır
   // ("/" posta alan adında /posta'ya yeniden yazılır)
-  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*'],
+  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/kasa', '/kasa/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*'],
 };

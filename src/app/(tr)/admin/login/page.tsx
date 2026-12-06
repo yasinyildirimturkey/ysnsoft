@@ -19,7 +19,7 @@ function guvenliSonra(raw: string | null): string | null {
   }
   if (url.origin !== 'http://yerel.invalid') return null;
   const p = url.pathname;
-  if (p === '/admin/login' || !['/posta', '/admin'].some((o) => p === o || p.startsWith(`${o}/`))) return null;
+  if (p === '/admin/login' || !['/posta', '/kasa', '/admin'].some((o) => p === o || p.startsWith(`${o}/`))) return null;
   return p + url.search + url.hash;
 }
 

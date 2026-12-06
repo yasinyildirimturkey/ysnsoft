@@ -72,3 +72,4 @@ next-env.d.ts
 /data/last-crash.json
 # Posta Merkezi: iletiler, ekler ve şifreli posta kutusu parolaları yalnız sunucuda
 /data/posta/
+/data/kasa/

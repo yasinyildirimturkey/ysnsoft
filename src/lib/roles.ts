@@ -20,6 +20,7 @@ export const ADMIN_MODULES = [
   'glm',
   'settings',
   'posta',
+  'kasa',
 ] as const;
 export type AdminModule = (typeof ADMIN_MODULES)[number];
 
@@ -46,6 +47,7 @@ export const MODULE_LABELS: Record<AdminModule, string> = {
   glm: 'Yapay Zekâ Stüdyosu',
   settings: 'Sistem Ayarları',
   posta: 'Posta Merkezi',
+  kasa: 'Şifre Kasası',
 };
 
 const ALL_WRITE = Object.fromEntries(ADMIN_MODULES.map((m) => [m, 'write'])) as Record<AdminModule, AccessLevel>;
