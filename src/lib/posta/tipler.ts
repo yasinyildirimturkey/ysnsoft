@@ -50,6 +50,21 @@ export interface HesaplarYaniti {
 }
 
 /**
+ * GET /api/posta/onerilen → { success, kutular } — sunucumuzdaki kendi sitelerimizin kutuları, tek tıkla ekleme için.
+ * Parola içermez; yalnız hangi kutuların zaten ekli olduğunu (`eklendi`) bildirir.
+ */
+export interface OnerilenKutu {
+  email: string;
+  etiket: string;
+  gonderenAd: string;
+  eklendi: boolean;
+}
+export interface OnerilenYaniti {
+  success: true;
+  kutular: OnerilenKutu[];
+}
+
+/**
  * POST /api/posta/hesaplar (yeni) · PUT /api/posta/hesaplar/[id] (güncelle; boş parola = eskisi korunur)
  * DELETE /api/posta/hesaplar/[id] (hesap + yereldeki iletileri silinir; sunucudaki kutuya dokunulmaz)
  * Yanıt: { success, hesap: PostaHesap }

@@ -11,6 +11,7 @@ import type {
   IletiIslemGirdisi,
   IletiListesi,
   IletiYaniti,
+  OnerilenYaniti,
   PostaHesap,
   PostaKlasor,
   SenkronYaniti,
@@ -62,6 +63,7 @@ export interface ListeSorgusu {
 
 export const postaApi = {
   hesaplar: () => istek<HesaplarYaniti>('/api/posta/hesaplar'),
+  onerilenler: () => istek<OnerilenYaniti>('/api/posta/onerilen'),
   hesapEkle: (g: HesapGirdisi) => istek<{ success: true; hesap: PostaHesap }>('/api/posta/hesaplar', json('POST', g)),
   hesapGuncelle: (id: number, g: HesapGirdisi) =>
     istek<{ success: true; hesap: PostaHesap }>(`/api/posta/hesaplar/${id}`, json('PUT', g)),

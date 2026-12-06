@@ -1,12 +1,22 @@
 'use client';
 
-import { useState } from 'react';
-import { AlertTriangle, KeyRound, Pencil, Plus, Star, Trash2 } from 'lucide-react';
-import type { PostaHesap } from '@/lib/posta/tipler';
+import { useEffect, useState } from 'react';
+import { AlertTriangle, KeyRound, Pencil, Plus, Star, Trash2, Zap } from 'lucide-react';
+import type { HesapGirdisi, OnerilenKutu, PostaHesap } from '@/lib/posta/tipler';
 import { postaApi } from '@/lib/posta/istemci';
 import Pencere, { useOnay } from './Pencere';
 import HesapFormu from './HesapFormu';
 import { tamTarih } from './yardimcilar';
+
+/** Önerilen kutudan hesap taslağı (Plesk: mail.<alan>, IMAP 993 SSL, SMTP 465 SSL). Parola elle girilir. */
+function onerilenTaslak(k: OnerilenKutu): HesapGirdisi {
+  const host = `mail.${k.email.split('@')[1] || ''}`;
+  return {
+    etiket: k.etiket, email: k.email, gonderenAd: k.gonderenAd,
+    imapHost: host, imapPort: 993, imapSecure: true, imapUser: k.email,
+    smtpHost: host, smtpPort: 465, smtpSecure: 'ssl', smtpUser: k.email, aktif: true,
+  };
+}
 
 export function AnahtarYokUyarisi() {
   return (
@@ -40,7 +50,25 @@ export default function HesapYoneticisi({
 }) {
   // undefined: liste · null: yeni hesap · PostaHesap: düzenle
   const [duzenlenen, setDuzenlenen] = useState<PostaHesap | null | undefined>(ilkForm ? null : undefined);
+  // Önerilen kutudan gelen taslak (yeni hesap formu için ön doldurma)
+  const [taslak, setTaslak] = useState<HesapGirdisi | null>(null);
+  const [onerilen, setOnerilen] = useState<OnerilenKutu[]>([]);
   const { onayla, pencere } = useOnay();
+
+  // Önerilen kutuları açılışta bir kez getir (başarısızsa bölüm gizli kalır)
+  useEffect(() => {
+    if (!acik) return;
+    let iptal = false;
+    postaApi.onerilenler().then((r) => { if (!iptal) setOnerilen(r.kutular); }).catch(() => undefined);
+    return () => { iptal = true; };
+  }, [acik]);
+
+  // Henüz eklenmemiş önerilen kutular (anlık hesaplar listesine göre)
+  const ekliEmails = new Set(hesaplar.map((h) => h.email.toLowerCase()));
+  const kalanOneri = onerilen.filter((k) => !ekliEmails.has(k.email.toLowerCase()));
+
+  const yeniForm = (t: HesapGirdisi | null) => { setTaslak(t); setDuzenlenen(null); };
+  const formuKapat = () => { setTaslak(null); setDuzenlenen(undefined); };
 
   const sil = async (h: PostaHesap) => {
     const evet = await onayla({
@@ -67,14 +95,15 @@ export default function HesapYoneticisi({
         <div className="space-y-4">
           {!anahtarVar && <AnahtarYokUyarisi />}
           <HesapFormu
-            key={duzenlenen?.id ?? 'yeni'}
+            key={duzenlenen?.id ?? taslak?.email ?? 'yeni'}
             hesap={duzenlenen}
             hesaplar={hesaplar}
             anahtarVar={anahtarVar}
-            onIptal={() => (ilkForm && !hesaplar.length ? kapat() : setDuzenlenen(undefined))}
+            taslak={taslak}
+            onIptal={() => (ilkForm && !hesaplar.length ? kapat() : formuKapat())}
             onKaydedildi={(h) => {
               duyur(duzenlenen ? `${h.etiket} kaydedildi.` : `${h.etiket} eklendi. İlk postalar “Yenile” ile alınır.`);
-              setDuzenlenen(undefined);
+              formuKapat();
               onDegisti();
             }}
           />
@@ -120,13 +149,36 @@ export default function HesapYoneticisi({
               ))}
             </ul>
           )}
+          {anahtarVar && kalanOneri.length > 0 && (
+            <div className="rounded-2xl border border-black/[0.08] bg-[#F5F5F7] p-3 space-y-2">
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#1D1D1F]">
+                <Zap className="w-4 h-4 text-[#0071E3]" aria-hidden="true" /> Sunucu kutuları
+              </p>
+              <p className="text-[12px] text-[#6E6E73]">
+                Sitelerimizin kutuları hazır. Tıkla, yalnız parolasını bir kez gir, kaydet. Sunucu bilgileri otomatik dolar.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {kalanOneri.map((k) => (
+                  <button
+                    key={k.email}
+                    type="button"
+                    onClick={() => yeniForm(onerilenTaslak(k))}
+                    title={k.email}
+                    className="inline-flex items-center gap-1 min-h-9 px-3 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F] hover:border-[#0071E3] hover:text-[#0071E3]"
+                  >
+                    <Plus className="w-3.5 h-3.5" aria-hidden="true" /> {k.etiket}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <button
             type="button"
-            onClick={() => setDuzenlenen(null)}
+            onClick={() => yeniForm(null)}
             disabled={!anahtarVar}
             className="apple-pill-btn flex items-center justify-center gap-2 w-full sm:w-auto px-5 min-h-11 text-[14px] font-semibold"
           >
-            <Plus className="w-4 h-4" aria-hidden="true" /> Hesap ekle
+            <Plus className="w-4 h-4" aria-hidden="true" /> {hesaplar.length ? 'Başka hesap ekle' : 'Elle hesap ekle'}
           </button>
         </div>
       )}

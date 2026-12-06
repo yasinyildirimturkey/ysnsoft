@@ -274,7 +274,7 @@ export default function PostaUygulama() {
   if (!hv) {
     orta = <Bekleme hata={hesapHata} yeniden={() => void hesaplariYukle()} />;
   } else if (!hesaplar.length) {
-    orta = <Hosgeldin anahtarVar={hv.anahtarVar} ekle={() => setYonet({ no: Date.now(), ilkForm: true })} />;
+    orta = <Hosgeldin anahtarVar={hv.anahtarVar} ekle={() => setYonet({ no: Date.now(), ilkForm: false })} />;
   } else {
     orta = (
       <>

@@ -41,7 +41,7 @@ function hazirAyar(ad: HazirAd, email: string): Pick<Alanlar, 'imapHost' | 'imap
   return { imapHost: host, imapPort: '993', imapSecure: true, smtpHost: host, smtpPort: '465', smtpSecure: 'ssl' };
 }
 
-function baslangic(h: PostaHesap | null, hesaplar: PostaHesap[]): Alanlar {
+function baslangic(h: PostaHesap | null, hesaplar: PostaHesap[], taslak?: HesapGirdisi | null): Alanlar {
   if (h) {
     return {
       etiket: h.etiket, email: h.email, gonderenAd: h.gonderenAd ?? '', renk: h.renk,
@@ -50,31 +50,46 @@ function baslangic(h: PostaHesap | null, hesaplar: PostaHesap[]): Alanlar {
       aktif: h.aktif, varsayilan: h.varsayilan,
     };
   }
-  return {
+  const bos: Alanlar = {
     etiket: '', email: '', gonderenAd: '', renk: HESAP_RENKLERI[hesaplar.length % HESAP_RENKLERI.length],
     imapHost: '', imapPort: '993', imapSecure: true, imapUser: '', imapPass: '',
     smtpHost: '', smtpPort: '465', smtpSecure: 'ssl', smtpUser: '', smtpPass: '',
     aktif: true, varsayilan: hesaplar.length === 0,
   };
+  // Önerilen kutudan "tek tıkla ekle": sunucu bilgileri dolu gelir, yalnız parola girilir. Parola/renk/varsayılan bosta kalir.
+  if (taslak) {
+    return {
+      ...bos,
+      etiket: taslak.etiket, email: taslak.email, gonderenAd: taslak.gonderenAd ?? '',
+      imapHost: taslak.imapHost, imapPort: String(taslak.imapPort ?? 993), imapSecure: taslak.imapSecure !== false, imapUser: taslak.imapUser,
+      smtpHost: taslak.smtpHost, smtpPort: String(taslak.smtpPort ?? 465), smtpSecure: taslak.smtpSecure ?? 'ssl', smtpUser: taslak.smtpUser,
+    };
+  }
+  return bos;
 }
 
 export default function HesapFormu({
   hesap,
   hesaplar,
   anahtarVar,
+  taslak,
   onKaydedildi,
   onIptal,
 }: {
   hesap: PostaHesap | null;
   hesaplar: PostaHesap[];
   anahtarVar: boolean;
+  /** Yeni hesap için önceden doldurulmuş taslak (önerilen kutu); parola yine elle girilir */
+  taslak?: HesapGirdisi | null;
   onKaydedildi: (h: PostaHesap) => void;
   onIptal: () => void;
 }) {
   const id = useId();
-  const [f, setF] = useState<Alanlar>(() => baslangic(hesap, hesaplar));
-  // Düzenlemede bütün alanlar "dokunulmuş" sayılır: e-posta değişse de sunucu bilgileri kendiliğinden değişmez
-  const [dokunulan, setDokunulan] = useState<Set<OtoAlan>>(() => new Set(hesap ? ['imapHost', 'imapUser', 'smtpHost', 'smtpUser'] : []));
+  const [f, setF] = useState<Alanlar>(() => baslangic(hesap, hesaplar, taslak));
+  // Hazır gelen sunucu bilgileri (düzenleme ya da taslak) "dokunulmuş" sayılır: e-posta değişse de kendiliğinden değişmez
+  const [dokunulan, setDokunulan] = useState<Set<OtoAlan>>(() => new Set(hesap || taslak ? ['imapHost', 'imapUser', 'smtpHost', 'smtpUser'] : []));
+  // Taslaktan gelen yeni hesapta ilk odak parolaya (adres zaten dolu)
+  const odakParola = !hesap && !!taslak;
   const [ayniParola, setAyniParola] = useState(!hesap);
   const [hazir, setHazir] = useState<HazirAd | null>(null);
   const [test, setTest] = useState<BaglantiTesti | null>(null);
@@ -178,7 +193,7 @@ export default function HesapFormu({
         <legend className="sr-only">Hesap bilgileri</legend>
         <div>
           <label htmlFor={`${id}-email`} className={etiketCls}>E-posta adresi</label>
-          <input id={`${id}-email`} data-ilk-odak type="email" inputMode="email" autoComplete="off" value={f.email} onChange={(e) => emailDegis(e.target.value)} placeholder="info@siteniz.com" className={giris} />
+          <input id={`${id}-email`} data-ilk-odak={odakParola ? undefined : true} type="email" inputMode="email" autoComplete="off" value={f.email} onChange={(e) => emailDegis(e.target.value)} placeholder="info@siteniz.com" className={giris} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -258,6 +273,7 @@ export default function HesapFormu({
                 <label htmlFor={`${id}-${tur}-pass`} className={etiketCls}>Parola</label>
                 <input
                   id={`${id}-${tur}-pass`}
+                  data-ilk-odak={odakParola && tur === 'imap' ? true : undefined}
                   type="password"
                   autoComplete="new-password"
                   value={tur === 'imap' ? f.imapPass : f.smtpPass}
