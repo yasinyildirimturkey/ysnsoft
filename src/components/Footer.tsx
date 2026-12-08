@@ -134,8 +134,21 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
               {t.companyTitle}
             </h5>
             <ul className="space-y-2.5">
-              {t.company.map((item) => (
-                <li key={item}><span className="hover:text-[#1D1D1F] cursor-pointer">{item}</span></li>
+              {t.company.map((item, idx) => (
+                <li key={item}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (idx === 0) onScrollTo('hero');
+                      else if (idx === 1 || idx === 3) onScrollTo('architecture');
+                      else if (idx === 2) onScrollTo('faq');
+                      else onOpenContact(item);
+                    }}
+                    className="hover:text-[#1D1D1F] transition-colors text-start"
+                  >
+                    {item}
+                  </button>
+                </li>
               ))}
               <li>
                 <a href={lp('/blog')} className="hover:text-[#1D1D1F] transition-colors flex items-center gap-1.5">

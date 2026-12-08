@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProduct, PORTFOLIO } from '@/data/products';
-import { ogBase, projectFaqs, projectGraph, projectOutcome, projectPath, projectServices } from '@/lib/seo';
+import { clipMeta, ogBase, projectFaqs, projectGraph, projectOutcome, projectPath, projectServices } from '@/lib/seo';
 import { localeAlternates } from '@/components/LocalizedHome';
 import { Breadcrumbs, ContactCta, JsonLd, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
@@ -16,13 +16,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return { title: 'Proje bulunamadı', robots: { index: false } };
-  const title = `${p.name}: ${p.tagline}`;
+  const title = clipMeta(`${p.name}: ${p.tagline}`, 50);
+  const description = clipMeta(p.shortDesc, 155);
   return {
     title,
-    description: p.shortDesc,
+    description,
     keywords: [p.name, p.displayDomain, p.categoryLabel, ...p.techStack, 'YSNSOFT'],
     alternates: { canonical: projectPath(p), languages: localeAlternates(projectPath(p)) },
-    openGraph: { ...ogBase, title, description: p.shortDesc, url: projectPath(p), type: 'article' },
+    openGraph: { ...ogBase, title, description, url: projectPath(p), type: 'article' },
   };
 }
 

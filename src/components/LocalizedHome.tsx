@@ -27,24 +27,24 @@ export const localeRobots = (l: Locale): Metadata['robots'] => (localeIndexable(
 
 const HOME_META: Record<Exclude<Locale, 'tr'>, { title: string; description: string }> = {
   en: {
-    title: 'YSNSOFT | Corporate SaaS, LegalTech & Software Development from Istanbul',
+    title: 'YSNSOFT | Corporate Software, SaaS & Web from Istanbul',
     description:
-      'YSNSOFT is a software company in Pendik, Istanbul: KGLEX legal software, HaritaPlan 3D GIS, Panelde real-estate SaaS, the DMyacht boat rental marketplace, law firm websites, e-commerce and QR menu systems.',
+      'Istanbul software company YSNSOFT: KGLEX legal software, HaritaPlan 3D GIS, Panelde real-estate SaaS, DMyacht marketplace, law firm websites and QR menus.',
   },
   de: {
-    title: 'YSNSOFT | SaaS, LegalTech und Softwareentwicklung aus Istanbul',
+    title: 'YSNSOFT | SaaS, Webdesign & Software aus Istanbul',
     description:
-      'YSNSOFT ist ein Softwareunternehmen in Pendik, Istanbul: Kanzleisoftware KGLEX, 3D-GIS HaritaPlan, Immobilien-SaaS Panelde, der Bootsvermietungs-Marktplatz DMyacht, Kanzlei-Websites, E-Commerce und QR-Menüs.',
+      'Softwareunternehmen in Istanbul: Kanzleisoftware KGLEX, 3D-GIS HaritaPlan, Immobilien-SaaS Panelde, Bootsmarktplatz DMyacht, Websites und QR-Menüs.',
   },
   ru: {
-    title: 'YSNSOFT | Корпоративные SaaS, LegalTech и разработка ПО в Стамбуле',
+    title: 'YSNSOFT | SaaS, веб-разработка и ПО из Стамбула',
     description:
-      'YSNSOFT — компания-разработчик из Пендика (Стамбул): юридическая система KGLEX, 3D-ГИС HaritaPlan, SaaS для недвижимости Panelde, маркетплейс аренды яхт DMyacht, сайты юридических фирм, электронная коммерция и QR-меню.',
+      'Разработчик ПО из Стамбула: KGLEX, 3D-ГИС HaritaPlan, SaaS для недвижимости Panelde, маркетплейс DMyacht, сайты юридических фирм и QR-меню.',
   },
   ar: {
-    title: 'YSNSOFT | حلول SaaS المؤسسية وتقنيات القانون وتطوير البرمجيات من إسطنبول',
+    title: 'YSNSOFT | حلول SaaS وتطوير البرمجيات من إسطنبول',
     description:
-      'YSNSOFT شركة برمجيات في بنديك، إسطنبول: برنامج المحاماة KGLEX، ونظام المعلومات الجغرافية ثلاثي الأبعاد HaritaPlan، ومنصة العقارات Panelde، وسوق تأجير القوارب DMyacht، ومواقع مكاتب المحاماة، والتجارة الإلكترونية وقوائم QR.',
+      'شركة برمجيات في إسطنبول: برنامج KGLEX، ونظام HaritaPlan، ومنصة Panelde، وسوق DMyacht، ومواقع مكاتب المحاماة والتجارة الإلكترونية وقوائم QR.',
   },
 };
 

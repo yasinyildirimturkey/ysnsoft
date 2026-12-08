@@ -19,7 +19,9 @@ import { gercekBaglanti, hataMetni, imapIstemci, smtpTransport } from '@/lib/pos
 import { ekDosyasiniSil, ekYolu, hesapKaydi, iletiEkle, iletiEkleri, iletiKaydi, type EkYazimi, type HesapKaydi } from '@/lib/posta/depo';
 import { ekDosyasiYaz, midYalin, onizlemeYap } from '@/lib/posta/ice-al';
 import { metniHtmlYap } from '@/lib/posta/html';
+import { sablonHtmlUret } from '@/lib/posta/sablonlar';
 import { parolaCoz } from '@/lib/posta/sifre';
+import type { PostaTasarimTema } from '@/lib/posta/tipler';
 
 const LOG = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'mail-log.jsonl');
 export const AZAMI_ALICI = 20;
@@ -71,6 +73,11 @@ export interface GonderGirdisi {
   yanitlananId?: number | null;
   tur?: 'yanit' | 'ilet' | null;
   iletEkleri?: boolean;
+  tema?: PostaTasarimTema | null;
+  ustEtiket?: string | null;
+  butonMetin?: string | null;
+  butonUrl?: string | null;
+  imza?: boolean;
   ekler: YuklenenEk[];
 }
 
@@ -133,7 +140,28 @@ export async function postaGonder(g: GonderGirdisi): Promise<{ durum: 'SENT' | '
   const alan = h.email.split('@')[1] || 'posta.yerel';
   const messageId = `<${crypto.randomUUID()}@${alan}>`;
   const tarih = new Date();
-  const html = metniHtmlYap(metin);
+  const tema: PostaTasarimTema =
+    g.tema === 'kurumsal' || g.tema === 'koyu' || g.tema === 'minimal' || g.tema === 'yanit' || g.tema === 'duz' ? g.tema : 'duz';
+  const html =
+    tema === 'duz' && !g.imza
+      ? metniHtmlYap(metin)
+      : sablonHtmlUret({
+          tema,
+          konu,
+          metin,
+          hesapEtiket: h.etiket,
+          gonderenAd: h.gonderenAd,
+          gonderenEmail: h.email,
+          renk: h.renk,
+          ustEtiket: g.ustEtiket,
+          butonMetin: g.butonMetin,
+          butonUrl: g.butonUrl,
+          imza: Boolean(g.imza),
+          logoUrl: h.logoUrl,
+          imzaUnvan: h.imzaUnvan,
+          imzaTelefon: h.imzaTelefon,
+          imzaWeb: h.imzaWeb,
+        });
   const gonderenAd = (h.gonderenAd || '').replace(/["\r\n<>]/g, '').trim();
   const posta: Mail.Options = {
     messageId,

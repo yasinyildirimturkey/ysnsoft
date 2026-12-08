@@ -1,4 +1,4 @@
-# =====================================================================
+﻿# =====================================================================
 # YSNSOFT — CANLIYA DEPLOY PAKETLEME BETİĞİ (ysnsoft.com)
 # =====================================================================
 $ErrorActionPreference = 'Stop'
@@ -34,7 +34,7 @@ if (Test-Path data) {
   # yerel kopyalarla ezilmesin. (Yoksa sunucu varsayılanları üretir.)
   # mail-log.jsonl ve scheduler\ (e-posta kaydi, zamanlanmis islerin "bugun yapildi" isaretleri) da sunucuya ozeldir.
   # push-vapid.json (bildirim anahtari) ASLA ezilmemeli: ezilirse telefonlardaki tum bildirim abonelikleri gecersiz olur.
-  robocopy data _deploy\www\data /E /XD scheduler posta kasa /XF leads.json appointments.json invoices.json system-settings.json testimonials.json offer-requests.json customer-care.json text-corrections.json sales-regions.json partners.json published-sites.json site-legal.json publish-known_hosts sites.json geo-settings.json admin-users.json admin-audit.log mail-log.jsonl push-vapid.json push-subs.json notifications.json notif-seen.json last-crash.json *.tmp /NFL /NDL /NJH /NJS /NP | Out-Null
+  robocopy data _deploy\www\data /E /XD scheduler posta kasa /XF leads.json appointments.json invoices.json system-settings.json testimonials.json offer-requests.json customer-care.json text-corrections.json sales-regions.json partners.json published-sites.json site-legal.json publish-known_hosts sites.json geo-settings.json admin-users.json admin-audit.log mail-log.jsonl push-vapid.json push-subs.json notifications.json notif-seen.json posta-bildirim-ayarlari.json posta-otomatik-yanit.json posta-otomatik-yanit-log.json last-crash.json *.tmp /NFL /NDL /NJH /NJS /NP | Out-Null
 }
 if (Test-Path scripts) {
   robocopy scripts _deploy\www\scripts /E /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -89,7 +89,18 @@ if (Test-Path "$WwwKlasoru\.next") {
 
 # Sunucuya ozel ayarlar paketteki .env.production ile ezilmesin:
 # asagidaki anahtarlar sunucuda zaten tanimliysa sunucudaki deger korunur.
-$KorunanAnahtarlar = @('ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET')
+$KorunanAnahtarlar = @(
+  'ADMIN_PASSWORD_HASH',
+  'ADMIN_SESSION_SECRET',
+  'POSTA_SIFRE_ANAHTARI',
+  'POSTA_GERCEK_BAGLANTI',
+  'PUBLISH_HOST',
+  'PUBLISH_USER',
+  'PUBLISH_KEY',
+  'PUBLISH_IP',
+  'PUBLISH_SSH',
+  'PUBLISH_TAR'
+)
 $EnvDosyasi = Join-Path $WwwKlasoru '.env.production'
 $Korunan = @{}
 if (Test-Path $EnvDosyasi) {

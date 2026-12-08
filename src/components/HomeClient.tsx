@@ -3,17 +3,16 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import LiveTrustStrip from '@/components/LiveTrustStrip';
 import ProductBentoGrid from '@/components/ProductBentoGrid';
 import LiveSiteShowcase from '@/components/LiveSiteShowcase';
 import InteractiveSandbox from '@/components/InteractiveSandbox';
 import WorkProcess from '@/components/WorkProcess';
 import ProjectCalculator from '@/components/ProjectCalculator';
-import ArchitectureBlueprint from '@/components/ArchitectureBlueprint';
-import CodeRadar from '@/components/CodeRadar';
+import EngineeringShowcase from '@/components/EngineeringShowcase';
 import ComparisonTable from '@/components/ComparisonTable';
 import RoiCalculator from '@/components/RoiCalculator';
 import MeetingScheduler from '@/components/MeetingScheduler';
-import TechStack from '@/components/TechStack';
 import Testimonials from '@/components/Testimonials';
 import FaqSection from '@/components/FaqSection';
 import Footer from '@/components/Footer';
@@ -21,6 +20,7 @@ import ProductModal from '@/components/ProductModal';
 import ContactModal from '@/components/ContactModal';
 import FloatingActions from '@/components/FloatingActions';
 import AiAssistant from '@/components/AiAssistant';
+import MobileBottomNav from '@/components/MobileBottomNav';
 import Reveal from '@/components/Reveal';
 import type { Product } from '@/data/products';
 import type { Locale } from '@/i18n/config';
@@ -68,7 +68,7 @@ export default function HomeClient() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
+    <main className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white pb-20 lg:pb-0">
       {/* 1. Frosted Glass Sticky Navbar */}
       <Navbar 
         onOpenContact={handleOpenContact}
@@ -82,6 +82,9 @@ export default function HomeClient() {
         onSelectProduct={handleSelectProductById}
       />
 
+      {/* 2.5. Canlıda Çalışan Projeler Güven Şeridi */}
+      <LiveTrustStrip />
+
       {/* 3. Real Product Bento Grid (KGLEX, HaritaPlan, Panelde, Flamantyou, Samatya, Bodrum) */}
       <Reveal><ProductBentoGrid 
         onSelectProduct={setSelectedProduct}
@@ -91,12 +94,8 @@ export default function HomeClient() {
       {/* 4. Canlı Web Siteleri İstasyonu & Cihaz Konsolu */}
       <Reveal><LiveSiteShowcase /></Reveal>
 
-      {/* 4. Live Interactive Experience Simulator */}
+      {/* 5. Live Interactive Experience Simulator */}
       <Reveal><InteractiveSandbox /></Reveal>
-
-      {/* 5. Documented Case Studies & Real Results */}
-      <div id="cases">
-      </div>
 
       {/* 6. 4-Step Agile Work & Delivery Process */}
       <Reveal><WorkProcess onOpenContact={() => handleOpenContact(topics.process)} /></Reveal>
@@ -106,29 +105,21 @@ export default function HomeClient() {
         onConfigureSubmit={handleConfigureSubmit}
       /></Reveal>
 
-      {/* 8. 5-Layer Enterprise Cloud Architecture & Security */}
-      <div id="architecture">
-        <Reveal><ArchitectureBlueprint /></Reveal>
-      </div>
+      {/* 8. Sekmeli Mühendislik, Mimari & Teknoloji Vitrini */}
+      <Reveal><EngineeringShowcase /></Reveal>
 
-      {/* 9. Engineering Code Radar */}
-      <Reveal><CodeRadar /></Reveal>
-
-      {/* 10. Comparison Matrix: Traditional Software vs YSNSOFT */}
+      {/* 9. Comparison Matrix: Traditional Software vs YSNSOFT */}
       <Reveal><ComparisonTable /></Reveal>
 
-      {/* 11. Interactive Financial ROI Simulator */}
+      {/* 10. Interactive Financial ROI Simulator */}
       <Reveal><RoiCalculator 
         onOpenContact={handleOpenContact}
       /></Reveal>
 
-      {/* 12. 30-Minute Live 1-on-1 Google Meet Scheduler */}
+      {/* 11. 30-Minute Live 1-on-1 Google Meet Scheduler */}
       <Reveal><MeetingScheduler /></Reveal>
 
-      {/* 13. Technology Stack & Modern Tooling */}
-      <Reveal><TechStack /></Reveal>
-
-      {/* 14. Client Stories & Ratings */}
+      {/* 12. Client Stories & Ratings */}
 
       {/* 15. FAQ Accordion */}
       {/* Yalnız müşterinin izin verdiği ve panelde onaylanan gerçek yorumlar; yoksa görünmez */}
@@ -165,6 +156,12 @@ export default function HomeClient() {
 
       {/* 20. Apple Intelligence AI Assistant Widget */}
       <AiAssistant />
+
+      {/* 21. Mobil Alt Gezinme Çubuğu */}
+      <MobileBottomNav
+        onOpenContact={() => handleOpenContact()}
+        onScrollTo={handleScrollTo}
+      />
     </main>
   );
 }

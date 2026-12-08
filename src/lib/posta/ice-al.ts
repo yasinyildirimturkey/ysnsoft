@@ -6,8 +6,10 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { simpleParser, type AddressObject, type Attachment } from 'mailparser';
-import { ekDosyasiniSil, ekYolu, eklerDizini, iletiEkle, kayitliMidler, okunduYap, silinmisMidler, vt, type EkYazimi } from '@/lib/posta/depo';
+import { ekDosyasiniSil, ekYolu, eklerDizini, iletiEkle, kategoriKurallari, kayitliMidler, kendiAlanAdlari, okunduYap, silinmisMidler, vt, type EkYazimi } from '@/lib/posta/depo';
 import { cidBasvurulari, cidYalin, htmlMetne, temizHtml } from '@/lib/posta/html';
+import { baslikMetaOlustur, kategoriBelirle } from '@/lib/posta/kategori';
+import type { PostaKategori } from '@/lib/posta/tipler';
 
 /** Message-ID'yi karşılaştırılabilir tek biçime getirir: "<...>" ve en çok 255 karakter. */
 export function midYalin(mid: string | null | undefined): string | null {
@@ -40,7 +42,7 @@ export function ekDosyasiYaz(icerik: Buffer): string {
 }
 
 export type IceAlmaSonucu =
-  | { durum: 'yeni'; id: number; okundu: boolean; tarih: string; kimden: string; konu: string; metinBasi: string }
+  | { durum: 'yeni'; id: number; okundu: boolean; tarih: string; kimden: string; kimdenAdres: string; konu: string; metinBasi: string; kategori: PostaKategori }
   | { durum: 'mevcut' | 'silinmis'; id?: number };
 
 export interface IceAlmaHesabi { id: number; email: string }
@@ -85,6 +87,19 @@ export async function iletiIceAl(hesap: IceAlmaHesabi, kaynak: Buffer, ops: { ok
         satirIci,
       });
     }
+    const meta = baslikMetaOlustur({
+      headerLines: p.headerLines,
+      ekAdlari: yazilan.filter((e) => !e.satirIci).map((e) => e.ad),
+    });
+    const katSonuc = kategoriBelirle({
+      kimdenAdres,
+      kimdenAd: kimden?.name ? kimden.name.slice(0, 200) : null,
+      konu: (p.subject || '').slice(0, 1000),
+      metin: metin.slice(0, 2000),
+      meta,
+      kendiAlanAdlari: kendiAlanAdlari(),
+      kurallar: kategoriKurallari().map((k) => ({ gonderen: k.gonderen, kategori: k.kategori })),
+    });
     const id = iletiEkle({
       hesapId: hesap.id,
       messageId,
@@ -103,6 +118,9 @@ export async function iletiIceAl(hesap: IceAlmaHesabi, kaynak: Buffer, ops: { ok
       okundu: Boolean(ops.okundu),
       inReplyTo: midYalin(p.inReplyTo),
       referanslar: refs.length ? refs.join(' ').slice(0, 4000) : null,
+      kategori: katSonuc.kategori,
+      kategoriKaynak: katSonuc.kaynak,
+      baslikMeta: Object.keys(meta).length ? JSON.stringify(meta) : null,
     }, yazilan);
     if (id === null) {
       // Başka süreç aynı iletiyi az önce yazdı: bizim ek dosyalarımız artık sahipsiz
@@ -110,7 +128,7 @@ export async function iletiIceAl(hesap: IceAlmaHesabi, kaynak: Buffer, ops: { ok
       const r = vt().prepare('SELECT id FROM iletiler WHERE hesap_id = ? AND message_id = ?').get(hesap.id, messageId);
       return { durum: 'mevcut', id: r ? Number(r.id) : undefined };
     }
-    return { durum: 'yeni', id, okundu: Boolean(ops.okundu), tarih, kimden: (kimden?.name || kimdenAdres).slice(0, 80), konu: p.subject || '', metinBasi: metin.slice(0, 3000) };
+    return { durum: 'yeni', id, okundu: Boolean(ops.okundu), tarih, kimden: (kimden?.name || kimdenAdres).slice(0, 80), kimdenAdres, konu: p.subject || '', metinBasi: metin.slice(0, 3000), kategori: katSonuc.kategori };
   } catch (e) {
     for (const ek of yazilan) ekDosyasiniSil(ek.dosya);
     throw e;

@@ -65,7 +65,9 @@ import {
   Copy,
   Code,
   CheckSquare,
-  Target
+  Target,
+  Menu,
+  X
 } from 'lucide-react';
 
 const ADMIN_MENUS = ['overview', 'leads', 'prospects', 'appointments', 'muhasebe', 'roller', 'domains', 'seo-geo', 'glm', 'settings'] as const;
@@ -76,6 +78,7 @@ export default function AdminDashboardPage() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [activeMenu, setMenuState] = useState<AdminMenu>('overview');
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   // Açık menü adres çubuğunda (?m=): tarayıcının Geri/İleri tuşu menüler arasında gezer, bağlantı paylaşılabilir,
   // aday sayfasından "← Müşteri Adayları" doğrudan listeye döner.
   const setActiveMenu = useCallback((m: AdminMenu) => {
@@ -677,7 +680,7 @@ export default function AdminDashboardPage() {
           key={toast.id}
           role={toast.tone === 'error' ? 'alert' : 'status'}
           aria-live="polite"
-          className="fixed bottom-6 inset-x-4 z-[70] flex justify-center pointer-events-none print:hidden"
+          className="fixed bottom-20 md:bottom-6 inset-x-4 z-[70] flex justify-center pointer-events-none print:hidden"
         >
           <div className="flex items-center gap-2.5 pl-3 pr-2 py-2 rounded-3xl pointer-events-auto bg-[#1D1D1F] text-white text-[13px] font-medium shadow-[0_12px_40px_rgba(0,0,0,0.25)] animate-in fade-in slide-in-from-bottom-3 duration-200">
             {toast.tone === 'error' ? (
@@ -698,35 +701,38 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* Kenar çubuğu — masaüstünde sabit sütun, mobilde yatay kayan üst şerit */}
-      <aside className="w-full md:w-64 md:h-screen md:sticky md:top-0 sticky top-0 z-30 bg-white/90 md:bg-white backdrop-blur-xl border-b md:border-b-0 md:border-r border-black/[0.08] flex flex-col shrink-0 print:hidden">
+      {/* Kenar çubuğu — masaüstünde sabit sol sütun, mobilde sade üst çubuk (gezinme altta + tam menü çekmecesinde) */}
+      <aside className="w-full md:w-64 md:h-screen md:sticky md:top-0 sticky top-0 z-30 bg-white/92 md:bg-white backdrop-blur-xl border-b md:border-b-0 md:border-r border-black/[0.08] flex flex-col shrink-0 print:hidden">
         {/* Marka */}
-        <div className="flex items-center justify-between gap-3 px-4 md:px-5 pt-3 md:pt-5 pb-3 md:pb-5">
-          <a href="/admin" className="flex items-center gap-2.5 rounded-xl">
-            <span className="w-9 h-9 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center">
+        <div className="flex items-center justify-between gap-2 px-4 md:px-5 py-3 md:py-5">
+          <a href="/admin" className="flex items-center gap-2.5 rounded-xl min-w-0">
+            <span className="w-9 h-9 shrink-0 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center shadow-xs">
               <Layers className="w-[18px] h-[18px]" aria-hidden="true" />
             </span>
-            <span>
+            <span className="min-w-0">
               <span className="font-semibold text-[15px] tracking-tight text-[#1D1D1F] block leading-none">
                 YSN<span className="text-[#0071E3]">SOFT</span>
               </span>
-              <span className="text-[11px] text-[#6E6E73] font-medium mt-1 block leading-none">Yönetim Konsolu</span>
+              <span className="text-[11px] text-[#6E6E73] font-medium mt-1 block leading-none truncate">Yönetim Konsolu</span>
             </span>
           </a>
-          <button
-            type="button"
-            onClick={handleLogout}
-            aria-label="Çıkış yap"
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full text-[#515154] hover:bg-black/[0.05]"
-          >
-            <LogOut className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex md:hidden items-center gap-1 shrink-0">
+            <NotificationBell />
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(true)}
+              aria-label="Tüm menüyü aç"
+              className="w-10 h-10 flex items-center justify-center rounded-full text-[#1D1D1F] hover:bg-black/[0.05] transition-colors"
+            >
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        {/* Gezinme */}
+        {/* Gezinme (masaüstü sol sütun) */}
         <nav
           aria-label="Yönetim menüsü"
-          className="flex md:flex-col md:flex-1 gap-1 md:gap-5 overflow-x-auto md:overflow-x-visible md:overflow-y-auto no-scrollbar px-3 pb-3 md:pb-4"
+          className="hidden md:flex flex-col flex-1 gap-5 overflow-y-auto px-3 pb-4"
         >
           {VISIBLE_NAV_GROUPS.map((group) => (
             <div key={group.label} className="flex md:flex-col gap-1 md:gap-0.5 shrink-0">
@@ -822,23 +828,25 @@ export default function AdminDashboardPage() {
       </aside>
 
       {/* Ana içerik */}
-      <main className="flex-1 min-w-0 p-4 sm:p-8 max-w-7xl mx-auto w-full">
+      <main className="flex-1 min-w-0 px-4 pt-4 pb-24 sm:p-6 md:p-8 max-w-7xl mx-auto w-full">
 
         {/* Sayfa başlığı */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-black/[0.06] mb-8 print:hidden">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 md:pb-6 border-b border-black/[0.06] mb-5 md:mb-8 print:hidden">
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#1D1D1F]">
+            <h1 className="text-xl sm:text-[28px] font-semibold tracking-tight text-[#1D1D1F]">
               {PAGE_META[activeMenu].title}
             </h1>
-            <p className="text-sm text-[#6E6E73] mt-1">{PAGE_META[activeMenu].desc}</p>
+            <p className="text-xs sm:text-sm text-[#6E6E73] mt-0.5 sm:mt-1">{PAGE_META[activeMenu].desc}</p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <NotificationBell />
-            <span className="text-xs font-medium text-[#515154] bg-white border border-black/[0.08] px-3 py-1.5 rounded-full">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <div className="hidden md:block">
+              <NotificationBell />
+            </div>
+            <span className="text-[11px] sm:text-xs font-medium text-[#515154] bg-white border border-black/[0.08] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full">
               {isAdminRole(activeUserRole) ? ROLE_INFO[activeUserRole].label : activeUserRole}
             </span>
-            <span className="text-xs font-medium text-[#0B815A] bg-[#0E9F6E]/10 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <span className="text-[11px] sm:text-xs font-medium text-[#0B815A] bg-[#0E9F6E]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0E9F6E]" aria-hidden="true" />
               Sistem aktif
             </span>
@@ -847,45 +855,45 @@ export default function AdminDashboardPage() {
 
         {/* TAB 1: OVERVIEW */}
         {activeMenu === 'overview' && (
-          <div className="space-y-8 animate-in fade-in duration-200">
-            {/* 4 Stat Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="apple-card p-5 bg-white border border-black/[0.07]">
-                <span className="text-xs text-[#6E6E73] font-medium">Toplam Teklif Talebi</span>
-                <div className="flex items-baseline justify-between mt-2">
-                  <span className="text-3xl font-bold text-[#1D1D1F]">{leads.length}</span>
-                  <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">
+          <div className="space-y-6 md:space-y-8 animate-in fade-in duration-200">
+            {/* 4 Stat Cards — mobilde 2x2 kompakt ızgara */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div className="apple-card p-3.5 sm:p-5 bg-white border border-black/[0.07]">
+                <span className="text-[11px] sm:text-xs text-[#6E6E73] font-medium block truncate">Toplam Teklif Talebi</span>
+                <div className="flex items-baseline justify-between gap-1 mt-2">
+                  <span className="text-2xl sm:text-3xl font-bold text-[#1D1D1F] tabular">{leads.length}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full shrink-0">
                     {leads.filter(l => l.status === 'Yeni').length} Yeni
                   </span>
                 </div>
               </div>
 
-              <div className="apple-card p-5 bg-white border border-black/[0.07]">
-                <span className="text-xs text-[#6E6E73] font-medium">Kayıtlı Fatura Toplamı</span>
-                <div className="flex items-baseline justify-between mt-2">
-                  <span className="text-2xl font-bold text-[#10B981]">{sumMoney(totalInvoiced)}</span>
-                  <span className="text-xs font-semibold text-[#6E6E73] bg-black/[0.04] px-2 py-0.5 rounded-full">
+              <div className="apple-card p-3.5 sm:p-5 bg-white border border-black/[0.07]">
+                <span className="text-[11px] sm:text-xs text-[#6E6E73] font-medium block truncate">Kayıtlı Fatura Toplamı</span>
+                <div className="flex items-baseline justify-between gap-1 mt-2 flex-wrap">
+                  <span className="text-xl sm:text-2xl font-bold text-[#10B981] tabular">{sumMoney(totalInvoiced)}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#6E6E73] bg-black/[0.04] px-2 py-0.5 rounded-full shrink-0">
                     {invoices.length} kayıt
                   </span>
                 </div>
               </div>
 
-              <div className="apple-card p-5 bg-white border border-black/[0.07]">
-                <span className="text-xs text-[#6E6E73] font-medium">Canlı Demo Randevuları</span>
-                <div className="flex items-baseline justify-between mt-2">
-                  <span className="text-3xl font-bold text-[#8B5CF6]">{appointments.length}</span>
-                  <span className="text-xs font-semibold text-[#8B5CF6] bg-[#8B5CF6]/10 px-2 py-0.5 rounded-full">
+              <div className="apple-card p-3.5 sm:p-5 bg-white border border-black/[0.07]">
+                <span className="text-[11px] sm:text-xs text-[#6E6E73] font-medium block truncate">Demo Randevuları</span>
+                <div className="flex items-baseline justify-between gap-1 mt-2">
+                  <span className="text-2xl sm:text-3xl font-bold text-[#8B5CF6] tabular">{appointments.length}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#8B5CF6] bg-[#8B5CF6]/10 px-2 py-0.5 rounded-full shrink-0">
                     {appointments.filter(a => a.status === 'Beklemede').length} bekliyor
                   </span>
                 </div>
               </div>
 
-              <div className="apple-card p-5 bg-white border border-black/[0.07]">
-                <span className="text-xs text-[#6E6E73] font-medium">Rolünüz</span>
-                <div className="flex items-baseline justify-between mt-2">
-                  <span className="text-2xl font-bold text-[#F59E0B]">{isAdminRole(activeUserRole) ? ROLE_INFO[activeUserRole].label : activeUserRole}</span>
-                  <span className="text-xs font-semibold text-[#10B981] flex items-center gap-0.5">
-                    <UserCheck className="w-3.5 h-3.5" /> RBAC Aktif
+              <div className="apple-card p-3.5 sm:p-5 bg-white border border-black/[0.07]">
+                <span className="text-[11px] sm:text-xs text-[#6E6E73] font-medium block truncate">Rolünüz</span>
+                <div className="flex items-baseline justify-between gap-1 mt-2 flex-wrap">
+                  <span className="text-lg sm:text-2xl font-bold text-[#F59E0B] truncate">{isAdminRole(activeUserRole) ? ROLE_INFO[activeUserRole].label : activeUserRole}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#10B981] flex items-center gap-0.5 shrink-0">
+                    <UserCheck className="w-3.5 h-3.5" /> RBAC
                   </span>
                 </div>
               </div>
@@ -2577,6 +2585,230 @@ YSN_ALLOWED_ORIGINS=http://localhost:3000,https://ysnsoft.com`}
       {/* Teklif belgesi: alanlar yazdırmadan önce doldurulur (eskiden sabit garanti/SLA şartları basıyordu) */}
       {proposalLead && (
         <ProposalDocument key={proposalLead.id} lead={proposalLead} companyName={systemSettings.companyName} onClose={() => setProposalLead(null)} />
+      )}
+
+      {/* Mobil Alt Gezinme Çubuğu — /posta ile aynı native alt menü deneyimi */}
+      <nav
+        aria-label="Mobil yönetim menüsü"
+        className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-xl backdrop-saturate-150 border-t border-black/[0.08] shadow-[0_-8px_28px_-12px_rgba(0,0,0,0.12)] pb-[env(safe-area-inset-bottom)] print:hidden"
+      >
+        <div className="grid grid-cols-5 h-[60px] max-w-lg mx-auto px-1">
+          <button
+            type="button"
+            onClick={() => setActiveMenu('overview')}
+            aria-current={activeMenu === 'overview' ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+              activeMenu === 'overview' ? 'text-[#0071E3] font-semibold' : 'text-[#6E6E73]'
+            }`}
+          >
+            <LayoutDashboard className="w-[20px] h-[20px]" aria-hidden="true" />
+            <span className="truncate">Özet</span>
+          </button>
+
+          {can(activeUserRole, 'leads') ? (
+            <button
+              type="button"
+              onClick={() => setActiveMenu('leads')}
+              aria-current={activeMenu === 'leads' ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                activeMenu === 'leads' ? 'text-[#0071E3] font-semibold' : 'text-[#6E6E73]'
+              }`}
+            >
+              <span className="relative">
+                <Inbox className="w-[20px] h-[20px]" aria-hidden="true" />
+                {newLeadCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#0071E3] text-white text-[10px] font-bold flex items-center justify-center">
+                    {newLeadCount > 9 ? '9+' : newLeadCount}
+                  </span>
+                )}
+              </span>
+              <span className="truncate">Teklifler</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setActiveMenu('appointments')}
+              aria-current={activeMenu === 'appointments' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                activeMenu === 'appointments' ? 'text-[#0071E3] font-semibold' : 'text-[#6E6E73]'
+              }`}
+            >
+              <Calendar className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span className="truncate">Randevu</span>
+            </button>
+          )}
+
+          {can(activeUserRole, 'prospects') ? (
+            <button
+              type="button"
+              onClick={() => setActiveMenu('prospects')}
+              aria-current={activeMenu === 'prospects' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                activeMenu === 'prospects' ? 'text-[#0071E3] font-semibold' : 'text-[#6E6E73]'
+              }`}
+            >
+              <Target className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span className="truncate">Adaylar</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setActiveMenu('domains')}
+              aria-current={activeMenu === 'domains' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                activeMenu === 'domains' ? 'text-[#0071E3] font-semibold' : 'text-[#6E6E73]'
+              }`}
+            >
+              <Globe className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span className="truncate">Siteler</span>
+            </button>
+          )}
+
+          {activeUserRole === 'superadmin' ? (
+            <a
+              href="/posta"
+              className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[#6E6E73] active:text-[#0071E3] transition-colors"
+            >
+              <Mail className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span className="truncate">Posta</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setActiveMenu('muhasebe')}
+              aria-current={activeMenu === 'muhasebe' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                activeMenu === 'muhasebe' ? 'text-[#0071E3] font-semibold' : 'text-[#6E6E73]'
+              }`}
+            >
+              <Receipt className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span className="truncate">Finans</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMobileDrawerOpen(true)}
+            aria-expanded={mobileDrawerOpen}
+            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+              mobileDrawerOpen || !['overview', 'leads', 'prospects'].includes(activeMenu)
+                ? 'text-[#0071E3] font-semibold'
+                : 'text-[#6E6E73]'
+            }`}
+          >
+            <Menu className="w-[20px] h-[20px]" aria-hidden="true" />
+            <span className="truncate">Menü</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobil Tam Menü Çekmecesi */}
+      {mobileDrawerOpen && (
+        <div
+          className="fixed inset-0 z-50 md:hidden flex flex-col justify-end bg-black/40 backdrop-blur-xs animate-in fade-in duration-150 print:hidden"
+          onClick={() => setMobileDrawerOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Yönetim menüsü"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-t-3xl max-h-[85dvh] flex flex-col shadow-2xl animate-in slide-in-from-bottom-4 duration-200 pb-[env(safe-area-inset-bottom)]"
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-black/[0.06]">
+              <div>
+                <p className="text-[15px] font-semibold text-[#1D1D1F]">Yönetim Konsolu</p>
+                <p className="text-[12px] text-[#6E6E73]">{activeUserName} · {activeUserEmail}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileDrawerOpen(false)}
+                aria-label="Menüyü kapat"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F]"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+              {VISIBLE_NAV_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
+                    {group.label}
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = activeMenu === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveMenu(item.id);
+                            setMobileDrawerOpen(false);
+                          }}
+                          className={`flex items-center gap-2.5 px-3 py-3 rounded-2xl text-[13px] font-medium border text-left transition-colors ${
+                            active
+                              ? 'bg-[#0071E3]/[0.09] border-[#0071E3]/30 text-[#0071E3] font-semibold'
+                              : 'bg-[#F5F5F7]/80 border-black/[0.05] text-[#1D1D1F]'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span className="flex-1 min-w-0 truncate">{item.label}</span>
+                          {item.badge !== undefined && item.badge !== 0 && (
+                            <span className="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0071E3] text-white tabular">
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              {/* Ayrı Ekranlar & Çıkış */}
+              <div className="pt-2 border-t border-black/[0.06] space-y-2">
+                <div className="grid grid-cols-2 gap-2">
+                  {activeUserRole === 'superadmin' && (
+                    <a
+                      href="/posta"
+                      className="flex items-center gap-2.5 px-3 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.05] text-[13px] font-semibold text-[#1D1D1F]"
+                    >
+                      <Mail className="w-4 h-4 text-[#0071E3]" aria-hidden="true" />
+                      <span>Posta Merkezi</span>
+                    </a>
+                  )}
+                  {activeUserRole === 'superadmin' && (
+                    <a
+                      href="/kasa"
+                      className="flex items-center gap-2.5 px-3 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.05] text-[13px] font-semibold text-[#1D1D1F]"
+                    >
+                      <Lock className="w-4 h-4 text-amber-600" aria-hidden="true" />
+                      <span>Şifreli Kasa</span>
+                    </a>
+                  )}
+                  <a
+                    href="/"
+                    className="flex items-center gap-2.5 px-3 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.05] text-[13px] font-medium text-[#1D1D1F]"
+                  >
+                    <ExternalLink className="w-4 h-4 text-[#515154]" aria-hidden="true" />
+                    <span>Canlı Site</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex items-center gap-2.5 px-3 py-3 rounded-2xl bg-red-50 border border-red-200/70 text-[13px] font-semibold text-red-700"
+                  >
+                    <LogOut className="w-4 h-4" aria-hidden="true" />
+                    <span>Çıkış Yap</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
     </div>

@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
-import { ImageOff } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp, ImageOff } from 'lucide-react';
 import type { IletiDetay } from '@/lib/posta/tipler';
 
 /**
@@ -26,8 +26,36 @@ export function htmlBelgesi(govde: string): string {
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>${STIL}</style></head><body>${govde}</body></html>`;
 }
 
+/** Düz metinde önceki yanıt alıntısını ayırır ("… tarihinde … yazdı:", "On … wrote:", "-----Original Message-----", ardışık > satırları). */
+function alintiAyir(metin: string): { govde: string; alinti: string } {
+  const t = metin.replace(/\r\n/g, '\n');
+  const satirlar = t.split('\n');
+  const isaret = [
+    /^\s*-{2,}\s*(original message|orijinal (mesaj|ileti)|özgün ileti|forwarded message|iletilen ileti|yönlendirilen ileti)\s*-{2,}/i,
+    /^\s*(on|am|le)\s.{4,120}(wrote|schrieb|a écrit)\s*:\s*$/i,
+    /^.{4,160}tarihinde.{0,120}yazd[ıi]\s*:?\s*$/i,
+    /^\s*_{10,}\s*$/,
+  ];
+  for (let i = 0; i < satirlar.length; i += 1) {
+    const s = satirlar[i];
+    let bas = isaret.some((r) => r.test(s));
+    if (!bas && /^\s*>/.test(s) && /^\s*>/.test(satirlar[i + 1] || '')) {
+      bas = satirlar.slice(i).every((x) => /^\s*(>|$)/.test(x));
+    }
+    if (bas && satirlar.slice(0, i).join('\n').trim()) {
+      return {
+        govde: satirlar.slice(0, i).join('\n').replace(/\s+$/, ''),
+        alinti: satirlar.slice(i).join('\n').trim(),
+      };
+    }
+  }
+  return { govde: t.replace(/\s+$/, ''), alinti: '' };
+}
+
 export default function IletiGovdesi({ ileti, gorselleriGoster }: { ileti: IletiDetay; gorselleriGoster: (() => void) | null }) {
   const belge = useMemo(() => (ileti.html ? htmlBelgesi(ileti.html) : null), [ileti.html]);
+  const parcalar = useMemo(() => (ileti.metin ? alintiAyir(ileti.metin) : { govde: '', alinti: '' }), [ileti.metin]);
+  const [alintiAcik, setAlintiAcik] = useState(false);
 
   return (
     <div className="flex flex-col flex-1 min-h-0">
@@ -50,13 +78,30 @@ export default function IletiGovdesi({ ileti, gorselleriGoster }: { ileti: Ileti
           className="flex-1 min-h-[12rem] w-full bg-white border-0"
         />
       ) : (
-        <div className="flex-1 min-h-0 overflow-y-auto px-4 lg:px-6 py-4">
-          {ileti.metin && ileti.metin.trim() ? (
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 lg:px-6 py-4 space-y-3">
+          {parcalar.govde.trim() ? (
             <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] font-sans text-[15px] lg:text-[14px] leading-relaxed text-[#1D1D1F]">
-              {ileti.metin}
+              {parcalar.govde}
             </pre>
           ) : (
             <p className="text-[14px] text-[#6E6E73] italic">Bu iletinin metin içeriği yok.</p>
+          )}
+          {parcalar.alinti && (
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setAlintiAcik((v) => !v)}
+                className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-[#F5F5F7] hover:bg-black/[0.08] border border-black/[0.06] text-[12px] font-medium text-[#515154] transition-colors"
+              >
+                {alintiAcik ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                {alintiAcik ? 'Alıntıyı gizle' : 'Önceki alıntıyı göster'}
+              </button>
+              {alintiAcik && (
+                <pre className="mt-2 pl-3 border-l-2 border-black/[0.12] whitespace-pre-wrap [overflow-wrap:anywhere] font-sans text-[13px] leading-relaxed text-[#6E6E73]">
+                  {parcalar.alinti}
+                </pre>
+              )}
+            </div>
           )}
         </div>
       )}

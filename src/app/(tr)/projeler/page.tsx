@@ -5,10 +5,10 @@ import { ogBase, projectPath, projectsIndexGraph } from '@/lib/seo';
 import { localeAlternates } from '@/components/LocalizedHome';
 import { Breadcrumbs, ContactCta, JsonLd, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
-const description = `YSNSOFT’un canlıda çalışan ${PORTFOLIO.length} projesi: hukuk yazılımı KGLEX, harita ve imar yazılımı HaritaPlan, emlak platformu Panelde, tekne kiralama pazaryeri DMyacht ve hukuk bürosu, restoran, e-ticaret siteleri.`;
+const description = `YSNSOFT’un canlı ${PORTFOLIO.length} projesi: KGLEX hukuk yazılımı, HaritaPlan 3D CBS, Panelde emlak SaaS, DMyacht tekne pazaryeri, kurumsal ve e-ticaret siteleri.`;
 
 export const metadata: Metadata = {
-  title: 'Projeler: Canlıda Çalışan Web Siteleri ve Yazılımlar',
+  title: 'Canlı Projeler: Web Siteleri ve SaaS',
   description,
   alternates: { canonical: '/projeler', languages: localeAlternates('/projeler') },
   openGraph: { ...ogBase, title: 'YSNSOFT Projeleri', description, url: '/projeler', type: 'website' },

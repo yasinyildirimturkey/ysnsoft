@@ -5,9 +5,18 @@ import { getBlogPosts, getLocalizedPost, getLocalizedProduct, getPortfolio } fro
 import type { Product } from '@/data/products';
 import { fmt } from '@/i18n/format';
 import { localePath, OG_LOCALES, type ForeignLocale } from '@/i18n/config';
-import { OG_IMAGE, projectPath, SITE_NAME } from '@/lib/seo';
+import {
+  clipMeta,
+  localizedBlogIndexGraph,
+  localizedPostGraph,
+  localizedProjectGraph,
+  localizedProjectsIndexGraph,
+  OG_IMAGE,
+  projectPath,
+  SITE_NAME,
+} from '@/lib/seo';
 import { localeAlternates, localeRobots } from '@/components/LocalizedHome';
-import { Breadcrumbs, ContactCta, SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import { Breadcrumbs, ContactCta, JsonLd, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
 /**
  * Proje ve blog sayfalarının en/de/ru/ar sürümleri. Türkçe sayfalar (src/app/projeler, src/app/blog)
@@ -19,14 +28,14 @@ const T = {
     projectsTitle: 'Projects: live websites and software',
     projectsH1: 'YSNSOFT projects',
     projectsLead: 'The {n} projects below were developed by YSNSOFT and are live on their own domains. Each project page explains what it does, its features and the technologies used.',
-    projectsDesc: '{n} live projects by YSNSOFT: KGLEX legal software, HaritaPlan mapping and zoning software, the Panelde real-estate platform, the DMyacht boat rental marketplace, and websites for law firms, restaurants and online shops.',
+    projectsDesc: '{n} live YSNSOFT projects: KGLEX legal software, HaritaPlan 3D GIS, Panelde real-estate SaaS, DMyacht marketplace and corporate websites.',
     details: 'Project details', open: 'Open {d} ↗', what: 'What is {name}?', done: 'What was built?', tech: 'Technologies used',
     faq: 'Frequently asked questions', others: 'Other projects', notFound: 'Project not found',
     qWhat: 'What is {name}?', qFeat: 'What features does {name} include?', qTech: 'Which technologies were used to build {name}?',
     qWho: 'Who developed {name} and where is it live?', aWho: '{name} was developed by YSNSOFT and is live at {d}.',
     blogTitle: 'Engineering blog: how we build', blogH1: 'How we build',
     blogLead: 'Architecture decisions and technical notes from inside products such as KGLEX, HaritaPlan and Panelde.',
-    blogDesc: 'Architecture decisions from projects such as KGLEX, HaritaPlan and Flamantyou: UYAP scanning, DOP calculation under Article 18 of Zoning Law 3194, page speed with Next.js.',
+    blogDesc: 'Architecture notes from KGLEX, HaritaPlan and Flamantyou: UYAP automation, Zoning Law 3194 Art. 18 DOP calculation and Next.js performance.',
     read: 'Read the technical write-up →', problem: 'The engineering problem', solution: 'The YSNSOFT solution', code: 'Code excerpt',
     related: 'Related project:', otherPosts: 'Other articles', postNotFound: 'Article not found',
   },
@@ -35,14 +44,14 @@ const T = {
     projectsTitle: 'Projekte: Websites und Software im Live-Betrieb',
     projectsH1: 'Projekte von YSNSOFT',
     projectsLead: 'Die folgenden {n} Projekte wurden von YSNSOFT entwickelt und laufen unter ihrer eigenen Domain. Auf jeder Projektseite steht, wofür es dient, welche Funktionen es hat und welche Technologien eingesetzt wurden.',
-    projectsDesc: '{n} Live-Projekte von YSNSOFT: Kanzleisoftware KGLEX, Vermessungs- und Bauleitplanungssoftware HaritaPlan, Immobilienplattform Panelde, Bootsvermietungs-Marktplatz DMyacht sowie Websites für Kanzleien, Restaurants und Onlineshops.',
+    projectsDesc: '{n} Live-Projekte von YSNSOFT: KGLEX Kanzleisoftware, HaritaPlan 3D-GIS, Panelde Immobilien-SaaS, DMyacht Marktplatz und Firmenwebsites.',
     details: 'Projektdetails', open: '{d} öffnen ↗', what: 'Was ist {name}?', done: 'Was wurde umgesetzt?', tech: 'Eingesetzte Technologien',
     faq: 'Häufige Fragen', others: 'Weitere Projekte', notFound: 'Projekt nicht gefunden',
     qWhat: 'Was ist {name}?', qFeat: 'Welche Funktionen bietet {name}?', qTech: 'Mit welchen Technologien wurde {name} entwickelt?',
     qWho: 'Wer hat {name} entwickelt und wo ist es online?', aWho: '{name} wurde von YSNSOFT entwickelt und ist unter {d} online.',
     blogTitle: 'Engineering-Blog: So entwickeln wir', blogH1: 'So entwickeln wir',
     blogLead: 'Architekturentscheidungen und technische Notizen aus Produkten wie KGLEX, HaritaPlan und Panelde.',
-    blogDesc: 'Architekturentscheidungen aus Projekten wie KGLEX, HaritaPlan und Flamantyou: UYAP-Abfragen, DOP-Berechnung nach Art. 18 des türkischen Baugesetzes 3194, Ladezeit mit Next.js.',
+    blogDesc: 'Architekturnotizen aus KGLEX, HaritaPlan und Flamantyou: UYAP-Automatisierung, DOP-Berechnung nach Baugesetz 3194 und Next.js-Tempo.',
     read: 'Technischen Beitrag lesen →', problem: 'Das technische Problem', solution: 'Die Lösung von YSNSOFT', code: 'Codeauszug',
     related: 'Zugehöriges Projekt:', otherPosts: 'Weitere Beiträge', postNotFound: 'Beitrag nicht gefunden',
   },
@@ -51,14 +60,14 @@ const T = {
     projectsTitle: 'Проекты: работающие сайты и программные продукты',
     projectsH1: 'Проекты YSNSOFT',
     projectsLead: 'Указанные ниже {n} проектов разработаны YSNSOFT и работают на собственных доменах. На странице каждого проекта описано его назначение, функции и использованные технологии.',
-    projectsDesc: '{n} работающих проектов YSNSOFT: юридическая система KGLEX, ПО для геодезии и градостроительства HaritaPlan, платформа недвижимости Panelde, маркетплейс аренды яхт DMyacht, а также сайты юридических фирм, ресторанов и интернет-магазинов.',
+    projectsDesc: '{n} живых проектов YSNSOFT: юридическая система KGLEX, 3D-ГИС HaritaPlan, SaaS Panelde, маркетплейс DMyacht и корпоративные сайты.',
     details: 'Подробнее о проекте', open: 'Открыть {d} ↗', what: 'Что такое {name}?', done: 'Что было сделано?', tech: 'Использованные технологии',
     faq: 'Часто задаваемые вопросы', others: 'Другие проекты', notFound: 'Проект не найден',
     qWhat: 'Что такое {name}?', qFeat: 'Какие функции есть в {name}?', qTech: 'На каких технологиях разработан {name}?',
     qWho: 'Кто разработал {name} и где он работает?', aWho: '{name} разработан YSNSOFT и доступен по адресу {d}.',
     blogTitle: 'Инженерный блог: как мы разрабатываем', blogH1: 'Как мы разрабатываем',
     blogLead: 'Архитектурные решения и технические заметки из работы над KGLEX, HaritaPlan и Panelde.',
-    blogDesc: 'Архитектурные решения из проектов KGLEX, HaritaPlan и Flamantyou: сканирование UYAP, расчёт DOP по статье 18 турецкого закона о застройке № 3194, скорость страниц на Next.js.',
+    blogDesc: 'Архитектурные заметки KGLEX, HaritaPlan и Flamantyou: автоматизация UYAP, расчёт DOP по ст. 18 закона № 3194 и скорость Next.js.',
     read: 'Читать технический разбор →', problem: 'Инженерная задача', solution: 'Решение YSNSOFT', code: 'Фрагмент кода',
     related: 'Связанный проект:', otherPosts: 'Другие статьи', postNotFound: 'Статья не найдена',
   },
@@ -67,14 +76,14 @@ const T = {
     projectsTitle: 'المشاريع: مواقع وبرمجيات تعمل فعليًا',
     projectsH1: 'مشاريع YSNSOFT',
     projectsLead: 'المشاريع الـ{n} أدناه طورتها YSNSOFT وهي منشورة على نطاقاتها الخاصة. تشرح صفحة كل مشروع الغرض منه وميزاته والتقنيات المستخدمة فيه.',
-    projectsDesc: '{n} مشاريع تعمل فعليًا من YSNSOFT: برنامج المحاماة KGLEX، وبرنامج المساحة وتخطيط الأراضي HaritaPlan، ومنصة العقارات Panelde، وسوق تأجير القوارب DMyacht، إضافة إلى مواقع لمكاتب محاماة ومطاعم ومتاجر إلكترونية.',
+    projectsDesc: '{n} مشاريع حية من YSNSOFT: برنامج KGLEX، ونظام HaritaPlan، ومنصة Panelde، وسوق DMyacht، ومواقع مكاتب المحاماة والمتاجر.',
     details: 'تفاصيل المشروع', open: 'افتح {d} ↗', what: 'ما هو {name}؟', done: 'ما الذي تم تنفيذه؟', tech: 'التقنيات المستخدمة',
     faq: 'الأسئلة الشائعة', others: 'مشاريع أخرى', notFound: 'المشروع غير موجود',
     qWhat: 'ما هو {name}؟', qFeat: 'ما الميزات التي يتضمنها {name}؟', qTech: 'ما التقنيات التي طُوّر بها {name}؟',
     qWho: 'من طوّر {name} وأين يعمل؟', aWho: 'طوّرت YSNSOFT مشروع {name}، وهو متاح على {d}.',
     blogTitle: 'المدونة الهندسية: كيف نبني', blogH1: 'كيف نبني',
     blogLead: 'قرارات معمارية وملاحظات تقنية من داخل منتجات مثل KGLEX وHaritaPlan وPanelde.',
-    blogDesc: 'قرارات معمارية من مشاريع مثل KGLEX وHaritaPlan وFlamantyou: فحص UYAP، وحساب DOP وفق المادة 18 من قانون التخطيط التركي رقم 3194، وسرعة الصفحات مع Next.js.',
+    blogDesc: 'قرارات معمارية من KGLEX وHaritaPlan وFlamantyou: أتمتة UYAP، وحساب DOP وفق القانون 3194، وأداء Next.js.',
     read: 'اقرأ المقال التقني ←', problem: 'المشكلة الهندسية', solution: 'حل YSNSOFT', code: 'مقتطف من الشيفرة',
     related: 'المشروع المرتبط:', otherPosts: 'مقالات أخرى', postNotFound: 'المقال غير موجود',
   },
@@ -120,6 +129,7 @@ export function ProjectsIndex({ locale }: { locale: ForeignLocale }) {
   const portfolio = getPortfolio(locale);
   return (
     <Shell locale={locale} width="max-w-6xl">
+      <JsonLd data={localizedProjectsIndexGraph(locale, portfolio, { home: t.home, projects: t.projects, pageName: t.projectsH1 })} />
       <Breadcrumbs lang={locale} items={[{ name: t.home, href: localePath(locale, '/') }, { name: t.projects }]} />
       <div className="max-w-3xl">
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">{t.projectsH1}</h1>
@@ -155,15 +165,16 @@ export const projectStaticParams = () => getPortfolio('en').map((p) => ({ slug: 
 export function projectMetadata(locale: ForeignLocale, slug: string): Metadata {
   const p = getLocalizedProduct(locale, slug);
   if (!p) return { title: T[locale].notFound, robots: { index: false } };
-  const title = `${p.name}: ${p.tagline}`;
+  const title = clipMeta(`${p.name}: ${p.tagline}`, 50);
+  const description = clipMeta(p.shortDesc, 155);
   const path = localePath(locale, projectPath(p));
   return {
     title,
-    description: p.shortDesc,
+    description,
     keywords: [p.name, p.displayDomain, p.categoryLabel, ...p.techStack, 'YSNSOFT'],
     alternates: { canonical: path, languages: localeAlternates(projectPath(p)) },
     robots: localeRobots(locale),
-    openGraph: og(locale, title, p.shortDesc, path, 'article'),
+    openGraph: og(locale, title, description, path, 'article'),
   };
 }
 
@@ -188,8 +199,11 @@ export function ProjectDetail({ locale, slug }: { locale: ForeignLocale; slug: s
     ...portfolio.filter((x) => x.id !== p.id && x.category !== p.category),
   ].slice(0, 3);
 
+  const faqs = faqsFor(locale, p);
+
   return (
     <Shell locale={locale} width="max-w-4xl">
+      <JsonLd data={localizedProjectGraph(locale, p, faqs, { home: t.home, projects: t.projects })} />
       <Breadcrumbs
         lang={locale}
         items={[
@@ -298,6 +312,7 @@ export function BlogIndex({ locale }: { locale: ForeignLocale }) {
   const posts = getBlogPosts(locale);
   return (
     <Shell locale={locale} width="max-w-5xl">
+      <JsonLd data={localizedBlogIndexGraph(locale, posts, { home: t.home, blog: t.blog, blogName: t.blogTitle })} />
       <Breadcrumbs lang={locale} items={[{ name: t.home, href: localePath(locale, '/') }, { name: t.blog }]} />
       <div className="max-w-2xl">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{t.blogH1}</h1>
@@ -338,14 +353,16 @@ export const postStaticParams = () => getBlogPosts('en').map((p) => ({ slug: p.s
 export function postMetadata(locale: ForeignLocale, slug: string): Metadata {
   const post = getLocalizedPost(locale, slug);
   if (!post) return { title: T[locale].postNotFound, robots: { index: false } };
+  const title = clipMeta(post.title, 50);
+  const description = clipMeta(post.summary, 155);
   const path = localePath(locale, `/blog/${post.slug}`);
   return {
-    title: post.title,
-    description: post.summary,
+    title,
+    description,
     keywords: post.tags,
     alternates: { canonical: path, languages: localeAlternates(`/blog/${post.slug}`) },
     robots: localeRobots(locale),
-    openGraph: { ...og(locale, post.title, post.summary, path, 'article'), publishedTime: post.isoDate, tags: post.tags },
+    openGraph: { ...og(locale, title, description, path, 'article'), publishedTime: post.isoDate, tags: post.tags },
   };
 }
 
@@ -358,6 +375,7 @@ export function BlogPost({ locale, slug }: { locale: ForeignLocale; slug: string
 
   return (
     <Shell locale={locale} width="max-w-3xl">
+      <JsonLd data={localizedPostGraph(locale, post, { home: t.home, blog: t.blog })} />
       <Breadcrumbs
         lang={locale}
         items={[{ name: t.home, href: localePath(locale, '/') }, { name: t.blog, href: localePath(locale, '/blog') }, { name: post.title }]}

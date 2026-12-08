@@ -191,7 +191,7 @@ export default function AiAssistant() {
         onClick={() => setIsOpen(!isOpen)}
         aria-label={t.ariaLabel}
         aria-expanded={isOpen}
-        className={`fixed bottom-5 end-4 sm:bottom-6 sm:end-6 z-40 flex items-center gap-2.5 p-2.5 sm:ps-3 sm:pe-4 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.14)] transition-all duration-300 ${
+        className={`fixed bottom-[4.75rem] lg:bottom-6 end-4 sm:end-6 z-40 flex items-center gap-2.5 p-2.5 sm:ps-3 sm:pe-4 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.14)] transition-all duration-300 ${
           isOpen
             ? 'bg-[#1D1D1F] text-white scale-95'
             : 'bg-white/95 backdrop-blur-xl border border-blue-200/60 text-[#1D1D1F] hover:shadow-[0_12px_36px_rgba(0,113,227,0.22)] group'
@@ -212,7 +212,7 @@ export default function AiAssistant() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div role="dialog" aria-label={t.ariaLabel} className="fixed bottom-20 sm:bottom-24 end-4 sm:end-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[calc(100dvh-7rem)] flex flex-col bg-white/95 backdrop-blur-2xl rounded-3xl border border-gray-200/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div role="dialog" aria-label={t.ariaLabel} className="fixed bottom-[4.75rem] lg:bottom-24 end-4 sm:end-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[calc(100dvh-9rem)] lg:h-[calc(100dvh-7rem)] flex flex-col bg-white/95 backdrop-blur-2xl rounded-3xl border border-gray-200/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
           {/* Header */}
           <div className="px-5 py-3.5 border-b border-gray-100 bg-gradient-to-r from-[#F5F5F7] to-white flex items-center justify-between">
             <div className="flex items-center gap-3">

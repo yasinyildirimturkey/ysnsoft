@@ -181,7 +181,38 @@ const JOBS: Job[] = [
   { name: 'haftalik-rapor', at: 7 * 60 + 30, run: (day) => sendWeeklyReport(day) },
   // Kazanılan müşterilerin geçen ay site raporu (ayda bir üretilir; her gün kontrol edilir)
   { name: 'aylik-rapor', at: 8 * 60, run: (day) => createMonthlyReports(day) },
+  // YSN Posta sabah 09:00 (TR / ~07:00 Berlin) akıllı brifing bildirimi
+  { name: 'posta-sabah-brifing', at: 7 * 60, run: () => sendPostaMorningBriefing() },
 ];
+
+/** YSN Posta sabah brifingi: VIP okunmamış, önemli okunmamış, cevap bekleyen teklif ve bugünkü hatırlatmalar. */
+async function sendPostaMorningBriefing(): Promise<Record<string, unknown>> {
+  const { sabahBrifingOzeti, onemliOkunmamisSayisi } = await import('@/lib/posta/depo');
+  const { pushToUsers } = await import('@/lib/webpush');
+  const ozet = sabahBrifingOzeti();
+  if (!ozet.vipOkunmamis && !ozet.cevapBekleyen && !ozet.hatirlatmaBugun && !ozet.okunmamisOnemli) {
+    return { skipped: 'bildirilecek posta özeti yok' };
+  }
+  const parcalar: string[] = [];
+  if (ozet.vipOkunmamis) parcalar.push(`${ozet.vipOkunmamis} VIP ileti`);
+  if (ozet.okunmamisOnemli) parcalar.push(`${ozet.okunmamisOnemli} önemli okunmamış`);
+  if (ozet.cevapBekleyen) parcalar.push(`${ozet.cevapBekleyen} cevap bekleyen`);
+  if (ozet.hatirlatmaBugun) parcalar.push(`${ozet.hatirlatmaBugun} hatırlatma`);
+  const alicilar = loadUsers().filter((u) => u.status === 'active' && can(u.role, 'posta', 'read')).map((u) => u.email);
+  if (!alicilar.length) return { skipped: 'alıcı yok' };
+  const badgeCount = onemliOkunmamisSayisi();
+  const r = await pushToUsers(
+    {
+      title: 'Günaydın — YSN Posta Özeti',
+      body: parcalar.join(' · '),
+      url: '/posta',
+      tag: `posta-brifing-${new Date().toISOString().slice(0, 10)}`,
+      badgeCount,
+    },
+    alicilar,
+  );
+  return { ...ozet, sent: r.sent };
+}
 
 let running = false;
 async function tick() {
@@ -233,6 +264,19 @@ async function postaTick() {
   }
 }
 
+async function zamanliPostaTick() {
+  if (process.env.POSTA_ZAMANLI_KAPALI === 'true') return;
+  try {
+    const { gercekBaglanti } = await import('@/lib/posta/baglanti');
+    if (!gercekBaglanti()) return;
+    const { zamanliKuyruguIsle } = await import('@/lib/posta/zamanli-kuyruk');
+    const gonderilen = await zamanliKuyruguIsle();
+    if (gonderilen) record('posta-zamanli', { ok: true, gonderilen });
+  } catch (e) {
+    record('posta-zamanli', { ok: false, error: e instanceof Error ? e.message.slice(0, 300) : 'hata' });
+  }
+}
+
 let started = false;
 /** Sunucu açılışında bir kez çağrılır (instrumentation.ts). */
 export function startScheduler() {
@@ -243,5 +287,7 @@ export function startScheduler() {
   if (process.env.NODE_ENV === 'production') {
     setTimeout(() => { void postaTick(); }, 3 * 60_000);
     setInterval(() => { void postaTick(); }, POSTA_ARALIK_MS).unref?.();
+    // Zamanlanmış e-postalar: posta ekranı açık olmasa da saatinde gönderilir
+    setInterval(() => { void zamanliPostaTick(); }, 60_000).unref?.();
   }
 }

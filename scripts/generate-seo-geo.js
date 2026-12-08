@@ -37,7 +37,8 @@ function getDynamicTargets() {
             domain: s.domain,
             name: s.name,
             url: s.liveUrl || `https://${s.domain}`
-          }))
+          })),
+          ...DEFAULT_TARGETS
         ];
         const seen = new Set();
         return combined.filter(t => {
@@ -64,34 +65,62 @@ const GEO_CONFIG = {
   email: 'info@ysnsoft.com'
 };
 
-async function auditDomain(target) {
-  const start = Date.now();
+async function fetchWithTimeout(url, timeoutMs = 10000) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3500);
-
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(target.url, {
+    const res = await fetch(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) YSNSOFT-SeoAudit/2.6'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) YSNSOFT-SeoAudit/3.0'
       },
       signal: controller.signal
     });
     clearTimeout(timeoutId);
+    return res;
+  } catch (err) {
+    clearTimeout(timeoutId);
+    throw err;
+  }
+}
+
+async function auditDomain(target) {
+  const start = Date.now();
+  try {
+    let res = await fetchWithTimeout(target.url, 10000);
+    // Soğuk başlangıç / geçici 503 için 1 kez yeniden dene
+    if (res.status >= 500) {
+      res = await fetchWithTimeout(target.url, 10000);
+    }
 
     const latency = Date.now() - start;
     const html = await res.text();
 
+    let llmsOk = false;
+    try {
+      const llmsRes = await fetchWithTimeout(`${target.url.replace(/\/$/, '')}/llms.txt`, 5000);
+      llmsOk = llmsRes.ok;
+    } catch {
+      llmsOk = false;
+    }
+
     const hasTitle = /<title[^>]*>([^<]+)<\/title>/i.test(html);
-    const hasDesc = /<meta\s+name=["']description["']/i.test(html);
+    const hasDesc = /<meta\s+[^>]*name=["']description["']/i.test(html);
+    const hasH1 = /<h1[\s>]/i.test(html);
+    const hasCanonical = /<link[^>]+rel=["']canonical["']/i.test(html);
     const hasSchema = html.includes('application/ld+json');
     const hasGeo = html.includes('geo.position') || html.includes('geo.region') || html.includes('ICBM');
+    const hasYsnLink = target.domain === 'ysnsoft.com' || /href=["']https?:\/\/(www\.)?ysnsoft\.com/i.test(html);
 
-    let score = 50;
+    let score = 20;
     if (res.ok) score += 15;
     if (hasTitle) score += 10;
     if (hasDesc) score += 10;
+    if (hasH1) score += 10;
+    if (hasCanonical) score += 5;
     if (hasSchema) score += 10;
+    if (llmsOk) score += 10;
     if (hasGeo) score += 5;
+    if (hasYsnLink) score += 5;
 
     return {
       domain: target.domain,
@@ -100,13 +129,15 @@ async function auditDomain(target) {
       latencyMs: latency,
       latency: `${latency}ms`,
       ssl: target.url.startsWith('https') ? '✓ SSL OK' : '✗ NO SSL',
+      h1: hasH1 ? '✓ H1' : '⚠ Eksik',
       geo: hasGeo ? '✓ GEO OK' : '⚠ Eksik',
       schema: hasSchema ? '✓ Schema.org' : '⚠ Eksik',
+      llms: llmsOk ? '✓ llms.txt' : '⚠ Eksik',
+      ysnLink: hasYsnLink ? '✓ Link' : '⚠ Yok',
       score: `${score}/100`,
       scoreNum: score
     };
   } catch (err) {
-    clearTimeout(timeoutId);
     return {
       domain: target.domain,
       name: target.name,
@@ -114,8 +145,11 @@ async function auditDomain(target) {
       latencyMs: Date.now() - start,
       latency: `${Date.now() - start}ms`,
       ssl: '✗ Hata',
+      h1: '✗',
       geo: '✗',
       schema: '✗',
+      llms: '✗',
+      ysnLink: '✗',
       score: '20/100',
       scoreNum: 20
     };
@@ -146,9 +180,11 @@ async function run() {
     Domain: r.domain,
     HTTP: r.status,
     Gecikme: r.latency,
-    SSL: r.ssl,
+    H1: r.h1,
     GEO: r.geo,
     Schema: r.schema,
+    LLMS: r.llms,
+    Atif: r.ysnLink,
     Puan: r.score
   })));
 

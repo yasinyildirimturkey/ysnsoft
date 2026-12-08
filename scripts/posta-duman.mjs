@@ -306,6 +306,19 @@ try {
     assert.equal((await iletiIceAl(hesap, iletiler[2])).durum, 'silinmis');
     assert.equal(depo.iletiKaydi(ilk[2]), null);
   });
+  await sina('kalıcı silme: gelen ileti sunucudan silinmek üzere kuyruğa girer, tamamlanınca çıkar', async () => {
+    const bekleyen = depo.sunucuSilmeBekleyenler(hesap.id).get(hesap.id) ?? [];
+    assert.equal(bekleyen.length, 1);
+    assert.ok(bekleyen[0].includes('@'));
+    // Dışa bağlantı kilidi kapalıyken sunucuya gidilmez, kuyruk olduğu gibi kalır
+    const { sunucudanSilBekleyenler } = await import('@/lib/posta/senkron');
+    assert.equal(await sunucudanSilBekleyenler(hesap.id), 0);
+    assert.equal(depo.sunucuSilmeBekleyenler().get(hesap.id)?.length, 1);
+    depo.sunucuSilmeTamam(hesap.id, bekleyen);
+    assert.equal(depo.sunucuSilmeBekleyenler().size, 0);
+    // Mezar taşı yerinde: ileti yine içe alınmaz
+    assert.equal((await iletiIceAl(hesap, iletiler[2])).durum, 'silinmis');
+  });
 
   // ── Bildirim maskesi ──
   await sina('bildirim: doğrulama kodu/PIN konusu maskelenir, normal konu görünür', () => {

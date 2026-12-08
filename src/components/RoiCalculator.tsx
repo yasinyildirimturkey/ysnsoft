@@ -1,10 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calculator, ArrowRight, TrendingUp, Clock, DollarSign, Sparkles } from 'lucide-react';
+import { Calculator, ArrowRight, TrendingUp, Clock, DollarSign, Sparkles, MessageCircle } from 'lucide-react';
 import { useT, useLocale } from '@/i18n/I18nProvider';
-import { LOCALE_TAGS } from '@/i18n/config';
+import { LOCALE_TAGS, type Locale } from '@/i18n/config';
 import { fmt, plural } from '@/i18n/format';
+
+const WHATSAPP_CTA: Record<Locale, string> = {
+  tr: 'ROI Özetini WhatsApp’a Gönder',
+  en: 'Send ROI Summary via WhatsApp',
+  de: 'ROI-Übersicht per WhatsApp senden',
+  ru: 'Отправить ROI в WhatsApp',
+  ar: 'أرسل ملخص العائد عبر واتساب',
+};
 
 interface RoiCalculatorProps {
   onOpenContact: (summary?: string) => void;
@@ -154,13 +162,26 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
               </div>
             </div>
 
-            <button
-              onClick={() => onOpenContact(fmt(t.summary, { employees, transactions: monthlyTransactions, savings: formatCurrency(costSavingsPerYear) }))}
-              className="w-full apple-pill-btn py-3.5 text-sm font-medium flex items-center justify-center gap-2 shadow-md shadow-[#0071E3]/20"
-            >
-              <span>{t.cta}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
+            <div className="space-y-2.5">
+              <button
+                onClick={() => onOpenContact(fmt(t.summary, { employees, transactions: monthlyTransactions, savings: formatCurrency(costSavingsPerYear) }))}
+                className="w-full apple-pill-btn py-3.5 text-sm font-medium flex items-center justify-center gap-2 shadow-md shadow-[#0071E3]/20"
+              >
+                <span>{t.cta}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+              <a
+                href={`https://wa.me/905327255098?text=${encodeURIComponent(
+                  fmt(t.summary, { employees, transactions: monthlyTransactions, savings: formatCurrency(costSavingsPerYear) })
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full apple-pill-btn-secondary py-3 text-xs font-semibold flex items-center justify-center gap-2 border border-black/[0.08] bg-[#F5F5F7] hover:bg-emerald-50/70 hover:border-emerald-300/70 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                <span>{WHATSAPP_CTA[locale]}</span>
+              </a>
+            </div>
           </div>
 
         </div>

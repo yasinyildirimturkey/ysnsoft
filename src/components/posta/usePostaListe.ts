@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { IletiListesi, IletiOzet, PostaKlasor } from '@/lib/posta/tipler';
+import type { IletiListesi, IletiOzet, PostaKategoriFiltre, PostaKlasor } from '@/lib/posta/tipler';
 import { postaApi, type ListeSorgusu } from '@/lib/posta/istemci';
 
 type Sayaclar = IletiListesi['sayaclar'];
@@ -21,7 +21,18 @@ const OTOMATIK_YENILEME_MS = 60_000;
  */
 export function usePostaListe(
   etkin: boolean,
-  sorgu: { klasor: PostaKlasor; hesapId: number | null; q: string; okunmamis: boolean },
+  sorgu: {
+    klasor: PostaKlasor;
+    hesapId: number | null;
+    hesapIdler?: number[] | null;
+    kategori: PostaKategoriFiltre;
+    q: string;
+    okunmamis: boolean;
+    ekli: boolean;
+    yildizli?: boolean;
+    vip?: boolean;
+    gun?: number | null;
+  },
   yetkiHatasi: (e: unknown) => boolean,
 ) {
   const anahtar = JSON.stringify(sorgu);
@@ -121,7 +132,7 @@ export function usePostaListe(
         hesap[d.hesapId] = Math.max(0, (hesap[d.hesapId] ?? 0) + d.fark);
         toplam = Math.max(0, toplam + d.fark);
       }
-      return { gelenOkunmamis: toplam, hesap };
+      return { ...o, gelenOkunmamis: toplam, hesap };
     });
   }, []);
 

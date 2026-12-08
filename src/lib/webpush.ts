@@ -111,7 +111,7 @@ export function removeSubscription(endpoint: string) {
   saveSubscriptions(listSubscriptions().filter((s) => s.endpoint !== endpoint));
 }
 
-export interface PushMessage { title: string; body: string; url?: string; tag?: string }
+export interface PushMessage { title: string; body: string; url?: string; tag?: string; badgeCount?: number }
 
 /** Tek aboneliğe gönderir. 404/410: abonelik iptal edilmiş → silinir. */
 async function sendOne(sub: PushSubscriptionRecord, msg: PushMessage, v: Vapid): Promise<'ok' | 'gone' | 'error'> {

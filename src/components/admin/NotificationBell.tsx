@@ -128,7 +128,9 @@ export default function NotificationBell() {
         {data?.unread ? <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold grid place-items-center tabular">{data.unread > 9 ? '9+' : data.unread}</span> : null}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-[min(360px,calc(100vw-24px))] max-h-[70vh] overflow-y-auto bg-white rounded-2xl border border-black/[0.08] shadow-2xl z-50 text-xs">
+        <>
+          <div aria-hidden="true" className="sm:hidden fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px]" onClick={() => setOpen(false)} />
+          <div className="fixed inset-x-3 top-[calc(4.25rem+env(safe-area-inset-top))] max-h-[calc(100dvh-9.5rem)] sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-[360px] sm:max-h-[70vh] overflow-y-auto bg-white rounded-2xl border border-black/[0.08] shadow-2xl z-50 text-xs">
           <div className="sticky top-0 bg-white flex items-center justify-between px-4 py-3 border-b border-black/[0.06]">
             <strong className="text-sm">Bildirimler</strong>
             <button type="button" onClick={() => setOpen(false)} aria-label="Kapat" className="p-1 text-[#6E6E73]"><X className="w-4 h-4" /></button>
@@ -140,13 +142,13 @@ export default function NotificationBell() {
               <p className="text-amber-800">Bu cihazda bildirim izni kapalı. Tarayıcı ayarlarından ysnsoft.com için bildirime izin verin.</p>
             ) : (
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-[#1D1D1F]">
-                  {push.status === 'on' ? <BellRing className="w-4 h-4 text-emerald-600" /> : <BellOff className="w-4 h-4 text-[#6E6E73]" />}
-                  {push.status === 'on' ? 'Bu cihaza bildirim geliyor' : 'Bu cihaza bildirim gelmiyor'}
+                <span className="flex items-center gap-1.5 text-[#1D1D1F] min-w-0">
+                  {push.status === 'on' ? <BellRing className="w-4 h-4 text-emerald-600 shrink-0" /> : <BellOff className="w-4 h-4 text-[#6E6E73] shrink-0" />}
+                  <span className="truncate">{push.status === 'on' ? 'Bu cihaza bildirim geliyor' : 'Bu cihaza bildirim gelmiyor'}</span>
                 </span>
                 {push.status === 'on'
-                  ? <button type="button" onClick={push.disable} className="font-semibold text-[#6E6E73] hover:text-red-600">Kapat</button>
-                  : <button type="button" disabled={push.status === 'busy'} onClick={push.enable} className="px-3 py-1.5 rounded-full bg-[#0071E3] text-white font-semibold disabled:opacity-50">Aç</button>}
+                  ? <button type="button" onClick={push.disable} className="font-semibold text-[#6E6E73] hover:text-red-600 shrink-0">Kapat</button>
+                  : <button type="button" disabled={push.status === 'busy'} onClick={push.enable} className="px-3 py-1.5 rounded-full bg-[#0071E3] text-white font-semibold disabled:opacity-50 shrink-0">Aç</button>}
               </div>
             )}
             {push.msg && <p className="text-[#6E6E73]">{push.msg}</p>}
@@ -161,10 +163,10 @@ export default function NotificationBell() {
                 const inner = (
                   <>
                     <span className="flex items-center justify-between gap-2">
-                      <b className="text-[#1D1D1F]">{n.title}</b>
+                      <b className="text-[#1D1D1F] min-w-0 break-words">{n.title}</b>
                       <span className="text-[10px] text-[#6E6E73] shrink-0">{ago(n.at)}</span>
                     </span>
-                    <span className="block text-[#515154] mt-0.5">{n.body}{(n.count ?? 1) > 1 ? ` · ${n.count}×` : ''}</span>
+                    <span className="block text-[#515154] mt-0.5 break-words">{n.body}{(n.count ?? 1) > 1 ? ` · ${n.count}×` : ''}</span>
                   </>
                 );
                 return (
@@ -175,7 +177,8 @@ export default function NotificationBell() {
               })}
             </ul>
           )}
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

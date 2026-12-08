@@ -31,7 +31,7 @@ export default function FloatingActions({}: FloatingActionsProps) {
 
   return (
     <div
-      className={`fixed bottom-[4.75rem] sm:bottom-[5.5rem] end-4 sm:end-6 z-40 flex flex-col items-end gap-2 transition-all duration-300 ${
+      className={`fixed bottom-[8.75rem] lg:bottom-[5.5rem] end-4 sm:end-6 z-40 flex flex-col items-end gap-2 transition-all duration-300 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
       aria-hidden={!visible}

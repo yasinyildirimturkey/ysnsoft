@@ -4,13 +4,15 @@
  * - Önce yalnız zarf + bayrak çekilir; kayıtlı Message-ID'ler okundu eşlemesiyle geçilir, kaynak YALNIZ bilinmeyen
  *   iletiler için indirilir. Mezar taşlı (kalıcı silinmiş) iletiler indirilmez.
  * - Hesap başına tek eşzamanlı senkron (süreç içi söz haritası); süreçler arası çift kayıt depodaki tekil dizinle önlenir.
- * - Sunucudaki kutuda HİÇBİR ŞEY silinmez/taşınmaz; kutu salt okunur açılır. Sunucuya yazılan tek şeyler:
+ * - Senkron kutuyu salt okunur açar. Sunucuya yazılanlar: panelde KALICI silinen iletinin sunucudan da kaldırılması
+ *   (sunucudanSilBekleyenler; çöpe atma/arşiv yerelde kalır),
  *   okundu/okunmadı değişiminde \Seen (en iyi çaba) ve gönderilen iletinin \Sent klasörüne APPEND'i (gonder.ts).
  * - Hesap başına sonSenkron / sonHata (500 karakter, parola içermez).
  */
 import { gercekBaglanti, hataMetni, imapIstemci, KILIT_MESAJI, type ImapAyari } from '@/lib/posta/baglanti';
 import { yeniPostaBildir, type YeniIletiOzeti } from '@/lib/posta/bildirim';
-import { hesapKaydi, hesapKayitlari, kayitliMidler, okunduYap, senkronSonucuYaz, silinmisMidler, type HesapKaydi } from '@/lib/posta/depo';
+import { otomatikYanitDene } from '@/lib/posta/otomatik-yanit';
+import { hesapKaydi, hesapKayitlari, kayitliMidler, okunduYap, senkronSonucuYaz, silinmisMidler, sunucuSilmeBekleyenler, sunucuSilmeTamam, type HesapKaydi } from '@/lib/posta/depo';
 import { iletiIceAl, midYalin } from '@/lib/posta/ice-al';
 import { parolaCoz } from '@/lib/posta/sifre';
 
@@ -67,15 +69,22 @@ async function calistir(h: HesapKaydi): Promise<HesapSenkronSonucu> {
             if (m.source) kaynaklar.push({ kaynak: m.source, okundu: Boolean(m.flags?.has('\\Seen')), tarih: m.internalDate ? new Date(m.internalDate) : null });
           }
           const sinir = Date.now() - BILDIRIM_SAAT * 3_600_000;
+          const otoYanitAdaylari: Array<{ id: number; kimdenAdres: string; konu: string; kategori: string }> = [];
           for (const k of kaynaklar) {
             try {
               const r = await iletiIceAl({ id: h.id, email: h.email }, k.kaynak, { okundu: k.okundu, tarihYedek: k.tarih });
               if (r.durum !== 'yeni') continue;
               alinan += 1;
-              if (!r.okundu && Date.parse(r.tarih) > sinir) yeniler.push({ kimden: r.kimden, konu: r.konu, govde: r.metinBasi });
+              if (!r.okundu && Date.parse(r.tarih) > sinir) {
+                yeniler.push({ kimden: r.kimden, konu: r.konu, govde: r.metinBasi, kategori: r.kategori });
+                otoYanitAdaylari.push({ id: r.id, kimdenAdres: r.kimdenAdres, konu: r.konu, kategori: r.kategori });
+              }
             } catch (e) {
               console.warn(`[posta] hesap #${h.id}: bir ileti içe alınamadı: ${e instanceof Error ? e.message.slice(0, 200) : 'hata'}`);
             }
+          }
+          for (const a of otoYanitAdaylari) {
+            void otomatikYanitDene(h.id, a);
           }
         }
       }
@@ -90,6 +99,8 @@ async function calistir(h: HesapKaydi): Promise<HesapSenkronSonucu> {
   } finally {
     await c.logout().catch(() => undefined);
   }
+  // Kalıcı silinip sunucudan henüz kaldırılamamış iletiler (ör. o an bağlantı yoktu) burada yeniden denenir
+  await sunucudanSilBekleyenler(h.id);
   if (yeniler.length) await yeniPostaBildir(h.id, yeniler);
   return { hesapId: h.id, alinan };
 }
@@ -145,4 +156,49 @@ export async function seenYaz(hesapId: number, midler: string[], okundu: boolean
   } finally {
     await c.logout().catch(() => undefined);
   }
+}
+
+/**
+ * Kalıcı silinen iletilerin sunucudaki (INBOX) kopyasını da kaldırır; kuyruk depodaki `silinenler.sunucu_bekliyor`dur.
+ * - Hesabın Çöp klasörü varsa ileti oraya TAŞINIR (Gmail'de gerçek silme budur: Gmail 30 gün sonra kendisi yok eder;
+ *   Gmail'de \Deleted + EXPUNGE iletiyi yalnız arşive atar). Çöp klasörü yoksa ileti sunucudan doğrudan silinir.
+ * - İleti UID yerine Message-ID başlığıyla aranır: yanlış iletiye dokunulmaz. Sunucuda bulunamayan ileti tamamlanmış sayılır.
+ * - Bağlantı/komut hatasında kayıt kuyrukta kalır; sonraki senkron (5 dk) yeniden dener. Hata fırlatmaz.
+ */
+export async function sunucudanSilBekleyenler(hesapId: number): Promise<number> {
+  if (!gercekBaglanti()) return 0;
+  const midler = sunucuSilmeBekleyenler(hesapId).get(hesapId) ?? [];
+  if (!midler.length) return 0;
+  const h = hesapKaydi(hesapId);
+  if (!h) return 0;
+  const ayar = imapAyari(h);
+  if (!ayar.host || !ayar.user || !ayar.pass) return 0;
+  const c = imapIstemci(ayar);
+  const biten: string[] = [];
+  try {
+    await c.connect();
+    const kutular = await c.list();
+    const cop = kutular.find((k) => k.specialUse === '\Trash' && k.path.toUpperCase() !== 'INBOX');
+    const lock = await c.getMailboxLock('INBOX');
+    try {
+      for (const mid of midler) {
+        const uidler = await c.search({ header: { 'message-id': mid } }, { uid: true });
+        if (uidler && uidler.length) {
+          const tamam = cop
+            ? await c.messageMove(uidler, cop.path, { uid: true })
+            : await c.messageDelete(uidler, { uid: true });
+          if (!tamam) continue; // sunucu reddetti: kuyrukta kalsın
+        }
+        biten.push(mid);
+      }
+    } finally {
+      lock.release();
+    }
+  } catch (e) {
+    console.warn(`[posta] hesap #${hesapId}: sunucudan silinemedi (yeniden denenecek): ${hataMetni(e, 'IMAP', [ayar.pass])}`);
+  } finally {
+    await c.logout().catch(() => undefined);
+    sunucuSilmeTamam(hesapId, biten);
+  }
+  return biten.length;
 }

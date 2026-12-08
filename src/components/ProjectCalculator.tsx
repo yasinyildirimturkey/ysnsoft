@@ -7,11 +7,20 @@ import {
   Check,
   Clock,
   ShieldCheck,
-  Cpu
+  Cpu,
+  MessageCircle
 } from 'lucide-react';
 import { useLocale, useT } from '@/i18n/I18nProvider';
-import { LOCALE_TAGS } from '@/i18n/config';
+import { LOCALE_TAGS, type Locale } from '@/i18n/config';
 import { fmt, plural } from '@/i18n/format';
+
+const WHATSAPP_CTA: Record<Locale, string> = {
+  tr: 'Özeti WhatsApp ile Gönder',
+  en: 'Send Summary via WhatsApp',
+  de: 'Übersicht per WhatsApp senden',
+  ru: 'Отправить расчёт в WhatsApp',
+  ar: 'أرسل الملخص عبر واتساب',
+};
 
 interface ProjectCalculatorProps {
   onConfigureSubmit: (summary: string) => void;
@@ -72,16 +81,21 @@ export default function ProjectCalculator({ onConfigureSubmit }: ProjectCalculat
 
   const estimatedWeeks = Math.round((currentType.baseWeeks + addonWeeks) * currentScale.multiplier);
 
-  const handleProceed = () => {
+  const buildSummary = () => {
     const addonNames = selectedAddons.map(id => addons.find(a => a.id === id)?.name).filter(Boolean);
-    const summary = fmt(t.summary, {
+    return fmt(t.summary, {
       type: currentType.name,
       scale: currentScale.name,
       addons: addonNames.join(', '),
       weeks: estimatedWeeks
     });
-    onConfigureSubmit(summary);
   };
+
+  const handleProceed = () => {
+    onConfigureSubmit(buildSummary());
+  };
+
+  const whatsappUrl = `https://wa.me/905327255098?text=${encodeURIComponent(buildSummary())}`;
 
   return (
     <section id="calculator" className="py-16 sm:py-24 bg-white border-y border-black/[0.06]">
@@ -241,14 +255,25 @@ export default function ProjectCalculator({ onConfigureSubmit }: ProjectCalculat
                 </div>
               </div>
 
-              {/* CTA Action */}
-              <button
-                onClick={handleProceed}
-                className="w-full apple-pill-btn py-4 text-sm font-medium flex items-center justify-center gap-2 shadow-lg shadow-[#0071E3]/25"
-              >
-                <span>{t.cta}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </button>
+              {/* CTA Actions */}
+              <div className="space-y-2.5">
+                <button
+                  onClick={handleProceed}
+                  className="w-full apple-pill-btn py-4 text-sm font-medium flex items-center justify-center gap-2 shadow-lg shadow-[#0071E3]/25"
+                >
+                  <span>{t.cta}</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </button>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full apple-pill-btn-secondary py-3 text-xs font-semibold flex items-center justify-center gap-2 border border-black/[0.08] bg-white hover:bg-emerald-50/70 hover:border-emerald-300/70 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                  <span>{WHATSAPP_CTA[locale]}</span>
+                </a>
+              </div>
 
               <p className="text-center text-[11px] text-[#6E6E73] mt-3">
                 {t.ctaNote}

@@ -3,6 +3,7 @@ import { FAQS } from '@/data/faq';
 import type { BlogPost } from '@/data/blog';
 import { BASE, intentPath, INTENT_PAGES, LANGS, type IntentPage, type Lang } from '@/data/intent';
 import { landingIndexable } from '@/lib/landing';
+import { localePath, type Locale } from '@/i18n/config';
 
 /** Arama motorları ve yapay zekâ asistanları için tek kaynak: adres, kimlik ve yapılandırılmış veri üreticileri. */
 export const SITE_URL = 'https://ysnsoft.com';
@@ -10,7 +11,40 @@ export const SITE_NAME = 'YSNSOFT';
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 /** Proje ve genel sayfaların son içerik güncellemesi (sitemap lastmod) */
-export const CONTENT_UPDATED = '2026-11-28';
+export const CONTENT_UPDATED = '2026-12-07';
+
+/** SERP sınırlarını aşmamak için kelime sınırında temiz kısaltma */
+export function clipMeta(text: string, max: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,:;.\-–—]+$/, '')}…`;
+}
+
+const SCHEMA_LANG: Record<Locale, string> = {
+  tr: 'tr-TR',
+  en: 'en',
+  de: 'de-DE',
+  ru: 'ru-RU',
+  ar: 'ar',
+};
+
+const ORG_DESC: Record<Locale, string> = {
+  tr: 'İstanbul Pendik merkezli yazılım şirketi. Kurumsal web siteleri, çok dilli portallar, SaaS ürünleri, e-ticaret ve rezervasyon sistemleri geliştirir.',
+  en: 'Software company in Pendik, Istanbul building corporate websites, multilingual portals, SaaS products, e-commerce and booking systems.',
+  de: 'Softwareunternehmen in Pendik, Istanbul für Unternehmenswebsites, mehrsprachige Portale, SaaS-Produkte, Onlineshops und Buchungssysteme.',
+  ru: 'Компания-разработчик ПО в Пендике (Стамбул): корпоративные сайты, многоязычные порталы, SaaS-продукты, интернет-магазины и системы бронирования.',
+  ar: 'شركة برمجيات في بنديك، إسطنبول تطوّر المواقع المؤسسية والبوابات متعددة اللغات ومنتجات SaaS والمتاجر الإلكترونية وأنظمة الحجز.',
+};
+
+const WEBSITE_DESC: Record<Locale, string> = {
+  tr: 'Kurumsal web siteleri, SaaS ürünleri ve özel yazılım',
+  en: 'Corporate websites, SaaS products and custom software',
+  de: 'Unternehmenswebsites, SaaS-Produkte und Individualsoftware',
+  ru: 'Корпоративные сайты, SaaS-продукты и заказная разработка ПО',
+  ar: 'المواقع المؤسسية ومنتجات SaaS والبرمجيات المخصصة',
+};
 /** IndexNow anahtarı: /indexnow-key.txt ve public/<anahtar>.txt aynı değeri verir (scripts/indexnow.mjs) */
 export const INDEXNOW_KEY = 'd44c3105fd3f2509efff977ae1519b9d';
 
@@ -45,8 +79,8 @@ const address = {
   addressCountry: 'TR',
 };
 
-/** Her sayfada: kurum + site kimliği */
-export function organizationGraph() {
+/** Her sayfada: kurum + site kimliği (sayfanın diline göre) */
+export function organizationGraph(locale: Locale = 'tr') {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -59,8 +93,7 @@ export function organizationGraph() {
         url: SITE_URL,
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
         image: `${SITE_URL}/opengraph-image.png`,
-        description:
-          'İstanbul Pendik merkezli yazılım şirketi. Kurumsal web siteleri, çok dilli portallar, SaaS ürünleri, e-ticaret ve rezervasyon sistemleri geliştirir.',
+        description: ORG_DESC[locale],
         telephone: CONTACT.phone,
         email: CONTACT.email,
         foundingDate: '2024',
@@ -103,9 +136,9 @@ export function organizationGraph() {
         '@id': WEBSITE_ID,
         url: SITE_URL,
         name: SITE_NAME,
-        description: 'Kurumsal web siteleri, SaaS ürünleri ve özel yazılım',
+        description: WEBSITE_DESC[locale],
         publisher: { '@id': ORG_ID },
-        inLanguage: 'tr-TR',
+        inLanguage: SCHEMA_LANG[locale],
       },
     ],
   };
@@ -119,15 +152,16 @@ const SOFTWARE_CATEGORY: Partial<Record<Product['category'], string>> = {
 /** KGLEX, HaritaPlan, Panelde ve DMyacht birer yazılım ürünü/platform; diğerleri müşteri için yapılmış web siteleri. */
 const isSoftware = (p: Product) => p.category === 'saas' || p.category === 'cad' || p.id === 'kglex-hukuk' || p.id === 'dmyacht';
 
-export function productSchema(p: Product) {
+export function productSchema(p: Product, locale: Locale = 'tr') {
+  const pageUrl = `${SITE_URL}${localePath(locale, projectPath(p))}`;
   const base = {
-    '@id': `${projectUrl(p)}#project`,
+    '@id': `${pageUrl}#project`,
     name: p.name,
     alternateName: p.displayDomain,
     description: p.shortDesc,
     url: p.liveUrl,
-    mainEntityOfPage: projectUrl(p),
-    inLanguage: 'tr',
+    mainEntityOfPage: pageUrl,
+    inLanguage: SCHEMA_LANG[locale],
     keywords: [p.categoryLabel, ...p.techStack].join(', '),
   };
   if (isSoftware(p)) {
@@ -275,6 +309,148 @@ export function blogIndexGraph(posts: BlogPost[]) {
       breadcrumb([
         { name: 'Ana Sayfa', url: SITE_URL },
         { name: 'Blog', url: `${SITE_URL}/blog` },
+      ]),
+    ],
+  };
+}
+
+export function localizedProjectsIndexGraph(
+  locale: Locale,
+  portfolio: Product[],
+  labels: { home: string; projects: string; pageName: string },
+) {
+  const homeUrl = `${SITE_URL}${localePath(locale, '/')}`;
+  const url = `${SITE_URL}${localePath(locale, '/projeler')}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#page`,
+        url,
+        name: labels.pageName,
+        inLanguage: SCHEMA_LANG[locale],
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORG_ID },
+        mainEntity: { '@id': `${url}#list` },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${url}#list`,
+        name: labels.pageName,
+        numberOfItems: portfolio.length,
+        itemListElement: portfolio.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.name,
+          url: `${SITE_URL}${localePath(locale, projectPath(p))}`,
+        })),
+      },
+      breadcrumb([
+        { name: labels.home, url: homeUrl },
+        { name: labels.projects, url },
+      ]),
+    ],
+  };
+}
+
+export function localizedProjectGraph(
+  locale: Locale,
+  p: Product,
+  faqs: { question: string; answer: string }[],
+  labels: { home: string; projects: string },
+) {
+  const homeUrl = `${SITE_URL}${localePath(locale, '/')}`;
+  const indexUrl = `${SITE_URL}${localePath(locale, '/projeler')}`;
+  const url = `${SITE_URL}${localePath(locale, projectPath(p))}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#page`,
+        url,
+        name: `${p.name}: ${p.tagline}`,
+        description: p.shortDesc,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': `${url}#project` },
+        dateModified: CONTENT_UPDATED,
+        inLanguage: SCHEMA_LANG[locale],
+      },
+      productSchema(p, locale),
+      faqPage(`${url}#faq`, faqs),
+      breadcrumb([
+        { name: labels.home, url: homeUrl },
+        { name: labels.projects, url: indexUrl },
+        { name: p.name, url },
+      ]),
+    ],
+  };
+}
+
+export function localizedBlogIndexGraph(
+  locale: Locale,
+  posts: BlogPost[],
+  labels: { home: string; blog: string; blogName: string },
+) {
+  const homeUrl = `${SITE_URL}${localePath(locale, '/')}`;
+  const url = `${SITE_URL}${localePath(locale, '/blog')}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': `${url}#blog`,
+        url,
+        name: labels.blogName,
+        publisher: { '@id': ORG_ID },
+        inLanguage: SCHEMA_LANG[locale],
+        blogPost: posts.map((p) => ({
+          '@type': 'BlogPosting',
+          headline: p.title,
+          url: `${SITE_URL}${localePath(locale, `/blog/${p.slug}`)}`,
+          datePublished: p.isoDate,
+        })),
+      },
+      breadcrumb([
+        { name: labels.home, url: homeUrl },
+        { name: labels.blog, url },
+      ]),
+    ],
+  };
+}
+
+export function localizedPostGraph(
+  locale: Locale,
+  p: BlogPost,
+  labels: { home: string; blog: string },
+) {
+  const homeUrl = `${SITE_URL}${localePath(locale, '/')}`;
+  const indexUrl = `${SITE_URL}${localePath(locale, '/blog')}`;
+  const url = `${SITE_URL}${localePath(locale, `/blog/${p.slug}`)}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        '@id': `${url}#article`,
+        headline: p.title,
+        description: p.summary,
+        url,
+        mainEntityOfPage: url,
+        datePublished: p.isoDate,
+        dateModified: p.isoDate,
+        author: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME },
+        publisher: { '@id': ORG_ID },
+        image: `${SITE_URL}/opengraph-image.png`,
+        keywords: p.tags.join(', '),
+        articleSection: p.category,
+        inLanguage: SCHEMA_LANG[locale],
+      },
+      breadcrumb([
+        { name: labels.home, url: homeUrl },
+        { name: labels.blog, url: indexUrl },
+        { name: p.title, url },
       ]),
     ],
   };

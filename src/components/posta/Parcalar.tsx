@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { AlertCircle, AlertTriangle, ArrowLeft, CheckCircle2, Inbox, Loader2, Mail, MoreHorizontal, PenSquare, Send, Star, type LucideIcon } from 'lucide-react';
+import { AlertCircle, AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Inbox, LayoutGrid, Loader2, Mail, Moon, MoreHorizontal, PenSquare, Send, Star, Sun, type LucideIcon } from 'lucide-react';
 import type { PostaKlasor } from '@/lib/posta/tipler';
 import { AnahtarYokUyarisi } from './HesapYoneticisi';
 import { cn } from './yardimcilar';
@@ -108,26 +108,77 @@ export interface Duyuru {
   ton: 'tamam' | 'hata' | 'uyari';
 }
 
-/** Marka ve yönetim paneline dönüş bağlantısı */
-export function Marka() {
+/** Marka, ileri/geri gezinme ve yönetim paneline dönüş bağlantısı */
+export function Marka({
+  onGeri,
+  onIleri,
+  geriEtkin = true,
+  ileriEtkin = true,
+  koyuMod = false,
+  onKoyuMod,
+}: {
+  onGeri?: () => void;
+  onIleri?: () => void;
+  geriEtkin?: boolean;
+  ileriEtkin?: boolean;
+  koyuMod?: boolean;
+  onKoyuMod?: () => void;
+} = {}) {
   return (
-    <div className="flex items-center gap-2.5">
-      <span className="w-9 h-9 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
-        <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
-      </span>
-      <span className="flex-1 min-w-0">
-        <span className="block font-semibold text-[15px] tracking-tight leading-none">
-          YSN<span className="text-[#0071E3]">Posta</span>
+    <div className="space-y-2">
+      <div className="flex items-center gap-2">
+        <span className="w-9 h-9 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
+          <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
         </span>
-        <span className="block text-[11px] text-[#6E6E73] font-medium mt-1 leading-none">Posta Merkezi</span>
-      </span>
-      <a
-        href="/admin"
-        className="shrink-0 inline-flex items-center gap-1 min-h-11 lg:min-h-8 px-2.5 rounded-full text-[12px] font-medium text-[#515154] hover:bg-black/[0.05] hover:text-[#1D1D1F]"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-        Panel
-      </a>
+        <span className="flex-1 min-w-0">
+          <span className="block font-semibold text-[15px] tracking-tight leading-none">
+            YSN<span className="text-[#0071E3]">Posta</span>
+          </span>
+          <span className="block text-[11px] text-[#6E6E73] font-medium mt-1 leading-none">Posta Merkezi</span>
+        </span>
+        {onKoyuMod && (
+          <button
+            type="button"
+            onClick={onKoyuMod}
+            aria-label={koyuMod ? 'Açık temaya geç' : 'Koyu temaya geç'}
+            title={koyuMod ? 'Açık tema' : 'Koyu tema'}
+            className="w-8 h-8 flex items-center justify-center rounded-full bg-[#F5F5F7] hover:bg-black/[0.08] text-[#1D1D1F] transition-colors shrink-0"
+          >
+            {koyuMod ? <Sun className="w-4 h-4 text-amber-500" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
+          </button>
+        )}
+      </div>
+      <div className="flex items-center gap-1.5">
+        <div className="inline-flex items-center rounded-full bg-[#F5F5F7] border border-black/[0.07] p-0.5">
+          <button
+            type="button"
+            disabled={!geriEtkin}
+            onClick={() => (onGeri ? onGeri() : window.history.back())}
+            aria-label="Geri"
+            title="Geri"
+            className="w-8 h-7 flex items-center justify-center rounded-full text-[#1D1D1F] hover:bg-white hover:shadow-2xs disabled:opacity-35 transition-all"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            disabled={!ileriEtkin}
+            onClick={() => (onIleri ? onIleri() : window.history.forward())}
+            aria-label="İleri"
+            title="İleri"
+            className="w-8 h-7 flex items-center justify-center rounded-full text-[#1D1D1F] hover:bg-white hover:shadow-2xs disabled:opacity-35 transition-all"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+        <a
+          href="/admin"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white border border-black/[0.07] text-[12px] font-semibold text-[#1D1D1F] transition-colors"
+        >
+          <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+          Panele Dön
+        </a>
+      </div>
     </div>
   );
 }

@@ -69,9 +69,15 @@ export function smtpTransport(a: SmtpAyari) {
 /** Hata nesnesinden kullanıcıya gösterilecek, parola içermeyen Türkçe kısa ileti. */
 export function hataMetni(e: unknown, tur: 'IMAP' | 'SMTP', gizli: string[] = []): string {
   const h = (e ?? {}) as { authenticationFailed?: boolean; tlsFailed?: boolean; code?: string; responseCode?: number; responseText?: string; message?: string };
+  const raw = `${h.responseText || ''} ${h.message || ''}`;
   let m: string;
-  if (h.authenticationFailed || h.code === 'EAUTH' || h.responseCode === 535) m = `${tur} kimlik doğrulaması başarısız (kullanıcı adı ya da parola hatalı).`;
-  else if (h.tlsFailed || h.code === 'ETLS' || /certificate|self[- ]signed|TLS/i.test(h.message || '')) m = `${tur} TLS/sertifika hatası: ${(h.message || '').slice(0, 200)}`;
+  if (/Application-specific password required|WebLoginRequired/i.test(raw)) {
+    m = `${tur}: Google normal şifreyi reddetti. Google hesabında 2 Adımlı Doğrulamayı açıp 16 haneli "Uygulama Parolası" oluşturarak girin.`;
+  } else if (/IMAP access is disabled|not enabled for IMAP/i.test(raw)) {
+    m = `${tur}: Bu Gmail/Workspace hesabında IMAP erişimi kapalı. Gmail Ayarlar → Yönlendirme ve POP/IMAP bölümünden IMAP’i açın.`;
+  } else if (h.authenticationFailed || h.code === 'EAUTH' || h.responseCode === 535) {
+    m = `${tur} kimlik doğrulaması başarısız (kullanıcı adı ya da parola hatalı; Gmail/Workspace için normal şifre değil 16 haneli Uygulama Parolası gerekir).`;
+  } else if (h.tlsFailed || h.code === 'ETLS' || /certificate|self[- ]signed|TLS/i.test(h.message || '')) m = `${tur} TLS/sertifika hatası: ${(h.message || '').slice(0, 200)}`;
   else if (h.code === 'ENOTFOUND' || h.code === 'EAI_AGAIN') m = `${tur} sunucusu bulunamadı (ana makine adını kontrol edin).`;
   else if (h.code === 'ECONNREFUSED') m = `${tur} sunucusu bağlantıyı reddetti (port ya da güvenlik ayarını kontrol edin).`;
   else if (h.code === 'ETIMEDOUT' || h.code === 'CONNECT_TIMEOUT' || h.code === 'ESOCKET' && /timeout/i.test(h.message || '')) m = `${tur} sunucusuna bağlanırken zaman aşımı.`;

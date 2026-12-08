@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BLOG_POSTS, getPost } from '@/data/blog';
 import { PORTFOLIO } from '@/data/products';
-import { ogBase, postGraph, projectPath } from '@/lib/seo';
+import { clipMeta, ogBase, postGraph, projectPath } from '@/lib/seo';
 import { localeAlternates } from '@/components/LocalizedHome';
 import { Breadcrumbs, ContactCta, JsonLd, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
@@ -17,15 +17,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return { title: 'Yazı bulunamadı', robots: { index: false } };
+  const title = clipMeta(post.title, 50);
+  const description = clipMeta(post.summary, 155);
   return {
-    title: post.title,
-    description: post.summary,
+    title,
+    description,
     keywords: post.tags,
     alternates: { canonical: `/blog/${post.slug}`, languages: localeAlternates(`/blog/${post.slug}`) },
     openGraph: {
       ...ogBase,
-      title: post.title,
-      description: post.summary,
+      title,
+      description,
       url: `/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.isoDate,

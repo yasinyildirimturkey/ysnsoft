@@ -53,14 +53,30 @@ export function hesapGirdisiDogrula(g: Partial<HesapGirdisi> & Record<string, un
   const renk = typeof g.renk === 'string' && /^#[0-9a-f]{6}$/i.test(g.renk) ? g.renk.toLowerCase() : undefined;
   const smtpSecure: SmtpGuvenlik = g.smtpSecure === 'ssl' || g.smtpSecure === 'starttls' ? g.smtpSecure : 'auto';
   const gonderenAd = metin(g.gonderenAd, 120).replace(/["\r\n<>]/g, '') || null;
-  const imapPass = typeof g.imapPass === 'string' ? g.imapPass.slice(0, 512) : '';
-  const smtpPass = typeof g.smtpPass === 'string' ? g.smtpPass.slice(0, 512) : '';
+  const logoHam = metin(g.logoUrl, 500);
+  const logoUrl = logoHam && /^https?:\/\//i.test(logoHam) ? logoHam : null;
+  const imzaUnvan = metin(g.imzaUnvan, 120) || null;
+  const imzaTelefon = metin(g.imzaTelefon, 40) || null;
+  const webHam = metin(g.imzaWeb, 200);
+  const imzaWeb = webHam ? (/^https?:\/\//i.test(webHam) ? webHam : `https://${webHam}`) : null;
+  const gmailMi = (h: string) => /(?:^|\.)(?:gmail|googlemail)\.com$/i.test(h);
+  const parolaTemizle = (raw: unknown, host: string) => {
+    const s = typeof raw === 'string' ? raw.slice(0, 512) : '';
+    // Google 16 haneli Uygulama Parolaları "xxxx xxxx xxxx xxxx" biçiminde kopyalanır; boşlukları temizle
+    if (gmailMi(host) && /^\s*[a-z]{4}(?:\s+[a-z]{4}){3}\s*$/i.test(s)) {
+      return s.replace(/\s+/g, '');
+    }
+    return s;
+  };
+  const imapPass = parolaTemizle(g.imapPass, imapHost);
+  const smtpPass = parolaTemizle(g.smtpPass, smtpHost);
   return {
     yazim: {
       etiket, email, gonderenAd, renk,
       imapHost, imapPort: port(g.imapPort, 993), imapSecure: g.imapSecure !== false, imapUser,
       smtpHost, smtpPort: port(g.smtpPort, 587), smtpSecure, smtpUser,
       aktif: g.aktif !== false, varsayilan: g.varsayilan === true,
+      logoUrl, imzaUnvan, imzaTelefon, imzaWeb,
     },
     imapPass,
     smtpPass,

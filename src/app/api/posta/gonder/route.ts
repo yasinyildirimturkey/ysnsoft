@@ -39,10 +39,20 @@ export async function POST(request: Request) {
     ekler.push({ ad: f.name || 'ek', tur: f.type || null, icerik: Buffer.from(await f.arrayBuffer()) });
   }
 
+  const temaHam = alan('tema');
+  const tema =
+    temaHam === 'kurumsal' || temaHam === 'koyu' || temaHam === 'minimal' || temaHam === 'yanit' || temaHam === 'duz' ? temaHam : 'duz';
+
   try {
     const r = await postaGonder({
       hesapId, kime: alan('kime'), cc: alan('cc'), bcc: alan('bcc'), konu: alan('konu'), metin: alan('metin'),
-      yanitlananId, tur, iletEkleri: alan('iletEkleri') === '1', ekler,
+      yanitlananId, tur, iletEkleri: alan('iletEkleri') === '1',
+      tema,
+      ustEtiket: alan('ustEtiket') || null,
+      butonMetin: alan('butonMetin') || null,
+      butonUrl: alan('butonUrl') || null,
+      imza: alan('imza') === '1',
+      ekler,
     });
     return basari({ durum: r.durum, iletiId: r.iletiId });
   } catch (e) {

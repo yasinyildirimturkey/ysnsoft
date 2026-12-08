@@ -11,6 +11,9 @@
 import { loadUsers } from '@/lib/admin-users';
 import { can } from '@/lib/roles';
 import { pushToUsers } from '@/lib/webpush';
+import { bildirimAyarlariniOku, bildirimIzinliMi } from '@/lib/posta/bildirim-ayarlari';
+import { onemliOkunmamisSayisi } from '@/lib/posta/depo';
+import type { PostaKategori } from '@/lib/posta/tipler';
 
 const ANAHTAR = new RegExp([
   'doğrulama\\s*kod', 'dogrulama\\s*kod', 'onay\\s*kod', 'güvenlik\\s*kod', 'guvenlik\\s*kod', 'giriş\\s*kod', 'giris\\s*kod',
@@ -41,25 +44,39 @@ export function bildirimKonusu(konu: string | null | undefined, govde?: string |
   return String(konu || '(konusuz)');
 }
 
-export interface YeniIletiOzeti { kimden: string; konu: string; govde: string }
+export interface YeniIletiOzeti { kimden: string; konu: string; govde: string; kategori?: PostaKategori | null }
 
 /** Bildirim metni (saf; duman testi de kullanır). */
-export function bildirimMetni(yeniler: YeniIletiOzeti[]): { title: string; body: string } {
+export function bildirimMetni(yeniler: YeniIletiOzeti[], konuGizle = false): { title: string; body: string } {
   const ilk = yeniler[0];
   const tek = yeniler.length === 1;
+  const gizliKonu = (y: YeniIletiOzeti) => (konuGizle ? 'Yeni ileti alındı' : bildirimKonusu(y.konu, y.govde));
   return {
     title: (tek ? `Yeni e-posta: ${ilk.kimden}` : `${yeniler.length} yeni e-posta`).slice(0, 120),
-    body: (tek ? bildirimKonusu(ilk.konu, ilk.govde) : yeniler.slice(0, 3).map((y) => `${y.kimden}: ${bildirimKonusu(y.konu, y.govde)}`).join('\n')).slice(0, 400),
+    body: (tek ? gizliKonu(ilk) : yeniler.slice(0, 3).map((y) => `${y.kimden}: ${gizliKonu(y)}`).join('\n')).slice(0, 400),
   };
 }
 
-/** Posta yetkisi olan aktif kullanıcıların cihazlarına tek anlık bildirim gönderir. Hata fırlatmaz. */
+/** Posta yetkisi olan aktif kullanıcıların cihazlarına tercihlerine göre anlık bildirim + önemli okunmamış sayacı gönderir. */
 export async function yeniPostaBildir(hesapId: number, yeniler: YeniIletiOzeti[]): Promise<void> {
   if (!yeniler.length) return;
   try {
     const alicilar = loadUsers().filter((u) => u.status === 'active' && can(u.role, 'posta', 'read')).map((u) => u.email);
     if (!alicilar.length) return;
-    const { title, body } = bildirimMetni(yeniler);
-    await pushToUsers({ title, body, url: '/posta', tag: `posta-${hesapId}-${Date.now()}` }, alicilar);
+    const simdi = new Date();
+    const tag = `posta-${hesapId}-${Date.now()}`;
+    for (const email of alicilar) {
+      const ayar = bildirimAyarlariniOku(email);
+      const uygunlar = yeniler.filter((y) => bildirimIzinliMi(ayar, hesapId, y.kategori, simdi));
+      if (!uygunlar.length) continue;
+      let badgeCount: number | undefined;
+      try {
+        badgeCount = Math.max(uygunlar.length, onemliOkunmamisSayisi(ayar.kapaliHesaplar));
+      } catch {
+        badgeCount = uygunlar.length;
+      }
+      const { title, body } = bildirimMetni(uygunlar, ayar.konuGizle);
+      await pushToUsers({ title, body, url: '/posta', tag, badgeCount }, [email]);
+    }
   } catch { /* bildirim gitmese de senkron başarılıdır */ }
 }

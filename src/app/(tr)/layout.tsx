@@ -7,10 +7,10 @@ import { OG_IMAGE } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ysnsoft.com"),
   title: {
-    default: "YSNSOFT | Kurumsal SaaS, Hukuk Teknolojileri & Bilişim Çözümleri",
+    default: "YSNSOFT | Kurumsal Yazılım, SaaS ve Web Geliştirme",
     template: "%s | YSNSOFT",
   },
-  description: "YSNSOFT, İstanbul Pendik merkezli yazılım şirketi: KGLEX hukuk yazılımı, HaritaPlan 3D CBS, Panelde emlak SaaS, DMyacht tekne kiralama pazaryeri, hukuk bürosu siteleri, e-ticaret ve QR menü sistemleri.",
+  description: "İstanbul Pendik merkezli yazılım şirketi YSNSOFT: KGLEX, HaritaPlan, Panelde, DMyacht, kurumsal web siteleri, e-ticaret ve QR menü sistemleri.",
   applicationName: "YSNSOFT",
   keywords: [
     "YSNSOFT",

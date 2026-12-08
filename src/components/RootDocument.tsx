@@ -19,7 +19,7 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
   return (
     <html lang={HTML_LANG[locale]} dir={dirOf(locale)} className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organizationGraph()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organizationGraph(locale)) }} />
       </head>
       <body className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] antialiased">{children}</body>
     </html>
@@ -28,20 +28,20 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
 
 const DEFAULTS: Record<Exclude<Locale, 'tr'>, { title: string; description: string }> = {
   en: {
-    title: 'YSNSOFT | Corporate SaaS, LegalTech & Software Development',
-    description: 'YSNSOFT is a software company in Pendik, Istanbul building corporate websites, multilingual portals, SaaS products, online shops and booking systems.',
+    title: 'YSNSOFT | Corporate Software, SaaS & Web Development',
+    description: 'Istanbul software company building corporate websites, multilingual portals, SaaS products, e-commerce and booking platforms.',
   },
   de: {
-    title: 'YSNSOFT | SaaS, LegalTech und Softwareentwicklung',
-    description: 'YSNSOFT ist ein Softwareunternehmen in Pendik, Istanbul: Unternehmenswebsites, mehrsprachige Portale, SaaS-Produkte, Onlineshops und Buchungssysteme.',
+    title: 'YSNSOFT | SaaS, Webdesign & Softwareentwicklung',
+    description: 'Softwareunternehmen in Istanbul: Unternehmenswebsites, mehrsprachige Portale, SaaS-Produkte, Onlineshops und Buchungssysteme.',
   },
   ru: {
-    title: 'YSNSOFT | Корпоративные SaaS, LegalTech и разработка ПО',
-    description: 'YSNSOFT — компания-разработчик из Пендика (Стамбул): корпоративные сайты, многоязычные порталы, SaaS-продукты, интернет-магазины и системы бронирования.',
+    title: 'YSNSOFT | SaaS, веб-разработка и заказное ПО',
+    description: 'Разработчик ПО из Стамбула: корпоративные сайты, многоязычные порталы, SaaS-продукты, интернет-магазины и системы бронирования.',
   },
   ar: {
-    title: 'YSNSOFT | حلول SaaS المؤسسية وتقنيات القانون وتطوير البرمجيات',
-    description: 'YSNSOFT شركة برمجيات في بنديك، إسطنبول، تطوّر المواقع المؤسسية والبوابات متعددة اللغات ومنتجات SaaS والمتاجر الإلكترونية وأنظمة الحجز.',
+    title: 'YSNSOFT | تطوير البرمجيات وحلول SaaS والمواقع',
+    description: 'شركة برمجيات في إسطنبول تطوّر المواقع المؤسسية والبوابات متعددة اللغات ومنتجات SaaS والمتاجر الإلكترونية وأنظمة الحجز.',
   },
 };
 
@@ -65,5 +65,12 @@ export function foreignRootMetadata(locale: Exclude<Locale, 'tr'>): Metadata {
     },
     icons: { icon: '/favicon.ico', apple: '/favicon.ico' },
     manifest: '/manifest.webmanifest',
+    other: {
+      'geo.region': 'TR-34',
+      'geo.placename': 'Pendik, Istanbul, Turkey',
+      'geo.position': '40.8795;29.2578',
+      ICBM: '40.8795, 29.2578',
+      'geo.country': 'TR',
+    },
   };
 }

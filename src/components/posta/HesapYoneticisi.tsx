@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertTriangle, KeyRound, Pencil, Plus, Star, Trash2, Zap } from 'lucide-react';
+import { AlertTriangle, ArrowDown, ArrowUp, CheckCircle2, KeyRound, Pencil, Plus, Star, Trash2, Zap } from 'lucide-react';
 import type { HesapGirdisi, OnerilenKutu, PostaHesap } from '@/lib/posta/tipler';
 import { postaApi } from '@/lib/posta/istemci';
 import Pencere, { useOnay } from './Pencere';
 import HesapFormu from './HesapFormu';
+import SiteLogo from './SiteLogo';
 import { tamTarih } from './yardimcilar';
 
 /** Önerilen kutudan hesap taslağı (Plesk: mail.<alan>, IMAP 993 SSL, SMTP 465 SSL). Parola elle girilir. */
@@ -37,6 +38,7 @@ export default function HesapYoneticisi({
   anahtarVar,
   ilkForm,
   onDegisti,
+  onSirala,
   duyur,
 }: {
   acik: boolean;
@@ -46,6 +48,7 @@ export default function HesapYoneticisi({
   /** Açılışta doğrudan "yeni hesap" formu */
   ilkForm: boolean;
   onDegisti: () => void;
+  onSirala: (idler: number[]) => void;
   duyur: (m: string, hata?: boolean) => void;
 }) {
   // undefined: liste · null: yeni hesap · PostaHesap: düzenle
@@ -69,6 +72,15 @@ export default function HesapYoneticisi({
 
   const yeniForm = (t: HesapGirdisi | null) => { setTaslak(t); setDuzenlenen(null); };
   const formuKapat = () => { setTaslak(null); setDuzenlenen(undefined); };
+
+  const tasi = (idx: number, yon: -1 | 1) => {
+    const yeniIdx = idx + yon;
+    if (yeniIdx < 0 || yeniIdx >= hesaplar.length) return;
+    const kopya = [...hesaplar];
+    const [item] = kopya.splice(idx, 1);
+    kopya.splice(yeniIdx, 0, item);
+    onSirala(kopya.map((x) => x.id));
+  };
 
   const sil = async (h: PostaHesap) => {
     const evet = await onayla({
@@ -115,15 +127,44 @@ export default function HesapYoneticisi({
             <p className="text-[14px] text-[#515154]">Henüz posta hesabı yok.</p>
           ) : (
             <ul className="divide-y divide-black/[0.06] rounded-2xl border border-black/[0.08]">
-              {hesaplar.map((h) => (
-                <li key={h.id} className="flex items-center gap-3 p-3">
-                  <span aria-hidden="true" className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: h.renk }} />
+              {hesaplar.map((h, idx) => (
+                <li key={h.id} className="flex items-center gap-2.5 p-3">
+                  {hesaplar.length > 1 && (
+                    <div className="flex flex-col gap-0.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => tasi(idx, -1)}
+                        disabled={idx === 0}
+                        aria-label={`${h.etiket} yukarı taşı`}
+                        title="Yukarı taşı"
+                        className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] text-[#515154] hover:border-[#0071E3] hover:text-[#0071E3] disabled:opacity-25 transition-colors"
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => tasi(idx, 1)}
+                        disabled={idx === hesaplar.length - 1}
+                        aria-label={`${h.etiket} aşağı taşı`}
+                        title="Aşağı taşı"
+                        className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] text-[#515154] hover:border-[#0071E3] hover:text-[#0071E3] disabled:opacity-25 transition-colors"
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                  <SiteLogo email={h.email} etiket={h.etiket} renk={h.renk} logoUrl={h.logoUrl} imzaWeb={h.imzaWeb} boyut="lg" />
                   <div className="flex-1 min-w-0">
                     <p className="flex items-center gap-1.5 min-w-0">
                       <span className="font-semibold text-[14px] truncate">{h.etiket}</span>
                       {h.varsayilan && (
                         <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-medium text-[#0071E3]">
                           <Star className="w-3 h-3 fill-current" aria-hidden="true" /> varsayılan
+                        </span>
+                      )}
+                      {h.aktif && !h.sonHata && h.sonSenkron && (
+                        <span className="shrink-0 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">
+                          <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> Bağlı
                         </span>
                       )}
                       {!h.aktif && <span className="shrink-0 text-[11px] font-medium text-[#6E6E73]">kapalı</span>}

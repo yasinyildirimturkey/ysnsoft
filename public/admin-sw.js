@@ -6,14 +6,22 @@ self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch { data = { title: 'YSNSOFT', body: event.data ? event.data.text() : '' }; }
   const title = data.title || 'YSNSOFT';
-  event.waitUntil(self.registration.showNotification(title, {
-    body: data.body || '',
-    tag: data.tag || undefined,
-    renotify: Boolean(data.tag),
-    icon: '/saha-icon-192.png',
-    badge: '/saha-icon-192.png',
-    data: { url: data.url || '/admin' },
-  }));
+  event.waitUntil((async () => {
+    if (typeof data.badgeCount === 'number' && self.navigator && 'setAppBadge' in self.navigator) {
+      try {
+        if (data.badgeCount > 0) await self.navigator.setAppBadge(data.badgeCount);
+        else await self.navigator.clearAppBadge();
+      } catch { /* desteklemeyen cihazlarda sessiz */ }
+    }
+    await self.registration.showNotification(title, {
+      body: data.body || '',
+      tag: data.tag || undefined,
+      renotify: Boolean(data.tag),
+      icon: '/saha-icon-192.png',
+      badge: '/saha-icon-192.png',
+      data: { url: data.url || '/admin' },
+    });
+  })());
 });
 
 self.addEventListener('notificationclick', (event) => {

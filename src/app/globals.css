@@ -448,3 +448,12 @@ a.apple-pill-btn-secondary:active {
 ::-webkit-scrollbar-thumb:hover {
   background: #8E8E93;
 }
+
+/* YSN Posta Koyu Tema (görselleri ve site logolarını bozmadan göz yormayan karanlık mod) */
+.posta-koyu {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+.posta-koyu img,
+.posta-koyu iframe {
+  filter: invert(1) hue-rotate(180deg);
+}
