@@ -168,7 +168,7 @@ export const sessionCookieOptions = {
 // Tek süreçli sunucu (iisnode) için bellek içi sayaç yeterlidir.
 
 const MAX_FAILED_ATTEMPTS = 5;
-const LOCK_WINDOW_MS = 15 * 60 * 1000;
+const LOCK_WINDOW_MS = 3 * 60 * 1000;
 const failedAttempts = new Map<string, { count: number; resetAt: number }>();
 
 export function clientKey(request: Request): string {
