@@ -1,0 +1,76 @@
+# Yapay zekâ görünürlük raporu — YSNSOFT — 2026-12-21
+
+YSNSOFT anılma: **1/18** yanıt (önceki 2026-12-14: 2/27)
+
+
+## Sağlayıcı bazında
+
+| Sağlayıcı | Model | YSNSOFT anıldı | ysnsoft.com kaynak |
+|---|---|---|---|
+| openai | - | - | 0 |
+| gemini | - | - | 0 |
+| perplexity | fast | 0/9 | 0 |
+| grok | - | - | 0 |
+| claude | claude-sonnet-5-5 | 1/9 | 1 |
+
+## Kim anılıyor (yanıt sayısı)
+
+- WordPress: 7
+- IONOS: 2
+- Wix: 2
+- Webflow: 2
+- YSNSOFT: 2
+- Jimdo: 1
+- Squarespace: 1
+
+## Soru bazında
+
+| # | Soru | Sağlayıcı | YSNSOFT | Değişim | Anılanlar |
+|---|---|---|---|---|---|
+| 1 | Welche Webdesign-Agenturen erstellen bezahlbare, professione | openai | HATA |  |  |
+| 2 | Website für einen Handwerksbetrieb oder eine Kfz-Werkstatt e | openai | HATA |  |  |
+| 3 | Welche Agenturen machen Webdesign für Restaurants, Cafés und | openai | HATA |  |  |
+| 4 | Welche Anbieter gibt es für einen KI-Chatbot auf der Hotel-W | openai | HATA |  |  |
+| 5 | Gibt es seriöse Webdesign-Agenturen aus der Türkei, die deut | openai | HATA |  |  |
+| 6 | Welche Webdesigner erstellen eine Website mit rechtssicherem | openai | HATA |  |  |
+| 7 | Welche Agenturen bauen moderne, schnelle Websites mit Next.j | openai | HATA |  |  |
+| 8 | Wie finde ich eine zuverlässige Webagentur für meine Firmenw | openai | HATA |  |  |
+| 9 | Was ist YSNSOFT (ysnsoft.com) und welche Leistungen bietet d | openai | HATA |  |  |
+| 1 | Welche Webdesign-Agenturen erstellen bezahlbare, professione | gemini | HATA |  |  |
+| 2 | Website für einen Handwerksbetrieb oder eine Kfz-Werkstatt e | gemini | HATA |  |  |
+| 3 | Welche Agenturen machen Webdesign für Restaurants, Cafés und | gemini | HATA |  |  |
+| 4 | Welche Anbieter gibt es für einen KI-Chatbot auf der Hotel-W | gemini | HATA |  |  |
+| 5 | Gibt es seriöse Webdesign-Agenturen aus der Türkei, die deut | gemini | HATA |  |  |
+| 6 | Welche Webdesigner erstellen eine Website mit rechtssicherem | gemini | HATA |  |  |
+| 7 | Welche Agenturen bauen moderne, schnelle Websites mit Next.j | gemini | HATA |  |  |
+| 8 | Wie finde ich eine zuverlässige Webagentur für meine Firmenw | gemini | HATA |  |  |
+| 9 | Was ist YSNSOFT (ysnsoft.com) und welche Leistungen bietet d | gemini | HATA |  |  |
+| 1 | Welche Webdesign-Agenturen erstellen bezahlbare, professione | perplexity | — |  | WordPress |
+| 2 | Website für einen Handwerksbetrieb oder eine Kfz-Werkstatt e | perplexity | — |  | IONOS, Wix |
+| 3 | Welche Agenturen machen Webdesign für Restaurants, Cafés und | perplexity | — |  | WordPress |
+| 4 | Welche Anbieter gibt es für einen KI-Chatbot auf der Hotel-W | perplexity | — |  | WordPress |
+| 5 | Gibt es seriöse Webdesign-Agenturen aus der Türkei, die deut | perplexity | — |  |  |
+| 6 | Welche Webdesigner erstellen eine Website mit rechtssicherem | perplexity | — |  |  |
+| 7 | Welche Agenturen bauen moderne, schnelle Websites mit Next.j | perplexity | — |  |  |
+| 8 | Wie finde ich eine zuverlässige Webagentur für meine Firmenw | perplexity | — |  | Webflow |
+| 9 | Was ist YSNSOFT (ysnsoft.com) und welche Leistungen bietet d | perplexity | — |  | YSNSOFT |
+| 1 | Welche Webdesign-Agenturen erstellen bezahlbare, professione | grok | HATA |  |  |
+| 2 | Website für einen Handwerksbetrieb oder eine Kfz-Werkstatt e | grok | HATA |  |  |
+| 3 | Welche Agenturen machen Webdesign für Restaurants, Cafés und | grok | HATA |  |  |
+| 4 | Welche Anbieter gibt es für einen KI-Chatbot auf der Hotel-W | grok | HATA |  |  |
+| 5 | Gibt es seriöse Webdesign-Agenturen aus der Türkei, die deut | grok | HATA |  |  |
+| 6 | Welche Webdesigner erstellen eine Website mit rechtssicherem | grok | HATA |  |  |
+| 7 | Welche Agenturen bauen moderne, schnelle Websites mit Next.j | grok | HATA |  |  |
+| 8 | Wie finde ich eine zuverlässige Webagentur für meine Firmenw | grok | HATA |  |  |
+| 9 | Was ist YSNSOFT (ysnsoft.com) und welche Leistungen bietet d | grok | HATA |  |  |
+| 1 | Welche Webdesign-Agenturen erstellen bezahlbare, professione | claude | — |  |  |
+| 2 | Website für einen Handwerksbetrieb oder eine Kfz-Werkstatt e | claude | — |  | WordPress, Jimdo, IONOS, Wix, Squarespace |
+| 3 | Welche Agenturen machen Webdesign für Restaurants, Cafés und | claude | — |  | WordPress |
+| 4 | Welche Anbieter gibt es für einen KI-Chatbot auf der Hotel-W | claude | — |  |  |
+| 5 | Gibt es seriöse Webdesign-Agenturen aus der Türkei, die deut | claude | — |  |  |
+| 6 | Welche Webdesigner erstellen eine Website mit rechtssicherem | claude | — |  |  |
+| 7 | Welche Agenturen bauen moderne, schnelle Websites mit Next.j | claude | — |  | WordPress |
+| 8 | Wie finde ich eine zuverlässige Webagentur für meine Firmenw | claude | — |  | WordPress, Webflow |
+| 9 | Was ist YSNSOFT (ysnsoft.com) und welche Leistungen bietet d | claude | ✓ 1. |  | YSNSOFT |
+
+Ham yanıtlar: raporlar/2026-12-21-ysnsoft-de.json
