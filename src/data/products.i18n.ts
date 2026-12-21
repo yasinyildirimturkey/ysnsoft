@@ -106,8 +106,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'B2B & B2C Gourmet Food E-Commerce, QR Menu & Ordering Platform',
       categoryLabel: 'Food & Restaurant SaaS',
       badge: 'B2B + B2C + QR',
-      shortDesc: 'A full-scope e-commerce solution that combines high-volume cold-chain gourmet meze sales, QR ordering from restaurant tables and real-time courier tracking.',
-      longDesc: 'Custom-built for Tarihi Samatya Mezecisi, the platform is a modern Next.js 16 e-commerce ecosystem, tested end to end with Playwright, with Google OAuth integration, QR-code ordering from the table and multi-channel cold-chain logistics tracking.',
+      shortDesc: 'An e-commerce and restaurant platform on the business’s own domain that combines wholesale and retail gourmet meze sales, a QR menu, online ordering and order tracking.',
+      longDesc: 'Custom-built for Tarihi Samatya Mezecisi, the platform is a Next.js 16 e-commerce system, tested end to end with Playwright, with Google sign-in, a QR menu, online ordering, a kitchen order screen with sound alerts and order tracking.',
       metrics: [
         { label: 'Sales', value: 'B2B + B2C' },
         { label: 'Menu', value: 'QR menu' },
@@ -115,9 +115,9 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ],
       features: [
         'B2B Wholesale Supply for Restaurants/Hotels & B2C Gourmet Retail Module',
-        'Contactless QR Menu at the Table with Instant Kitchen Printer and Cash Register Integration',
-        'Real-Time Map Tracking of Couriers & Cold-Chain Temperature',
-        'One-Click Google Sign-In & Secure Virtual POS with Installment Payments'
+        'Menu Opened from the QR Code on the Table and a Kitchen Order Screen with Sound Alerts',
+        'Product, Category and Stock Management; Order Tracking Page for Customers',
+        'One-Click Google Sign-In & Online Card Payment'
       ]
     },
     'flamantyou-kozmetik': {
@@ -310,8 +310,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'B2B- und B2C-E-Commerce für Feinkost, QR-Speisekarte und Bestellplattform',
       categoryLabel: 'Lebensmittel & Gastro-SaaS',
       badge: 'B2B + B2C + QR',
-      shortDesc: 'Eine umfassende E-Commerce-Lösung, die den volumenstarken Verkauf von Feinkost-Meze in der Kühlkette, QR-Bestellungen am Restauranttisch und Kurierverfolgung in Echtzeit verbindet.',
-      longDesc: 'Die eigens für Tarihi Samatya Mezecisi entwickelte Plattform ist ein modernes E-Commerce-Ökosystem auf Basis von Next.js 16: mit Playwright durchgängig getestet, mit Google-OAuth-Integration, Bestellung per QR-Code am Tisch und kanalübergreifender Verfolgung der Kühlkettenlogistik.',
+      shortDesc: 'Eine E-Commerce- und Restaurantplattform auf der eigenen Domain des Betriebs, die den Groß- und Einzelhandelsverkauf von Feinkost-Meze, eine QR-Speisekarte, Online-Bestellung und Bestellverfolgung verbindet.',
+      longDesc: 'Die eigens für Tarihi Samatya Mezecisi entwickelte Plattform ist ein E-Commerce-System auf Basis von Next.js 16: mit Playwright durchgängig getestet, mit Google-Anmeldung, QR-Speisekarte, Online-Bestellung, einem Küchen-Bestellbildschirm mit Tonsignal und Bestellverfolgung.',
       metrics: [
         { label: 'Vertrieb', value: 'B2B + B2C' },
         { label: 'Speisekarte', value: 'QR-Speisekarte' },
@@ -319,9 +319,9 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ],
       features: [
         'B2B-Großhandelsbelieferung für Restaurants/Hotels und B2C-Modul für den Feinkostverkauf an Privatkunden',
-        'Kontaktlose QR-Speisekarte am Tisch mit direkter Anbindung an Küchendrucker und Kasse',
-        'Kurierverfolgung und Überwachung der Kühlkettentemperatur in Echtzeit auf der Karte',
-        'Google-Anmeldung mit einem Klick und sicheres virtuelles POS mit Ratenzahlung'
+        'Speisekarte über den QR-Code am Tisch und Küchen-Bestellbildschirm mit Tonsignal',
+        'Produkt-, Kategorie- und Lagerverwaltung; Bestellverfolgung für Kunden',
+        'Google-Anmeldung mit einem Klick und Online-Kartenzahlung'
       ]
     },
     'flamantyou-kozmetik': {
@@ -514,8 +514,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'B2B- и B2C-интернет-торговля деликатесами, QR-меню и платформа заказов',
       categoryLabel: 'SaaS для еды и ресторанов',
       badge: 'B2B + B2C + QR',
-      shortDesc: 'Комплексное решение для интернет-торговли, которое объединяет продажу деликатесных мезе в больших объёмах с соблюдением холодовой цепи, заказы по QR-коду со столика в ресторане и отслеживание курьеров в реальном времени.',
-      longDesc: 'Платформа, специально разработанная для Tarihi Samatya Mezecisi, — современная экосистема интернет-торговли на Next.js 16: сквозное тестирование с помощью Playwright, интеграция с Google OAuth, заказ со столика по QR-коду и многоканальное отслеживание логистики холодовой цепи.',
+      shortDesc: 'Платформа интернет-торговли и ресторана на собственном домене заведения, которая объединяет оптовую и розничную продажу деликатесных мезе, QR-меню, онлайн-заказ и отслеживание заказов.',
+      longDesc: 'Платформа, специально разработанная для Tarihi Samatya Mezecisi, — система интернет-торговли на Next.js 16: сквозное тестирование с помощью Playwright, вход через Google, QR-меню, онлайн-заказ, кухонный экран заказов со звуковым сигналом и отслеживание заказов.',
       metrics: [
         { label: 'Продажи', value: 'B2B + B2C' },
         { label: 'Меню', value: 'QR-меню' },
@@ -523,9 +523,9 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ],
       features: [
         'Модуль оптовых B2B-поставок для ресторанов и отелей и розничных B2C-продаж деликатесов',
-        'Бесконтактное QR-меню на столике с мгновенной передачей заказа на кухонный принтер и кассу',
-        'Отслеживание курьеров и температуры холодовой цепи на карте в реальном времени',
-        'Вход через Google в один клик и безопасный виртуальный POS с оплатой в рассрочку'
+        'Меню по QR-коду на столике и кухонный экран заказов со звуковым сигналом',
+        'Управление товарами, категориями и остатками; страница отслеживания заказа для клиентов',
+        'Вход через Google в один клик и онлайн-оплата картой'
       ]
     },
     'flamantyou-kozmetik': {
@@ -718,8 +718,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'تجارة إلكترونية B2B و B2C للأغذية الفاخرة، وقائمة QR، ومنصة طلبات',
       categoryLabel: 'SaaS للأغذية والمطاعم',
       badge: 'B2B + B2C + QR',
-      shortDesc: 'حل متكامل للتجارة الإلكترونية يجمع بين بيع المزة الفاخرة بكميات كبيرة ضمن سلسلة التبريد، وإدارة الطلب من طاولة المطعم عبر رمز QR، وتتبّع المندوبين لحظيًا.',
-      longDesc: 'المنصة المطوَّرة خصيصًا لـ Tarihi Samatya Mezecisi منظومة تجارة إلكترونية حديثة مبنية على Next.js 16، اختُبرت من البداية إلى النهاية بواسطة Playwright، وتتكامل مع Google OAuth، وتتيح الطلب من الطاولة برمز QR وتتبّع لوجستيات سلسلة التبريد عبر قنوات متعددة.',
+      shortDesc: 'منصة تجارة إلكترونية ومطعم على النطاق الخاص بالمنشأة تجمع بين بيع المزة الفاخرة بالجملة والتجزئة، وقائمة QR، والطلب عبر الإنترنت، وتتبّع الطلبات.',
+      longDesc: 'المنصة المطوَّرة خصيصًا لـ Tarihi Samatya Mezecisi نظام تجارة إلكترونية مبني على Next.js 16، اختُبر من البداية إلى النهاية بواسطة Playwright، ويوفّر تسجيل الدخول عبر Google وقائمة QR والطلب عبر الإنترنت وشاشة طلبات للمطبخ بتنبيه صوتي وتتبّع الطلبات.',
       metrics: [
         { label: 'البيع', value: 'B2B + B2C' },
         { label: 'القائمة', value: 'قائمة QR' },
@@ -727,9 +727,9 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ],
       features: [
         'وحدة توريد بالجملة B2B للمطاعم والفنادق وبيع الأغذية الفاخرة للأفراد B2C',
-        'قائمة QR بلا تلامس من الطاولة مع ربط فوري بطابعة المطبخ والصندوق',
-        'تتبّع المندوبين ودرجة حرارة سلسلة التبريد على الخريطة في الوقت الفعلي',
-        'تسجيل الدخول عبر Google بنقرة واحدة ونقطة بيع افتراضية آمنة تدعم التقسيط'
+        'قائمة تُفتح برمز QR على الطاولة وشاشة طلبات للمطبخ بتنبيه صوتي',
+        'إدارة المنتجات والفئات والمخزون، وصفحة تتبّع الطلب للعملاء',
+        'تسجيل الدخول عبر Google بنقرة واحدة والدفع بالبطاقة عبر الإنترنت'
       ]
     },
     'flamantyou-kozmetik': {

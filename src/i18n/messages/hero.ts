@@ -46,11 +46,11 @@ const tr = {
     {
       tab: 'E-Ticaret',
       title: 'Özel e-ticaret, restoran ve turizm çözümleri',
-      desc: 'Kamera ile AI cilt taraması, masadan QR menü siparişi ve Bodrum lüks villa/transfer rezervasyon motorları.',
+      desc: 'Kamera ile AI cilt taraması, QR menü ve online sipariş, Bodrum lüks villa/transfer rezervasyon motorları.',
       cta: 'Flamantyou & Samatya detayları',
       stats: [
         { label: 'AI cilt analizi · Flamantyou', value: 'Kamera ile', note: 'ürün önerisi' },
-        { label: 'QR sipariş · Samatya', value: 'Masadan sipariş', note: 'B2B + B2C' },
+        { label: 'QR menü · Samatya', value: 'Online sipariş', note: 'B2B + B2C' },
         { label: 'Rezervasyon · Dolphin Bodrum', value: 'Villa & transfer', note: 'çok dilli' },
       ],
     },
@@ -111,11 +111,11 @@ const en: Messages = {
     {
       tab: 'E-Commerce',
       title: 'Custom e-commerce, restaurant and tourism solutions',
-      desc: 'AI skin scanning by camera, QR menu ordering from the table and booking engines for luxury villas and transfers in Bodrum.',
+      desc: 'AI skin scanning by camera, QR menus and online ordering, and booking engines for luxury villas and transfers in Bodrum.',
       cta: 'Flamantyou & Samatya details',
       stats: [
         { label: 'AI skin analysis · Flamantyou', value: 'By camera', note: 'product recommendations' },
-        { label: 'QR ordering · Samatya', value: 'Order from the table', note: 'B2B + B2C' },
+        { label: 'QR menu · Samatya', value: 'Online ordering', note: 'B2B + B2C' },
         { label: 'Bookings · Dolphin Bodrum', value: 'Villas & transfers', note: 'multilingual' },
       ],
     },
@@ -174,11 +174,11 @@ const de: Messages = {
     {
       tab: 'E-Commerce',
       title: 'Individuelle Lösungen für E-Commerce, Gastronomie und Tourismus',
-      desc: 'KI-Hautscan per Kamera, QR-Menübestellung direkt am Tisch und Buchungssysteme für Luxusvillen und Transfers in Bodrum.',
+      desc: 'KI-Hautscan per Kamera, QR-Speisekarte und Online-Bestellung sowie Buchungssysteme für Luxusvillen und Transfers in Bodrum.',
       cta: 'Details zu Flamantyou & Samatya',
       stats: [
         { label: 'KI-Hautanalyse · Flamantyou', value: 'Per Kamera', note: 'Produktempfehlung' },
-        { label: 'QR-Bestellung · Samatya', value: 'Bestellung am Tisch', note: 'B2B + B2C' },
+        { label: 'QR-Speisekarte · Samatya', value: 'Online-Bestellung', note: 'B2B + B2C' },
         { label: 'Buchung · Dolphin Bodrum', value: 'Villa & Transfer', note: 'mehrsprachig' },
       ],
     },
@@ -237,11 +237,11 @@ const ru: Messages = {
     {
       tab: 'E-commerce',
       title: 'Индивидуальные решения для e-commerce, ресторанов и туризма',
-      desc: 'ИИ-сканирование кожи через камеру, заказ по QR-меню прямо за столиком и системы бронирования люксовых вилл и трансферов в Бодруме.',
+      desc: 'ИИ-сканирование кожи через камеру, QR-меню и онлайн-заказ, а также системы бронирования люксовых вилл и трансферов в Бодруме.',
       cta: 'Подробнее о Flamantyou и Samatya',
       stats: [
         { label: 'ИИ-анализ кожи · Flamantyou', value: 'Через камеру', note: 'подбор продуктов' },
-        { label: 'Заказ по QR · Samatya', value: 'Заказ за столиком', note: 'B2B + B2C' },
+        { label: 'QR-меню · Samatya', value: 'Онлайн-заказ', note: 'B2B + B2C' },
         { label: 'Бронирование · Dolphin Bodrum', value: 'Виллы и трансферы', note: 'на нескольких языках' },
       ],
     },
@@ -300,11 +300,11 @@ const ar: Messages = {
     {
       tab: 'التجارة الإلكترونية',
       title: 'حلول مخصصة للتجارة الإلكترونية والمطاعم والسياحة',
-      desc: 'فحص البشرة بالذكاء الاصطناعي عبر الكاميرا، والطلب من الطاولة عبر قائمة QR، ومحركات حجز الفلل الفاخرة وخدمات النقل في بودروم.',
+      desc: 'فحص البشرة بالذكاء الاصطناعي عبر الكاميرا، وقائمة QR والطلب عبر الإنترنت، ومحركات حجز الفلل الفاخرة وخدمات النقل في بودروم.',
       cta: 'تفاصيل Flamantyou و Samatya',
       stats: [
         { label: 'تحليل البشرة بالذكاء الاصطناعي · Flamantyou', value: 'عبر الكاميرا', note: 'اقتراح المنتجات' },
-        { label: 'الطلب عبر QR · Samatya', value: 'الطلب من الطاولة', note: 'B2B + B2C' },
+        { label: 'قائمة QR · Samatya', value: 'الطلب عبر الإنترنت', note: 'B2B + B2C' },
         { label: 'الحجز · Dolphin Bodrum', value: 'فلل ونقل', note: 'متعدد اللغات' },
       ],
     },

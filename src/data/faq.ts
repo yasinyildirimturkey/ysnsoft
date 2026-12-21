@@ -30,7 +30,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'Tarihi Samatya Mezecisi QR menü ve restoran POS sistemi mevcut fiş yazıcılarıyla uyumlu mu?',
-    answer: 'Evet. Tarihi Samatya Mezecisi için geliştirdiğimiz restoran otomasyonu; masadan cep telefonu kamerasıyla QR menü siparişi, mutfak ve bar ekranı (KDS), garson el terminali ve piyasadaki tüm standart ESC/POS termal fiş yazıcılarıyla çift yönlü WebSocket entegrasyonuna sahiptir.'
+    answer: 'Tarihi Samatya Mezecisi için geliştirdiğimiz sistemde QR menü, online sipariş ve yeni siparişleri sesli uyarıyla gösteren bir mutfak sipariş ekranı var. Fiş yazıcısı ve kasa entegrasyonu işletmenin donanımına göre ayrıca değerlendirilir ve teklif aşamasında netleştirilir.'
   },
   {
     question: 'Veri güvenliği, KVKK ve 256-bit SSL şifreleme nasıl sağlanıyor?',

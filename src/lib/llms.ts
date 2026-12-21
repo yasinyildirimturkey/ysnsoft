@@ -55,7 +55,7 @@ const PRODUCTS_BLOCK = [
     `- [HaritaPlan](${SITE_URL}/projeler/haritaplan-geoplan): imar uygulaması (3194 sayılı Kanun md. 18) ve 3D harita yazılımı (haritaplan.com)`,
     `- [Panelde](${SITE_URL}/projeler/panelde-saas): emlak ofisleri için çok kiracılı ilan ve ofis yönetimi platformu (panelde.com)`,
     `- [DMyacht](${SITE_URL}/projeler/dmyacht): Bodrum, Göcek, Fethiye ve Marmaris’te tekne kiralama pazaryeri (dmyacht.com)`,
-    `- [Otel Asistanı](${SITE_URL}${intentPath('tr', 'otel-yapay-zeka-asistani')}): otel web siteleri için beş dilli yapay zekâ asistanı; örnek otel: https://patiotel.ysnsoft.com`,
+    `- [Otel Asistanı](${SITE_URL}${intentPath('tr', 'otel-yapay-zeka-asistani')}): otel web sitesi ve WhatsApp Business için beş dilli yapay zekâ asistanı; fiyat ve müsaitliği rezervasyon sisteminden alır (ilk bağlantı Elektra Web); örnek otel: https://patiotel.ysnsoft.com`,
   ].join('\n'),
 ].join('\n\n');
 

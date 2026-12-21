@@ -22,7 +22,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'Is the Tarihi Samatya Mezecisi QR menu and restaurant POS system compatible with existing receipt printers?',
-      answer: 'Yes. The restaurant automation we developed for Tarihi Samatya Mezecisi includes QR menu ordering from the table with a phone camera, a kitchen and bar display (KDS), a handheld waiter terminal and two-way WebSocket integration with all standard ESC/POS thermal receipt printers on the market.'
+      answer: 'The system we built for Tarihi Samatya Mezecisi has a QR menu, online ordering and a kitchen order screen that shows new orders with a sound alert. Receipt printer and POS integration depend on the business’s hardware and are clarified when preparing the quote.'
     },
     {
       question: 'How are data security, KVKK compliance and 256-bit SSL encryption ensured?',
@@ -57,7 +57,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'Ist das QR-Speisekarten- und Restaurant-POS-System von Tarihi Samatya Mezecisi mit vorhandenen Bondruckern kompatibel?',
-      answer: 'Ja. Die Restaurantautomatisierung, die wir für Tarihi Samatya Mezecisi entwickelt haben, umfasst die Bestellung über die QR-Speisekarte am Tisch mit der Handykamera, ein Küchen- und Bardisplay (KDS), ein Handterminal für das Servicepersonal sowie eine bidirektionale WebSocket-Anbindung an alle marktüblichen ESC/POS-Thermobondrucker.'
+      answer: 'Das System, das wir für Tarihi Samatya Mezecisi entwickelt haben, umfasst eine QR-Speisekarte, Online-Bestellung und einen Küchen-Bestellbildschirm, der neue Bestellungen mit Tonsignal anzeigt. Die Anbindung von Bondrucker und Kasse hängt von der vorhandenen Hardware ab und wird im Angebot geklärt.'
     },
     {
       question: 'Wie werden Datensicherheit, KVKK-Konformität und 256-Bit-SSL-Verschlüsselung gewährleistet?',
@@ -92,7 +92,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'Совместима ли система QR-меню и ресторанного POS Tarihi Samatya Mezecisi с имеющимися чековыми принтерами?',
-      answer: 'Да. Система автоматизации ресторана, которую мы разработали для Tarihi Samatya Mezecisi, включает заказ из QR-меню со столика с помощью камеры телефона, экран кухни и бара (KDS), ручной терминал официанта и двустороннюю интеграцию по WebSocket со всеми стандартными термопринтерами чеков ESC/POS, представленными на рынке.'
+      answer: 'Система, которую мы разработали для Tarihi Samatya Mezecisi, включает QR-меню, онлайн-заказ и кухонный экран, который показывает новые заказы со звуковым сигналом. Подключение чекового принтера и кассы зависит от оборудования заведения и уточняется при подготовке предложения.'
     },
     {
       question: 'Как обеспечиваются безопасность данных, соответствие KVKK и 256-битное SSL-шифрование?',
@@ -127,7 +127,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'هل يتوافق نظام قائمة QR ونقاط البيع للمطاعم الخاص بـ Tarihi Samatya Mezecisi مع طابعات الإيصالات الحالية؟',
-      answer: 'نعم. تتضمن أتمتة المطعم التي طوّرناها لـ Tarihi Samatya Mezecisi الطلب من قائمة QR على الطاولة بكاميرا الهاتف المحمول، وشاشة للمطبخ والبار (KDS)، وجهازًا يدويًا للنادل، وتكاملًا في الاتجاهين عبر WebSocket مع جميع طابعات الإيصالات الحرارية القياسية ESC/POS المتوفرة في السوق.'
+      answer: 'يتضمن النظام الذي طوّرناه لـ Tarihi Samatya Mezecisi قائمة QR والطلب عبر الإنترنت وشاشة طلبات للمطبخ تعرض الطلبات الجديدة بتنبيه صوتي. أما ربط طابعة الإيصالات ونقطة البيع فيعتمد على أجهزة المنشأة ويُحدَّد عند إعداد العرض.'
     },
     {
       question: 'كيف يُضمن أمن البيانات والتوافق مع KVKK والتشفير SSL بقوة 256 بت؟',

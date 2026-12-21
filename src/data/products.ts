@@ -180,8 +180,8 @@ export const PRODUCTS: Product[] = [
     category: 'ecommerce',
     categoryLabel: 'Gıda & Restoran SaaS',
     badge: 'B2B + B2C + QR',
-    shortDesc: 'Yüksek hacimli soğuk zincir gurme meze satışını, restoran masadan QR sipariş yönetimini ve anlık kurye takibini birleştiren tam kapsamlı e-ticaret çözümü.',
-    longDesc: 'Tarihi Samatya Mezecisi için özel geliştirilen platform; Playwright ile uçtan uca test edilmiş, Google OAuth entegrasyonlu, QR kod masadan sipariş ve çok kanallı soğuk zincir lojistik takibine sahip modern Next.js 16 e-ticaret ekosistemidir.',
+    shortDesc: 'Gurme meze satışını (toptan ve bireysel), QR menüyü, online siparişi ve sipariş takibini işletmenin kendi alan adında birleştiren e-ticaret ve restoran platformu.',
+    longDesc: 'Tarihi Samatya Mezecisi için özel geliştirilen platform; Playwright ile uçtan uca test edilmiş, Google ile girişli, QR menü, online sipariş, sesli uyarılı mutfak sipariş ekranı ve sipariş takibi sunan Next.js 16 e-ticaret sistemidir.',
     metrics: [
       { label: 'Satış', value: 'B2B + B2C' },
       { label: 'Menü', value: 'QR menü' },
@@ -189,9 +189,9 @@ export const PRODUCTS: Product[] = [
     ],
     features: [
       'B2B Restoran/Otel Toptan Tedarik & B2C Bireysel Gurme Satış Modülü',
-      'Masadan Temassız QR Menü ile Anlık Mutfak Yazıcısı ve Kasa Entegrasyonu',
-      'Gerçek Zamanlı Harita Üzerinden Kurye & Soğuk Zincir Sıcaklık Takibi',
-      'Google Tek Tıkla Giriş & Güvenli Taksitli Sanal POS Altyapısı'
+      'Masadaki QR Kodla Açılan Menü ve Sesli Uyarılı Mutfak Sipariş Ekranı',
+      'Ürün, Kategori ve Stok Yönetimi; Müşteri için Sipariş Takip Sayfası',
+      'Google ile Tek Tıkla Giriş & Sanal POS ile Online Ödeme'
     ],
     techStack: ['Next.js 16', 'React 19', 'QR Engine', 'Google OAuth', 'Tailwind'],
     accentColor: '#F59E0B',
