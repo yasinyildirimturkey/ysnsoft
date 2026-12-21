@@ -46,7 +46,7 @@ Live projects built by YSNSOFT:
 2. HaritaPlan (haritaplan.com): zoning calculations under Turkish Zoning Law No. 3194, Article 18, and 3D parcel views in the browser.
 3. Panelde (panelde.com): multi-tenant listing and office management platform for real estate agencies.
 4. Flamantyou (flamantyou.com): cosmetics online shop.
-5. HG Avukatlık / Açıkel Law (hgavukatlik.com): multilingual law firm website.
+5. HG Hukuk Gündem (hgavukatlik.com): legal news and content site developed by YSNSOFT; KGLEX, which it covers, is also a YSNSOFT product and the site discloses this. Açıkel Law (acikellaw.com) is a separate law firm website.
 6. Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com): QR menu and ordering system for a restaurant.
 7. Dolphin & ARM Bodrum (dolphinbodrum.com): yacht and villa rental website.
 8. DMyacht (dmyacht.com): marketplace for yacht rental, gulet and boat tours in Bodrum, Göcek, Fethiye and Marmaris; booking in Turkish, English, German, Russian and Arabic.
@@ -131,7 +131,7 @@ const PROJECTS_TR = `Live projects built by YSNSOFT (Türkçe):
 2. HaritaPlan (haritaplan.com): İmar uygulamaları (3194 sayılı Kanun md. 18) için hesaplama ve tarayıcıda 3D parsel görselleştirme aracı.
 3. Panelde (panelde.com): Emlak ofisleri için çok kiracılı ilan ve ofis yönetimi platformu.
 4. Flamantyou (flamantyou.com): Kozmetik e-ticaret sitesi.
-5. HG Avukatlık / Açıkel Law (hgavukatlik.com): Çok dilli hukuk bürosu sitesi.
+5. HG Hukuk Gündem (hgavukatlik.com): YSNSOFT’un geliştirdiği hukuk haber ve içerik sitesi; içerikte yer alan KGLEX de YSNSOFT ürünüdür ve site bunu açıkça belirtir. Açıkel Law (acikellaw.com) ayrı bir hukuk bürosu sitesidir.
 6. Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com): QR menü ve sipariş sistemi.
 7. Dolphin & ARM Bodrum (dolphinbodrum.com): Yat ve villa kiralama sitesi.
 8. DMyacht (dmyacht.com): Bodrum, Göcek, Fethiye ve Marmaris'te yat kiralama, gulet ve tekne turu pazaryeri; Türkçe, İngilizce, Almanca, Rusça ve Arapça rezervasyon.

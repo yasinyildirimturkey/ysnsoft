@@ -29,20 +29,18 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: '2026-10-28',
     author: { name: 'Yasin Yıldırım', role: 'Chief Software Architect & Founder', avatar: '👨‍💼' },
     summary: 'UYAP dosyalarının her gün elle taranması yerine, büronun kendi yetkili oturumuyla çalışan arka plan robotları ve kuyruk mimarisiyle değişikliklerin nasıl özetlendiğini anlatıyoruz.',
-    tags: ['Next.js 16', 'Python', 'Playwright', 'Redis', 'KGLEX'],
+    tags: ['Next.js 16', 'Node.js', 'Playwright', 'MySQL', 'KGLEX'],
     content: {
       problem: 'Avukatların tensip zabıtlarını, icra haciz müzekkerelerini ve duruşma tarihlerini UYAP üzerinden tek tek elle sorgulaması her gün ciddi zaman alıyor ve gözden kaçma riskini artırıyor.',
       solution: 'KGLEX’te arka planda çalışan işçi robotlar, büronun yetkili oturumuyla belirlenen saatlerde dosyaları tarar, değişiklikleri bir önceki taramayla karşılaştırarak ayrıştırır ve sabah avukatın ekranına özet olarak sunar. Robotun bulduğu kayıtlar avukat tarafından kontrol edilmelidir.',
-      architectureSnippet: `// KGLEX Queue Worker Consumer (Go / Python)
-func (w *UyapWorker) ProcessCaseAudit(ctx context.Context, caseRef *LegalCase) (*AuditReport, error) {
-    session, err := w.sessionPool.AcquireMTLS(caseRef.BaroNumber)
-    if err != nil {
-        return nil, fmt.Errorf("uyap session failed: %w", err)
-    }
-    defer w.sessionPool.Release(session)
-    
-    events := session.FetchNewSafahatEntries(caseRef.FileID, caseRef.LastSyncDate)
-    return w.diffEngine.GenerateReport(events)
+      architectureSnippet: `// KGLEX robotu: dosya denetimi (sadeleştirilmiş örnek, Node.js + Playwright)
+async function dosyayiDenetle(page, dosya) {
+    const safahat = await safahatKayitlariniOku(page, dosya.id);
+    const yeniler = safahat.filter((kayit) => kayit.tarih > dosya.sonEsitleme);
+    if (yeniler.length === 0) return null;
+
+    // Değişiklikler önceki taramayla karşılaştırılır ve özet olarak sunucuya gönderilir
+    return ozetOlustur(dosya, yeniler);
 }`,
       metrics: []
     }
@@ -82,21 +80,16 @@ export function calculateDOP(kadastroParseller: KadastroParcel[], kamuTerkAlan: 
     date: '16 Ekim 2026',
     isoDate: '2026-10-16',
     author: { name: 'Yasin Yıldırım', role: 'Frontend & Cloud Architect', avatar: '👨‍💼' },
-    summary: 'Flamantyou kozmetik platformunda görsel yoğun sayfaları hızlandırmak için Partial Prerendering, akışlı sunucu render’ı ve görsel optimizasyonundan nasıl yararlandık?',
-    tags: ['Next.js 16', 'React 19', 'Edge Network', 'Turbopack', 'Flamantyou'],
+    summary: 'Flamantyou kozmetik platformunda ürün ve blog sayfalarını hızlandırmak için sunucu taraflı veri önbelleğinden (revalidate) ve tarayıcıda çalışan cilt analizinden nasıl yararlandık?',
+    tags: ['Next.js 16', 'React 19', 'App Router', 'Önbellekleme', 'Flamantyou'],
     content: {
       problem: 'Görsel yoğunluğu yüksek e-ticaret sitelerinde yavaş açılan sayfalar ziyaretçi kaybına ve daha yüksek reklam maliyetine yol açabiliyor.',
-      solution: 'Next.js 16 App Router ve React 19 akışlı SSR ile sayfa iskeletini önce gönderip ürün içeriğini arkadan akıttık. Cilt analizi aracında fotoğraf tarayıcıda işlenir; görsel sunucuya yüklenmez.',
-      architectureSnippet: `// Next.js 16 App Router Partial Prerendering Config
-export const experimental_ppr = true;
-export const runtime = 'edge';
-
-export default async function ProductShowcase() {
-    return (
-        <Suspense fallback={<ProductCardSkeleton />}>
-            <DynamicProductStreamer />
-        </Suspense>
-    );
+      solution: 'Next.js 16 App Router’da ürün ve blog sayfalarının başlık ve meta verisini sunucu tarafında, belirli aralıklarla yenilenen önbellekle (revalidate) çekiyoruz; böylece sayfa verisi her istekte yeniden API’ye gitmeden hazırlanıyor. Cilt analizi aracında fotoğraf tarayıcıda işlenir; görsel sunucuya yüklenmez.',
+      architectureSnippet: `// Flamantyou: ürün verisi sunucuda 10 dakika önbelleklenir (sadeleştirilmiş)
+export async function getProductForSeo(id: string | number) {
+    const res = await fetch(\`\${apiBase()}/products/\${id}\`, { next: { revalidate: 600 } });
+    if (!res.ok) return null;
+    return res.json();
 }`,
       metrics: []
     }

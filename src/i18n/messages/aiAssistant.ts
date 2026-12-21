@@ -19,7 +19,7 @@ const tr = {
   // Hazır soru düğmesine basılınca asistana gönderilen soru
   questions: {
     kglex: 'KGLEX UYAP bot sistemi ve hukuk bürosu özellikleri nelerdir?',
-    hg: 'HG Avukatlık ve Açıkel Law çok dilli hukuk portalları ve online tahsilat özellikleri nelerdir?',
+    hg: 'Açıkel Law hukuk portalının müvekkil alanı ve online tahsilat özellikleri nelerdir?',
     harita: 'HaritaPlan 3194 Madde 18 DOP hesabı nasıl çalışıyor?',
     samatya: 'Tarihi Samatya Mezecisi QR menü ve online sipariş sistemi nasıl çalışır?',
     panelde: 'Panelde emlak SaaS mimarisi ve multi-tenant yapısı hakkında bilgi ver.',
@@ -70,7 +70,7 @@ const en: Messages = {
   },
   questions: {
     kglex: 'What are the features of the KGLEX UYAP bot system and its law firm tools?',
-    hg: 'What are the features of the HG Avukatlık and Açıkel Law multilingual legal portals and their online payment collection?',
+    hg: 'What do the client area and online payment collection of the Açıkel Law legal portal offer?',
     harita: 'How does the HaritaPlan DOP calculation under Article 18 of Law 3194 work?',
     samatya: 'How does the Tarihi Samatya Mezecisi QR menu and online ordering system work?',
     panelde: 'Tell me about the Panelde real estate SaaS architecture and its multi-tenant structure.',
@@ -118,7 +118,7 @@ const de: Messages = {
   },
   questions: {
     kglex: 'Welche Funktionen bieten das KGLEX UYAP-Bot-System und die Werkzeuge für Anwaltskanzleien?',
-    hg: 'Welche Funktionen bieten die mehrsprachigen Rechtsportale von HG Avukatlık und Açıkel Law und deren Online-Zahlungseinzug?',
+    hg: 'Welche Funktionen bieten der Mandantenbereich und der Online-Zahlungseinzug des Rechtsportals von Açıkel Law?',
     harita: 'Wie funktioniert die DOP-Berechnung nach Artikel 18 des Gesetzes Nr. 3194 in HaritaPlan?',
     samatya: 'Wie funktionieren das QR-Menü und das Online-Bestellsystem von Tarihi Samatya Mezecisi?',
     panelde: 'Bitte informieren Sie mich über die Immobilien-SaaS-Architektur und die Multi-Tenant-Struktur von Panelde.',
@@ -166,7 +166,7 @@ const ru: Messages = {
   },
   questions: {
     kglex: 'Какие возможности у бот-системы KGLEX для UYAP и у её функций для юридических бюро?',
-    hg: 'Какие возможности у многоязычных юридических порталов HG Avukatlık и Açıkel Law и у их онлайн-приёма платежей?',
+    hg: 'Какие возможности у клиентского раздела и онлайн-приёма платежей юридического портала Açıkel Law?',
     harita: 'Как в HaritaPlan работает расчёт DOP по статье 18 Закона № 3194?',
     samatya: 'Как работают QR-меню и система онлайн-заказов Tarihi Samatya Mezecisi?',
     panelde: 'Расскажите об архитектуре SaaS для недвижимости Panelde и её мультитенантной структуре.',
@@ -214,7 +214,7 @@ const ar: Messages = {
   },
   questions: {
     kglex: 'ما مزايا نظام روبوت UYAP في KGLEX وخصائصه لمكاتب المحاماة؟',
-    hg: 'ما مزايا البوابات القانونية متعددة اللغات لـ HG Avukatlık و Açıkel Law وخاصية التحصيل عبر الإنترنت فيها؟',
+    hg: 'ما مزايا منطقة الموكلين وخاصية التحصيل عبر الإنترنت في البوابة القانونية لـ Açıkel Law؟',
     harita: 'كيف يعمل حساب DOP وفق المادة 18 من القانون رقم 3194 في HaritaPlan؟',
     samatya: 'كيف يعمل نظام قائمة QR والطلب عبر الإنترنت في Tarihi Samatya Mezecisi؟',
     panelde: 'أعطني معلومات عن بنية SaaS العقارية في Panelde وهيكلها متعدد المستأجرين.',

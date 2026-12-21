@@ -38,10 +38,10 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'Fast Page Loads with Next.js 16 & React 19: Performance in E-Commerce',
       category: 'Frontend Performance & AI',
       readTime: '5 min read',
-      summary: 'How did we use Partial Prerendering, streaming server rendering and image optimization to speed up image-heavy pages on the Flamantyou cosmetics platform?',
+      summary: 'How we used a server-side data cache (revalidate) and an in-browser skin analysis to speed up product and blog pages on the Flamantyou cosmetics platform.',
       authorRole: 'Frontend & Cloud Architect',
       problem: 'On image-heavy e-commerce sites, slow-loading pages can lead to lost visitors and higher advertising costs.',
-      solution: 'With the Next.js 16 App Router and React 19 streaming SSR, we sent the page skeleton first and streamed the product content in afterwards. In the skin analysis tool the photo is processed in the browser; the image is not uploaded to the server.'
+      solution: 'In the Next.js 16 App Router we fetch the title and meta data of product and blog pages on the server with a cache that is refreshed at set intervals (revalidate), so the page data is prepared without going back to the API on every request. In the skin analysis tool the photo is processed in the browser; the image is not uploaded to the server.'
     }
   },
 
@@ -69,10 +69,10 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'Schneller Seitenaufbau mit Next.js 16 & React 19: Performance im E-Commerce',
       category: 'Frontend-Performance & KI',
       readTime: '5 Min. Lesezeit',
-      summary: 'Wie haben wir Partial Prerendering, gestreamtes Server-Rendering und Bildoptimierung genutzt, um bildlastige Seiten der Kosmetikplattform Flamantyou zu beschleunigen?',
+      summary: 'Wie wir einen serverseitigen Daten-Cache (revalidate) und eine Hautanalyse im Browser genutzt haben, um Produkt- und Blogseiten der Kosmetikplattform Flamantyou zu beschleunigen.',
       authorRole: 'Frontend & Cloud Architect',
       problem: 'Bei bildlastigen E-Commerce-Websites können langsam ladende Seiten zu Besucherverlusten und höheren Werbekosten führen.',
-      solution: 'Mit dem Next.js 16 App Router und dem Streaming-SSR von React 19 haben wir zuerst das Seitengerüst gesendet und die Produktinhalte anschließend nachgestreamt. Im Hautanalyse-Tool wird das Foto im Browser verarbeitet; das Bild wird nicht auf den Server hochgeladen.'
+      solution: 'Im Next.js 16 App Router rufen wir Titel- und Metadaten der Produkt- und Blogseiten serverseitig mit einem Cache ab, der in festen Abständen erneuert wird (revalidate); so stehen die Seitendaten bereit, ohne bei jeder Anfrage erneut die API aufzurufen. Im Hautanalyse-Tool wird das Foto im Browser verarbeitet; das Bild wird nicht auf den Server hochgeladen.'
     }
   },
 
@@ -100,10 +100,10 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'Быстрая загрузка страниц с Next.js 16 и React 19: производительность в интернет-торговле',
       category: 'Производительность фронтенда и ИИ',
       readTime: '5 мин чтения',
-      summary: 'Как мы использовали Partial Prerendering, потоковый серверный рендеринг и оптимизацию изображений, чтобы ускорить насыщенные изображениями страницы косметической платформы Flamantyou?',
+      summary: 'Как мы использовали серверный кеш данных (revalidate) и анализ кожи в браузере, чтобы ускорить страницы товаров и блога косметической платформы Flamantyou.',
       authorRole: 'Архитектор фронтенда и облачных решений',
       problem: 'На сайтах интернет-торговли с большим количеством изображений медленно загружающиеся страницы могут приводить к потере посетителей и росту расходов на рекламу.',
-      solution: 'С помощью Next.js 16 App Router и потокового SSR в React 19 мы сначала отправляли каркас страницы, а затем потоком догружали содержимое о товарах. В инструменте анализа кожи фотография обрабатывается в браузере; изображение не загружается на сервер.'
+      solution: 'В Next.js 16 App Router мы получаем заголовки и метаданные страниц товаров и блога на сервере с кешем, который обновляется через заданные интервалы (revalidate), поэтому данные страницы готовятся без обращения к API при каждом запросе. В инструменте анализа кожи фотография обрабатывается в браузере; изображение не загружается на сервер.'
     }
   },
 
@@ -131,10 +131,10 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'تحميل سريع للصفحات مع Next.js 16 و React 19: الأداء في التجارة الإلكترونية',
       category: 'أداء الواجهات الأمامية والذكاء الاصطناعي',
       readTime: '5 دقائق قراءة',
-      summary: 'كيف استفدنا من Partial Prerendering والتصيير المتدفق من الخادم وتحسين الصور لتسريع الصفحات الغنية بالصور في منصة Flamantyou لمستحضرات التجميل؟',
+      summary: 'كيف استفدنا من ذاكرة مؤقتة للبيانات من جهة الخادم (revalidate) ومن تحليل البشرة داخل المتصفح لتسريع صفحات المنتجات والمدونة في منصة Flamantyou لمستحضرات التجميل.',
       authorRole: 'معماري الواجهات الأمامية والسحابة',
       problem: 'في مواقع التجارة الإلكترونية الغنية بالصور قد تؤدي الصفحات البطيئة التحميل إلى فقدان الزوار وارتفاع تكاليف الإعلانات.',
-      solution: 'باستخدام Next.js 16 App Router و SSR المتدفق في React 19 أرسلنا هيكل الصفحة أولًا ثم دفعنا محتوى المنتجات تباعًا. وفي أداة تحليل البشرة تُعالَج الصورة داخل المتصفح ولا تُرفع إلى الخادم.'
+      solution: 'في Next.js 16 App Router نجلب عناوين وبيانات الميتا لصفحات المنتجات والمدونة من جهة الخادم مع ذاكرة مؤقتة تُحدَّث على فترات محددة (revalidate)، فتُجهَّز بيانات الصفحة دون الرجوع إلى API في كل طلب. وفي أداة تحليل البشرة تُعالَج الصورة داخل المتصفح ولا تُرفع إلى الخادم.'
     }
   }
 };

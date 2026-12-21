@@ -25,12 +25,10 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
   const [employees, setEmployees] = useState(25);
   const [monthlyTransactions, setMonthlyTransactions] = useState(2500);
 
-  // Dynamic calculations based on industry operational research
-  // Average employee spends ~6 hours/week on manual data entry/invoicing/reporting
-  // YSNSOFT SaaS automates ~65% of this.
+  // Varsayıma dayalı kaba tahmin (ölçüm ya da taahhüt değildir; metinlerde de böyle yazar):
+  // çalışan başına haftada 4 saat rutin iş tasarrufu × 52 hafta, saat başı 220 TL işveren maliyeti.
   const hoursSavedPerYear = Math.round(employees * 52 * 4);
-  const costSavingsPerYear = Math.round(hoursSavedPerYear * 220); // ~₺220/hour avg employer cost
-  const roiMonths = (costSavingsPerYear > 400000) ? t.roiFast : t.roiSlow;
+  const costSavingsPerYear = Math.round(hoursSavedPerYear * 220);
 
   const formatCurrency = (val: number) => {
     return new Intl.NumberFormat(localeTag, { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(val);
@@ -156,7 +154,7 @@ export default function RoiCalculator({ onOpenContact }: RoiCalculatorProps) {
                     <span>{t.roiLabel}</span>
                   </div>
                   <div className="text-xl font-bold text-[#1D1D1F]">
-                    {roiMonths}
+                    {t.assumptionValue}
                   </div>
                 </div>
               </div>

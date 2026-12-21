@@ -28,7 +28,7 @@ const tr = {
   // value: randevu kaydına yazılan konu; label: listede görünen metin
   topics: [
     { value: 'KGLEX Hukuk & UYAP Robotu', label: 'KGLEX Hukuk & UYAP Robotu' },
-    { value: 'HG Avukatlık & Açıkel Law', label: 'HG Avukatlık & Açıkel Law Portalı' },
+    { value: 'Açıkel Law', label: 'Açıkel Law Hukuk Portalı' },
     { value: 'HaritaPlan 3D CBS & İmar', label: 'HaritaPlan 3D CBS & İmar' },
     { value: 'Panelde Multi-Tenant SaaS', label: 'Panelde Multi-Tenant SaaS' },
     { value: 'Flamantyou Kozmetik E-Ticaret', label: 'Flamantyou Kozmetik E-Ticaret' },
@@ -68,7 +68,7 @@ const en: Messages = {
   topicLabel: 'Product of Interest',
   topics: [
     { value: 'KGLEX Law & UYAP Bot', label: 'KGLEX Law & UYAP Bot' },
-    { value: 'HG Avukatlık & Açıkel Law', label: 'HG Avukatlık & Açıkel Law Portal' },
+    { value: 'Açıkel Law', label: 'Açıkel Law Legal Portal' },
     { value: 'HaritaPlan 3D GIS & Zoning', label: 'HaritaPlan 3D GIS & Zoning' },
     { value: 'Panelde Multi-Tenant SaaS', label: 'Panelde Multi-Tenant SaaS' },
     { value: 'Flamantyou Cosmetics E-Commerce', label: 'Flamantyou Cosmetics E-Commerce' },
@@ -106,7 +106,7 @@ const de: Messages = {
   topicLabel: 'Gewünschtes Produkt',
   topics: [
     { value: 'KGLEX Recht & UYAP-Bot', label: 'KGLEX Recht & UYAP-Bot' },
-    { value: 'HG Avukatlık & Açıkel Law', label: 'HG Avukatlık & Açıkel Law Portal' },
+    { value: 'Açıkel Law', label: 'Açıkel Law Legal Portal' },
     { value: 'HaritaPlan 3D-GIS & Bauleitplanung', label: 'HaritaPlan 3D-GIS & Bauleitplanung' },
     { value: 'Panelde Multi-Tenant SaaS', label: 'Panelde Multi-Tenant SaaS' },
     { value: 'Flamantyou Kosmetik E-Commerce', label: 'Flamantyou Kosmetik E-Commerce' },
@@ -144,7 +144,7 @@ const ru: Messages = {
   topicLabel: 'Интересующий продукт',
   topics: [
     { value: 'KGLEX: право и робот UYAP', label: 'KGLEX: право и робот UYAP' },
-    { value: 'HG Avukatlık & Açıkel Law', label: 'Портал HG Avukatlık & Açıkel Law' },
+    { value: 'Açıkel Law', label: 'Юридический портал Açıkel Law' },
     { value: 'HaritaPlan: 3D-ГИС и градостроительство', label: 'HaritaPlan: 3D-ГИС и градостроительство' },
     { value: 'Panelde Multi-Tenant SaaS', label: 'Panelde Multi-Tenant SaaS' },
     { value: 'Flamantyou: e-commerce косметики', label: 'Flamantyou: e-commerce косметики' },
@@ -182,7 +182,7 @@ const ar: Messages = {
   topicLabel: 'المنتج محل الاهتمام',
   topics: [
     { value: 'KGLEX للقانون وروبوت UYAP', label: 'KGLEX للقانون وروبوت UYAP' },
-    { value: 'HG Avukatlık & Açıkel Law', label: 'بوابة HG Avukatlık & Açıkel Law' },
+    { value: 'Açıkel Law', label: 'البوابة القانونية Açıkel Law' },
     {
       value: 'HaritaPlan: نظم معلومات جغرافية ثلاثية الأبعاد وتنظيم عمراني',
       label: 'HaritaPlan: نظم معلومات جغرافية ثلاثية الأبعاد وتنظيم عمراني',

@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "Hukuk Bürosu Web Sitesi",
     "Avukat Web Sitesi",
     "AI Cilt Analizi",
-    "HG Avukatlık",
     "Açıkel Hukuk",
     "Next.js 16",
     "React 19",

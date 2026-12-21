@@ -17,7 +17,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       categoryLabel: 'Legal Technology',
       badge: 'Live in Production',
       shortDesc: 'A new-generation LegalTech SaaS ecosystem that brings together automation for UYAP (Turkey’s national judiciary e-filing system), debt enforcement and case tracking, a client portal, mediation and law firm accounting under one roof.',
-      longDesc: 'KGLEX is an integrated legal practice management platform for lawyers and corporate legal departments. It makes queries on UYAP (Turkey’s national judiciary e-filing system) autonomous, does not miss hearings or official service of documents, and uses AI to search legislation and case law. It runs 24/7 across web, mobile and background robot agents.',
+      longDesc: 'KGLEX is an integrated legal practice management platform for lawyers and corporate legal departments. It automates queries on UYAP (Turkey’s national judiciary e-filing system), tracks hearings and official service of documents, and uses AI to search legislation and case law. It is used through the web interface, the mobile app and a robot that runs on the firm’s computer.',
       metrics: [
         { label: 'Users', value: 'Law firms' },
         { label: 'Scope', value: 'Cases & enforcement' },
@@ -31,21 +31,21 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'hgavukatlik': {
-      tagline: 'Corporate Law Firm Website, Multilingual Client Portal',
-      categoryLabel: 'Law Firm Portals',
-      badge: '5 Languages (TR/EN/DE/RU/AR)',
-      shortDesc: 'A prestigious law firm portal built for international arbitration, corporate law and case tracking, where clients review their files securely and pay online.',
-      longDesc: 'Developed for HG Avukatlık and Açıkel Law, this system includes a multilingual architecture in English, German, Arabic and Russian, a secure client login area, online approval of powers of attorney and contracts, and an integrated virtual POS collection module.',
+      tagline: 'Legal News, Official Gazette Bulletin and Legal Software Guides',
+      categoryLabel: 'Legal Content Site',
+      badge: 'Linked to KGLEX',
+      shortDesc: 'A content site for lawyers with current legal news, an Official Gazette bulletin, calculators and petition templates. It is developed by YSNSOFT; KGLEX, which appears in its content, is also a YSNSOFT product, and the site states this relationship openly.',
+      longDesc: 'HG Hukuk Gündem is a Next.js-based legal content site published at hgavukatlik.com: news, Official Gazette and Court of Cassation summaries, calculators, petition templates and guides for choosing law office software. Because it is developed by YSNSOFT, the maker of KGLEX, every page shows a disclosure of this link.',
       metrics: [
-        { label: 'Type', value: 'Law firm website' },
-        { label: 'Languages', value: 'TR / EN / DE / RU / AR' },
-        { label: 'Section', value: 'Client area' }
+        { label: 'Type', value: 'Legal content site' },
+        { label: 'Content', value: 'News & guides' },
+        { label: 'Link', value: 'KGLEX (YSNSOFT)' }
       ],
       features: [
-        'Multilingual, SEO-Friendly Corporate Pages in TR, EN, DE, AR and RU',
-        'Password-Protected Client Portal for Viewing Case Files & Expert Reports',
-        'One-Click Online Credit Card Payment of Attorney Fees & Court Fees',
-        'Legal Newsletter, Article Publishing Panel and Consultation Request Form'
+        'Legal News and Official Gazette Bulletin',
+        'Calculators and Petition Templates',
+        'Guides for Choosing Law Office Software',
+        'KGLEX / YSNSOFT Disclosure on Every Page'
       ]
     },
     'acikellaw': {
@@ -70,7 +70,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: '3D Map Studio, Zoning Planning & GIS Engineering SaaS',
       categoryLabel: 'Surveying & GIS',
       badge: 'Powered by Three.js 3D',
-      shortDesc: 'Turkey’s most advanced cloud platform for survey engineering, producing land readjustment contribution share (DOP) calculations under Article 18 of Turkish Zoning Law No. 3194, parcel subdivision, parcel amalgamation, expropriation, spot-height plans and 3D building envelopes.',
+      shortDesc: 'A browser-based cloud platform for survey engineering, producing land readjustment contribution share (DOP) calculations under Article 18 of Turkish Zoning Law No. 3194, parcel subdivision, parcel amalgamation, expropriation, spot-height plans and 3D building envelopes.',
       longDesc: 'Designed for survey engineers, urban planners and municipalities, HaritaPlan is a professional GIS ecosystem that reads and processes Netcad (.ncn) and AutoCAD (.dxf) files directly in the browser, calculates title deed fees and produces official allocation tables with a single click.',
       metrics: [
         { label: 'Subject', value: 'Land readjustment' },
@@ -88,8 +88,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'Advanced Multi-Tenant Real Estate, Listings & Corporate Management Portal',
       categoryLabel: 'Management Portals',
       badge: 'Multi-Tenant Architecture',
-      shortDesc: 'A platform for listing portals, CRM, client request matching and automated accounting, managed from a single infrastructure for hundreds of independent offices and agencies.',
-      longDesc: 'Panelde is a very large multi-tenant enterprise platform running on an Express 4 API, the Next.js App Router and a React Native mobile stack. It features socket-based real-time messaging, a MariaDB/Sequelize data architecture and a high-performance, iisnode-compatible engine.',
+      shortDesc: 'A platform for listing portals, CRM, client request matching and accounting, in which independent offices and agencies are managed from a single infrastructure.',
+      longDesc: 'Panelde is a multi-tenant enterprise platform running on an Express 4 API, the Next.js App Router and a React Native mobile stack. It features socket-based real-time messaging, a MariaDB/Sequelize data architecture and a server layer running on IIS (iisnode).',
       metrics: [
         { label: 'Users', value: 'Real estate offices' },
         { label: 'Architecture', value: 'Multi-tenant' },
@@ -121,50 +121,51 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'flamantyou-kozmetik': {
-      tagline: 'AI-Powered Skin Analysis, B2B Dealer & Influencer E-Commerce',
+      tagline: 'Skin Analysis and AI Advisor, B2B Dealer & Influencer E-Commerce',
       categoryLabel: 'E-Commerce & AI',
-      badge: 'AI Skin Analysis',
-      shortDesc: 'A luxury e-commerce system featuring an AI tool that analyzes the user’s face and produces a personalized product regimen, a dealer discount matrix and an influencer affiliate network.',
-      longDesc: 'The Flamantyou project is an end-to-end digital sales engine developed for luxury cosmetics brands, spanning Prisma ORM, Next.js and mobile apps. It offers skin diary tracking, multi-currency support and automated shipping integration.',
+      badge: 'Skin Analysis & AI Advisor',
+      shortDesc: 'A cosmetics e-commerce system featuring a skin analysis tool that recommends suitable products from an uploaded photo and a short quiz, an AI advisor chat, a dealer discount matrix and an influencer affiliate network.',
+      longDesc: 'The Flamantyou project is an end-to-end e-commerce system developed for a cosmetics brand, spanning Next.js, Express, Prisma ORM and a mobile app. It offers skin diary tracking, dealer pricing and shipping integration.',
       metrics: [
         { label: 'Type', value: 'E-commerce' },
-        { label: 'Feature', value: 'AI skin analysis' },
+        { label: 'Feature', value: 'Skin analysis & AI advisor' },
         { label: 'Channel', value: 'Dealers & influencers' }
       ],
       features: [
-        'Instant AI Skin Analysis by Camera and a Personalized Care Regimen',
+        'Skin Analysis from an Uploaded Photo and a Short Quiz, Matching Product Recommendations and an AI Advisor Chat',
         'Influencer Custom Link & Commission Tracking System (Affiliate)',
         'B2B Corporate Dealer Discount & Installment Virtual POS Portal',
-        'Automatic Barcodes for Yurtiçi Kargo & MNG Kargo and Two-Way SMS Notifications'
+        'Yurtiçi Kargo Integration, Shipment Tracking Links and SMS Notifications'
       ]
     },
     'bodrum-luxury': {
-      tagline: 'Bodrum Luxury Villa Rental, VIP Transfer & Concierge Booking',
+      tagline: 'Bodrum Villa and Yacht Rental, Transfer Booking Website',
       categoryLabel: 'Tourism & Booking',
-      badge: 'Luxury Segment',
-      shortDesc: 'A multilingual booking engine that manages ultra-luxury villa rentals, private yacht charters and VIP transfers in Bodrum, at Mandarin Oriental and in the surrounding bays.',
-      longDesc: 'Developed for Bodrum’s most select tourism and real estate operations, this system offers real-time calendar availability, online deposit payments in foreign currency, a VIP vehicle tracking module with route optimization and a multilingual (EN, RU, AR, TR) luxury interface.',
+      badge: 'Multilingual Booking',
+      shortDesc: 'A multilingual booking website that brings together villa rentals, yacht charters and transfer requests in Bodrum.',
+      longDesc: 'A multilingual booking website developed for villa rental, yacht charter and transfer services in Bodrum.',
       metrics: [
         { label: 'Type', value: 'Villa & yacht rentals' },
-        { label: 'Service', value: 'VIP transfer' },
+        { label: 'Service', value: 'Transfer' },
         { label: 'Region', value: 'Bodrum' }
       ],
       features: [
-        'Villa/Yacht Selection on an Interactive Map of Bodrum & the Coastline',
-        'Real-Time Booking Calendar & Multi-Currency Support (EUR/USD/GBP/TRY)',
-        'Online Package Builder for VIP Chauffeured Transfers and Luxury Boat Tours',
-        'Direct Concierge Integration with Mandarin Oriental & Bodrum Marina'
-      ]
+        'Villa Rentals',
+        'Yacht Charters',
+        'Transfer Booking Requests',
+        'Multilingual Interface'
+      ],
+      techStack: ['Multilingual website']
     },
     'dmyacht': {
       tagline: 'Yacht Charter, Gulet and Boat Tour Marketplace',
       categoryLabel: 'Tourism & Marketplace',
-      badge: 'Booking in 5 Languages',
+      badge: 'Booking in 6 Languages',
       shortDesc: 'A boat charter platform that brings together hourly, daily and weekly yacht charters, blue cruises by gulet and daily boat tours in Bodrum, Göcek, Fethiye and Marmaris in one place.',
-      longDesc: 'DMyacht is a marketplace where boat companies publish their listings and guests check availability and book online. Guests enter their route and budget, and companies in the region send offers. It includes map-based search, marine weather (wind, rain, waves), a company management panel and an interface in Turkish, English, German, Russian and Arabic.',
+      longDesc: 'DMyacht is a marketplace where boat companies publish their listings and guests check availability and book online. Guests enter their route and budget, and companies in the region send offers. It includes map-based search, marine weather (wind, rain, waves), a company management panel and an interface in Turkish, English, German, Russian, Arabic and French.',
       metrics: [
         { label: 'Type', value: 'Boat charter marketplace' },
-        { label: 'Languages', value: 'TR / EN / DE / RU / AR' },
+        { label: 'Languages', value: 'TR / EN / DE / RU / AR / FR' },
         { label: 'Region', value: 'Aegean & Mediterranean' }
       ],
       features: [
@@ -221,7 +222,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       categoryLabel: 'Legal Tech',
       badge: 'Live im Einsatz',
       shortDesc: 'Ein LegalTech-SaaS-Ökosystem der neuen Generation, das die Automatisierung von UYAP (dem nationalen elektronischen Justizsystem der Türkei), die Verfolgung von Zwangsvollstreckungs- und Gerichtsverfahren, ein Mandantenportal, Mediation und die Kanzleibuchhaltung unter einem Dach vereint.',
-      longDesc: 'KGLEX ist eine integrierte Plattform für das Rechtsmanagement von Anwälten und Rechtsabteilungen von Unternehmen. Sie führt Abfragen in UYAP (dem nationalen elektronischen Justizsystem der Türkei) autonom aus, versäumt keine Verhandlungstermine und amtlichen Zustellungen und durchsucht mit künstlicher Intelligenz Gesetzgebung und Rechtsprechung. Sie arbeitet rund um die Uhr über Web, Mobilgeräte und Roboteragenten im Hintergrund.',
+      longDesc: 'KGLEX ist eine integrierte Plattform für das Rechtsmanagement von Anwälten und Rechtsabteilungen von Unternehmen. Sie automatisiert Abfragen in UYAP (dem nationalen elektronischen Justizsystem der Türkei), verfolgt Verhandlungstermine und amtliche Zustellungen und durchsucht mit künstlicher Intelligenz Gesetzgebung und Rechtsprechung. Genutzt wird sie über die Weboberfläche, die mobile App und einen Roboter, der auf dem Rechner der Kanzlei läuft.',
       metrics: [
         { label: 'Nutzer', value: 'Anwaltskanzleien' },
         { label: 'Umfang', value: 'Verfahren & Vollstreckung' },
@@ -235,21 +236,21 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'hgavukatlik': {
-      tagline: 'Website für Wirtschaftskanzleien, mehrsprachiges Mandantenportal',
-      categoryLabel: 'Kanzleiportale',
-      badge: '5 Sprachen (TR/EN/DE/RU/AR)',
-      shortDesc: 'Ein repräsentatives Kanzleiportal für internationale Schiedsverfahren, Gesellschaftsrecht und Verfahrensverfolgung, in dem Mandanten ihre Akten sicher einsehen und online bezahlen.',
-      longDesc: 'Das für HG Avukatlık und Açıkel Law entwickelte System umfasst eine mehrsprachige Architektur in Englisch, Deutsch, Arabisch und Russisch, einen sicheren Login-Bereich für Mandanten, die Online-Bestätigung von Vollmachten und Verträgen sowie ein integriertes Modul für den Zahlungseinzug über virtuelles POS.',
+      tagline: 'Rechtsnachrichten, Amtsblatt-Bulletin und Ratgeber zu Kanzleisoftware',
+      categoryLabel: 'Juristische Inhaltsseite',
+      badge: 'Mit KGLEX verbunden',
+      shortDesc: 'Eine Inhaltsseite für Anwälte mit aktuellen Rechtsnachrichten, einem Bulletin zum türkischen Amtsblatt, Rechnern und Schriftsatzvorlagen. Sie wird von YSNSOFT entwickelt; das in den Inhalten genannte KGLEX ist ebenfalls ein YSNSOFT-Produkt, worauf die Seite offen hinweist.',
+      longDesc: 'HG Hukuk Gündem ist eine auf Next.js basierende juristische Inhaltsseite unter hgavukatlik.com: Nachrichten, Zusammenfassungen von Amtsblatt und Kassationshof, Rechner, Schriftsatzvorlagen und Ratgeber zur Auswahl von Kanzleisoftware. Da sie von YSNSOFT, dem Hersteller von KGLEX, entwickelt wird, zeigt jede Seite einen Hinweis auf diese Verbindung.',
       metrics: [
-        { label: 'Art', value: 'Kanzlei-Website' },
-        { label: 'Sprachen', value: 'TR / EN / DE / RU / AR' },
-        { label: 'Bereich', value: 'Mandantenbereich' }
+        { label: 'Art', value: 'Juristische Inhaltsseite' },
+        { label: 'Inhalt', value: 'Nachrichten & Ratgeber' },
+        { label: 'Verbindung', value: 'KGLEX (YSNSOFT)' }
       ],
       features: [
-        'Mehrsprachige, SEO-optimierte Unternehmensseiten in TR, EN, DE, AR und RU',
-        'Passwortgeschütztes Mandantenportal zur Einsicht in Akten und Sachverständigengutachten',
-        'Online-Zahlung von Anwaltshonorar und Gerichtsgebühren per Kreditkarte mit einem Klick',
-        'Rechts-Newsletter, Redaktionsbereich für Fachartikel und Formular für Beratungsanfragen'
+        'Rechtsnachrichten und Amtsblatt-Bulletin',
+        'Rechner und Schriftsatzvorlagen',
+        'Ratgeber zur Auswahl von Kanzleisoftware',
+        'Hinweis auf die Verbindung KGLEX / YSNSOFT auf jeder Seite'
       ]
     },
     'acikellaw': {
@@ -274,7 +275,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: '3D-Kartenstudio, Bauleitplanung und GIS-Ingenieurwesen als SaaS',
       categoryLabel: 'Vermessung & GIS',
       badge: 'Mit Three.js in 3D',
-      shortDesc: 'Die fortschrittlichste Cloud-Plattform der Türkei für Vermessungsingenieurwesen: Sie berechnet den Umlegungsbeitrag (DOP) nach Art. 18 des türkischen Bebauungsgesetzes Nr. 3194 und erstellt Parzellenteilungen, Parzellenvereinigungen, Enteignungsunterlagen, Höhenpunktpläne und 3D-Gebäudehüllen.',
+      shortDesc: 'Eine browserbasierte Cloud-Plattform für Vermessungsingenieurwesen: Sie berechnet den Umlegungsbeitrag (DOP) nach Art. 18 des türkischen Bebauungsgesetzes Nr. 3194 und erstellt Parzellenteilungen, Parzellenvereinigungen, Enteignungsunterlagen, Höhenpunktpläne und 3D-Gebäudehüllen.',
       longDesc: 'HaritaPlan wurde für Vermessungsingenieure, Stadtplaner und Kommunen entwickelt und ist ein professionelles GIS-Ökosystem, das Netcad- (.ncn) und AutoCAD-Dateien (.dxf) direkt im Browser liest und verarbeitet, Grundbuchgebühren berechnet und amtliche Verteilungstabellen mit einem Klick erzeugt.',
       metrics: [
         { label: 'Thema', value: 'Baulandumlegung' },
@@ -292,8 +293,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'Leistungsstarkes mandantenfähiges Portal für Immobilien, Inserate und Unternehmensverwaltung',
       categoryLabel: 'Verwaltungsportale',
       badge: 'Multi-Tenant-Architektur',
-      shortDesc: 'Eine Plattform für Inseratsportale, CRM, den Abgleich von Kundenanfragen und automatisierte Buchhaltung, die für Hunderte unabhängiger Büros und Agenturen über eine einzige Infrastruktur verwaltet wird.',
-      longDesc: 'Panelde ist eine sehr umfangreiche mandantenfähige Unternehmensplattform auf Basis einer Express-4-API, des Next.js App Router und einer mobilen React-Native-Infrastruktur. Sie bietet Socket-basiertes Echtzeit-Messaging, eine MariaDB/Sequelize-Datenarchitektur und eine leistungsstarke, iisnode-kompatible Engine.',
+      shortDesc: 'Eine Plattform für Inseratsportale, CRM, den Abgleich von Kundenanfragen und Buchhaltung, auf der voneinander unabhängige Büros und Agenturen über eine einzige Infrastruktur verwaltet werden.',
+      longDesc: 'Panelde ist eine mandantenfähige Unternehmensplattform auf Basis einer Express-4-API, des Next.js App Router und einer mobilen React-Native-Infrastruktur. Sie bietet Socket-basiertes Echtzeit-Messaging, eine MariaDB/Sequelize-Datenarchitektur und eine Serverschicht, die unter IIS (iisnode) läuft.',
       metrics: [
         { label: 'Nutzer', value: 'Immobilienbüros' },
         { label: 'Architektur', value: 'Mandantenfähig' },
@@ -325,50 +326,51 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'flamantyou-kozmetik': {
-      tagline: 'KI-gestützte Hautanalyse, B2B-Händler- und Influencer-E-Commerce',
+      tagline: 'Hautanalyse und KI-Berater, B2B-Händler- und Influencer-E-Commerce',
       categoryLabel: 'E-Commerce & KI',
-      badge: 'KI-Hautanalyse',
-      shortDesc: 'Ein Luxus-E-Commerce-System mit einem KI-Werkzeug, das das Gesicht der Nutzerin oder des Nutzers analysiert und eine persönliche Produktempfehlung erstellt, einer Rabattmatrix für Händler und einem Affiliate-Netzwerk für Influencer.',
-      longDesc: 'Das Projekt Flamantyou ist eine durchgängige digitale Vertriebsplattform für Luxuskosmetikmarken, die Prisma ORM, Next.js und mobile Apps umfasst. Sie bietet ein Hauttagebuch, mehrere Währungen und eine automatische Versandanbindung.',
+      badge: 'Hautanalyse & KI-Berater',
+      shortDesc: 'Ein Kosmetik-E-Commerce-System mit einem Hautanalyse-Tool, das anhand eines hochgeladenen Fotos und eines kurzen Fragebogens passende Produkte empfiehlt, einem KI-Berater-Chat, einer Rabattmatrix für Händler und einem Affiliate-Netzwerk für Influencer.',
+      longDesc: 'Das Projekt Flamantyou ist ein durchgängiges E-Commerce-System für eine Kosmetikmarke, das Next.js, Express, Prisma ORM und eine mobile App umfasst. Es bietet ein Hauttagebuch, Händlerpreise und eine Versandanbindung.',
       metrics: [
         { label: 'Art', value: 'E-Commerce' },
-        { label: 'Funktion', value: 'KI-Hautanalyse' },
+        { label: 'Funktion', value: 'Hautanalyse & KI-Berater' },
         { label: 'Kanal', value: 'Händler & Influencer' }
       ],
       features: [
-        'Sofortige KI-Hautanalyse per Kamera und persönlicher Pflegeplan',
+        'Hautanalyse per hochgeladenem Foto und kurzem Fragebogen, passende Produktempfehlungen und KI-Berater-Chat',
         'Individuelle Links für Influencer und Provisionsverfolgung (Affiliate)',
         'B2B-Portal für Händlerrabatte und virtuelles POS mit Ratenzahlung',
-        'Automatische Barcodes für Yurtiçi Kargo und MNG Kargo sowie SMS-Benachrichtigungen in beide Richtungen'
+        'Anbindung an Yurtiçi Kargo, Links zur Sendungsverfolgung und SMS-Benachrichtigungen'
       ]
     },
     'bodrum-luxury': {
-      tagline: 'Vermietung von Luxusvillen in Bodrum, VIP-Transfer und Concierge-Buchung',
+      tagline: 'Villen- und Yachtvermietung in Bodrum, Buchungswebsite für Transfers',
       categoryLabel: 'Tourismus & Buchung',
-      badge: 'Luxussegment',
-      shortDesc: 'Ein mehrsprachiges Buchungssystem, das die Vermietung von Villen der obersten Luxusklasse, private Yachtcharter und VIP-Transfers in Bodrum, im Mandarin Oriental und in den umliegenden Buchten steuert.',
-      longDesc: 'Das für die exklusivsten Tourismus- und Immobilienbetriebe Bodrums entwickelte System bietet Kalenderverfügbarkeit in Echtzeit, Online-Anzahlungen in Fremdwährung, ein Modul zur Verfolgung von VIP-Fahrzeugen mit Routenoptimierung und eine mehrsprachige (EN, RU, AR, TR) Oberfläche im Luxusdesign.',
+      badge: 'Mehrsprachige Buchung',
+      shortDesc: 'Eine mehrsprachige Buchungswebsite, die Villenvermietung, Yachtcharter und Transferanfragen in Bodrum an einem Ort bündelt.',
+      longDesc: 'Eine mehrsprachige Buchungswebsite, entwickelt für Villenvermietung, Yachtcharter und Transferdienste in Bodrum.',
       metrics: [
         { label: 'Art', value: 'Villen- & Yachtvermietung' },
-        { label: 'Leistung', value: 'VIP-Transfer' },
+        { label: 'Leistung', value: 'Transfer' },
         { label: 'Region', value: 'Bodrum' }
       ],
       features: [
-        'Auswahl von Villa/Yacht auf einer interaktiven Karte von Bodrum und der Küste',
-        'Buchungskalender in Echtzeit und mehrere Währungen (EUR/USD/GBP/TRY)',
-        'Online-Paketkonfigurator für VIP-Transfers mit Chauffeur und luxuriöse Bootstouren',
-        'Direkte Concierge-Anbindung an Mandarin Oriental und Bodrum Marina'
-      ]
+        'Villenvermietung',
+        'Yachtcharter',
+        'Buchungsanfragen für Transfers',
+        'Mehrsprachige Oberfläche'
+      ],
+      techStack: ['Mehrsprachige Website']
     },
     'dmyacht': {
       tagline: 'Marktplatz für Yachtcharter, Gulets und Bootstouren',
       categoryLabel: 'Tourismus & Marktplatz',
-      badge: 'Buchung in 5 Sprachen',
+      badge: 'Buchung in 6 Sprachen',
       shortDesc: 'Eine Bootscharter-Plattform, die stunden-, tage- und wochenweise Yachtcharter, Blaue Reisen mit der Gulet und Tagesbootstouren in Bodrum, Göcek, Fethiye und Marmaris an einem Ort bündelt.',
       longDesc: 'DMyacht ist ein Marktplatz, auf dem Bootsunternehmen ihre Angebote veröffentlichen und Gäste die Verfügbarkeit prüfen und online buchen. Der Gast gibt seine Route und sein Budget an, und Unternehmen aus der Region senden Angebote. Enthalten sind eine Kartensuche, das Seewetter (Wind, Regen, Wellen), ein Verwaltungsbereich für Unternehmen sowie eine Oberfläche auf Türkisch, Englisch, Deutsch, Russisch und Arabisch.',
       metrics: [
         { label: 'Art', value: 'Bootscharter-Marktplatz' },
-        { label: 'Sprachen', value: 'TR / EN / DE / RU / AR' },
+        { label: 'Sprachen', value: 'TR / EN / DE / RU / AR / FR' },
         { label: 'Region', value: 'Ägäis & Mittelmeer' }
       ],
       features: [
@@ -425,7 +427,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       categoryLabel: 'Юридические технологии',
       badge: 'В эксплуатации',
       shortDesc: 'LegalTech SaaS-экосистема нового поколения, которая объединяет автоматизацию работы с UYAP (национальной системой электронного правосудия Турции), контроль исполнительных производств и судебных дел, клиентский портал, медиацию и бухгалтерию юридической фирмы.',
-      longDesc: 'KGLEX — интегрированная платформа управления юридической практикой для адвокатов и юридических департаментов компаний. Она автономно выполняет запросы в UYAP (национальной системе электронного правосудия Турции), не пропускает заседания и официальные уведомления и с помощью искусственного интеллекта ищет по законодательству и судебной практике. Работает круглосуточно: в вебе, на мобильных устройствах и через фоновых роботов-агентов.',
+      longDesc: 'KGLEX — интегрированная платформа управления юридической практикой для адвокатов и юридических департаментов компаний. Она автоматизирует запросы в UYAP (национальной системе электронного правосудия Турции), отслеживает заседания и официальные уведомления и с помощью искусственного интеллекта ищет по законодательству и судебной практике. Работать с ней можно через веб-интерфейс, мобильное приложение и робота, запущенного на компьютере бюро.',
       metrics: [
         { label: 'Пользователи', value: 'Юридические фирмы' },
         { label: 'Охват', value: 'Судебные дела и взыскание' },
@@ -439,21 +441,21 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'hgavukatlik': {
-      tagline: 'Корпоративный сайт юридической фирмы, многоязычный клиентский портал',
-      categoryLabel: 'Юридические порталы',
-      badge: '5 языков (TR/EN/DE/RU/AR)',
-      shortDesc: 'Престижный юридический портал, созданный для международного арбитража, корпоративного права и ведения дел: клиенты безопасно просматривают свои дела и платят онлайн.',
-      longDesc: 'Система, разработанная для HG Avukatlık и Açıkel Law, включает многоязычную архитектуру на английском, немецком, арабском и русском языках, защищённую зону входа для клиентов, онлайн-подтверждение доверенностей и договоров и встроенный модуль приёма платежей через виртуальный POS.',
+      tagline: 'Юридические новости, бюллетень Официальной газеты и обзоры юридических программ',
+      categoryLabel: 'Юридический контент-сайт',
+      badge: 'Связан с KGLEX',
+      shortDesc: 'Контент-сайт для юристов: актуальные юридические новости, бюллетень Официальной газеты, калькуляторы и шаблоны заявлений. Сайт разрабатывает YSNSOFT; упоминаемый в материалах KGLEX — тоже продукт YSNSOFT, и сайт открыто сообщает об этой связи.',
+      longDesc: 'HG Hukuk Gündem — юридический контент-сайт на Next.js по адресу hgavukatlik.com: новости, обзоры Официальной газеты и решений Кассационного суда, калькуляторы, шаблоны заявлений и руководства по выбору программ для юридических фирм. Поскольку его разрабатывает YSNSOFT, создатель KGLEX, на каждой странице показано раскрытие этой связи.',
       metrics: [
-        { label: 'Тип', value: 'Сайт юридической фирмы' },
-        { label: 'Языки', value: 'TR / EN / DE / RU / AR' },
-        { label: 'Раздел', value: 'Клиентский раздел' }
+        { label: 'Тип', value: 'Юридический контент-сайт' },
+        { label: 'Содержание', value: 'Новости и руководства' },
+        { label: 'Связь', value: 'KGLEX (YSNSOFT)' }
       ],
       features: [
-        'Многоязычные корпоративные страницы с SEO-оптимизацией на TR, EN, DE, AR и RU',
-        'Защищённый паролем клиентский портал для просмотра дел и заключений экспертов',
-        'Онлайн-оплата адвокатского гонорара и пошлин банковской картой в один клик',
-        'Юридический бюллетень, панель публикации статей и форма заявки на консультацию'
+        'Юридические новости и бюллетень Официальной газеты',
+        'Калькуляторы и шаблоны заявлений',
+        'Руководства по выбору программ для юрфирм',
+        'Раскрытие связи KGLEX / YSNSOFT на каждой странице'
       ]
     },
     'acikellaw': {
@@ -478,7 +480,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: '3D-студия карт, градостроительное планирование и ГИС-инженерия в формате SaaS',
       categoryLabel: 'Геодезия и ГИС',
       badge: '3D на базе Three.js',
-      shortDesc: 'Самая продвинутая в Турции облачная платформа для инженерной геодезии: расчёт доли участия в перераспределении земель (DOP) по статье 18 турецкого Закона о градостроительстве № 3194, раздел и объединение участков, изъятие земель для общественных нужд, планы высотных отметок и 3D-модели габаритов зданий.',
+      shortDesc: 'Облачная платформа для инженерной геодезии, работающая в браузере: расчёт доли участия в перераспределении земель (DOP) по статье 18 турецкого Закона о градостроительстве № 3194, раздел и объединение участков, изъятие земель для общественных нужд, планы высотных отметок и 3D-модели габаритов зданий.',
       longDesc: 'HaritaPlan создана для инженеров-геодезистов, градостроителей и муниципалитетов. Это профессиональная ГИС-экосистема, которая читает и обрабатывает файлы Netcad (.ncn) и AutoCAD (.dxf) прямо в браузере, рассчитывает сборы за регистрацию прав на недвижимость и в один клик формирует официальные ведомости распределения.',
       metrics: [
         { label: 'Тема', value: 'Перераспределение земель' },
@@ -496,8 +498,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'Развитый мультитенантный портал для недвижимости, объявлений и корпоративного управления',
       categoryLabel: 'Порталы управления',
       badge: 'Мультитенантная архитектура',
-      shortDesc: 'Платформа, объединяющая порталы объявлений, CRM, подбор объектов по запросам клиентов и автоматическую бухгалтерию; сотни независимых офисов и агентств управляются на единой инфраструктуре.',
-      longDesc: 'Panelde — очень крупная мультитенантная корпоративная платформа, работающая на Express 4 API, Next.js App Router и мобильной инфраструктуре React Native. Включает обмен сообщениями в реальном времени на сокетах, архитектуру данных MariaDB/Sequelize и высокопроизводительный движок, совместимый с iisnode.',
+      shortDesc: 'Платформа, объединяющая порталы объявлений, CRM, подбор объектов по запросам клиентов и бухгалтерию; независимые друг от друга офисы и агентства управляются на единой инфраструктуре.',
+      longDesc: 'Panelde — мультитенантная корпоративная платформа, работающая на Express 4 API, Next.js App Router и мобильной инфраструктуре React Native. Включает обмен сообщениями в реальном времени на сокетах, архитектуру данных MariaDB/Sequelize и серверный слой, работающий под IIS (iisnode).',
       metrics: [
         { label: 'Пользователи', value: 'Агентства недвижимости' },
         { label: 'Архитектура', value: 'Мультитенантная' },
@@ -529,50 +531,51 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'flamantyou-kozmetik': {
-      tagline: 'ИИ-анализ кожи, B2B-продажи для дилеров и интернет-торговля с инфлюенсерами',
+      tagline: 'Анализ кожи и ИИ-консультант, B2B-продажи для дилеров и интернет-торговля с инфлюенсерами',
       categoryLabel: 'Интернет-торговля и ИИ',
-      badge: 'ИИ-анализ кожи',
-      shortDesc: 'Система интернет-торговли премиум-класса: ИИ-инструмент, который анализирует лицо пользователя и составляет персональный набор средств, матрица скидок для дилеров и партнёрская сеть инфлюенсеров.',
-      longDesc: 'Проект Flamantyou — сквозная платформа цифровых продаж для люксовых косметических брендов, включающая Prisma ORM, Next.js и мобильные приложения. Предлагает дневник состояния кожи, поддержку нескольких валют и автоматическую интеграцию со службами доставки.',
+      badge: 'Анализ кожи и ИИ-консультант',
+      shortDesc: 'Система интернет-торговли косметикой: инструмент анализа кожи, который подбирает подходящие средства по загруженной фотографии и короткой анкете, чат с ИИ-консультантом, матрица скидок для дилеров и партнёрская сеть инфлюенсеров.',
+      longDesc: 'Проект Flamantyou — сквозная система интернет-торговли для косметического бренда, включающая Next.js, Express, Prisma ORM и мобильное приложение. Предлагает дневник состояния кожи, дилерские цены и интеграцию со службой доставки.',
       metrics: [
         { label: 'Тип', value: 'Интернет-магазин' },
-        { label: 'Функция', value: 'ИИ-анализ кожи' },
+        { label: 'Функция', value: 'Анализ кожи и ИИ-консультант' },
         { label: 'Канал', value: 'Дилеры и инфлюенсеры' }
       ],
       features: [
-        'Мгновенный ИИ-анализ кожи по камере и персональная программа ухода',
+        'Анализ кожи по загруженной фотографии и короткой анкете, подбор подходящих средств и чат с ИИ-консультантом',
         'Персональные ссылки для инфлюенсеров и учёт комиссий (партнёрская программа)',
         'B2B-портал корпоративных дилеров: скидки и виртуальный POS с рассрочкой',
-        'Автоматические штрихкоды для Yurtiçi Kargo и MNG Kargo и двусторонние SMS-уведомления'
+        'Интеграция с Yurtiçi Kargo, ссылки для отслеживания отправлений и SMS-уведомления'
       ]
     },
     'bodrum-luxury': {
-      tagline: 'Аренда роскошных вилл в Бодруме, VIP-трансфер и бронирование услуг консьержа',
+      tagline: 'Аренда вилл и яхт в Бодруме, сайт бронирования трансферов',
       categoryLabel: 'Туризм и бронирование',
-      badge: 'Люкс-сегмент',
-      shortDesc: 'Многоязычная система бронирования, которая управляет арендой вилл ультралюкс-класса, частным чартером яхт и VIP-трансферами в Бодруме, в Mandarin Oriental и окрестных бухтах.',
-      longDesc: 'Система разработана для самых элитных туристических компаний и операторов недвижимости Бодрума. Она предлагает календарь доступности в реальном времени, онлайн-оплату задатка в иностранной валюте, модуль отслеживания VIP-автомобилей с оптимизацией маршрутов и многоязычный (EN, RU, AR, TR) интерфейс премиум-класса.',
+      badge: 'Многоязычное бронирование',
+      shortDesc: 'Многоязычный сайт бронирования, объединяющий аренду вилл, чартер яхт и заявки на трансфер в Бодруме.',
+      longDesc: 'Многоязычный сайт бронирования, разработанный для услуг аренды вилл, чартера яхт и трансфера в Бодруме.',
       metrics: [
         { label: 'Тип', value: 'Аренда вилл и яхт' },
-        { label: 'Услуга', value: 'VIP-трансфер' },
+        { label: 'Услуга', value: 'Трансфер' },
         { label: 'Регион', value: 'Бодрум' }
       ],
       features: [
-        'Выбор виллы или яхты на интерактивной карте Бодрума и побережья',
-        'Календарь бронирования в реальном времени и несколько валют (EUR/USD/GBP/TRY)',
-        'Онлайн-конструктор пакетов: VIP-трансфер с личным водителем и роскошные морские прогулки',
-        'Прямая интеграция с консьерж-службами Mandarin Oriental и Bodrum Marina'
-      ]
+        'Аренда вилл',
+        'Чартер яхт',
+        'Заявки на бронирование трансфера',
+        'Многоязычный интерфейс'
+      ],
+      techStack: ['Многоязычный сайт']
     },
     'dmyacht': {
       tagline: 'Маркетплейс аренды яхт, гулетов и морских прогулок',
       categoryLabel: 'Туризм и маркетплейс',
-      badge: 'Бронирование на 5 языках',
+      badge: 'Бронирование на 6 языках',
       shortDesc: 'Платформа аренды судов, которая собирает в одном месте почасовую, посуточную и понедельную аренду яхт, голубой круиз на гулете и однодневные морские прогулки в Бодруме, Гёджеке, Фетхие и Мармарисе.',
       longDesc: 'DMyacht — маркетплейс, где компании-судовладельцы публикуют объявления, а гости проверяют доступность и бронируют онлайн. Гость указывает маршрут и бюджет, а компании региона присылают предложения. Есть поиск по карте, морской прогноз погоды (ветер, дождь, волны), панель управления для компаний и интерфейс на турецком, английском, немецком, русском и арабском языках.',
       metrics: [
         { label: 'Тип', value: 'Маркетплейс аренды яхт' },
-        { label: 'Языки', value: 'TR / EN / DE / RU / AR' },
+        { label: 'Языки', value: 'TR / EN / DE / RU / AR / FR' },
         { label: 'Регион', value: 'Эгеида и Средиземноморье' }
       ],
       features: [
@@ -629,7 +632,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       categoryLabel: 'التقنيات القانونية',
       badge: 'قيد التشغيل الفعلي',
       shortDesc: 'منظومة LegalTech SaaS من الجيل الجديد تجمع تحت سقف واحد أتمتة نظام UYAP (النظام الوطني للمعلوماتية القضائية في تركيا)، ومتابعة ملفات التنفيذ والدعاوى، وبوابة الموكلين، والوساطة، ومحاسبة مكاتب المحاماة.',
-      longDesc: 'KGLEX منصة متكاملة لإدارة العمل القانوني موجّهة للمحامين والإدارات القانونية في الشركات؛ تنفّذ الاستعلامات في نظام UYAP (النظام الوطني للمعلوماتية القضائية في تركيا) بصورة ذاتية، ولا تفوّت الجلسات ولا التبليغات الرسمية، وتبحث في التشريعات والاجتهادات القضائية بالذكاء الاصطناعي. تعمل على مدار الساعة عبر الويب والهاتف المحمول والروبوتات العاملة في الخلفية.',
+      longDesc: 'KGLEX منصة متكاملة لإدارة العمل القانوني موجّهة للمحامين والإدارات القانونية في الشركات؛ تؤتمت الاستعلامات في نظام UYAP (النظام الوطني للمعلوماتية القضائية في تركيا)، وتتابع الجلسات والتبليغات الرسمية، وتبحث في التشريعات والاجتهادات القضائية بالذكاء الاصطناعي. تُستخدم عبر واجهة الويب وتطبيق الهاتف المحمول وروبوت يعمل على حاسوب المكتب.',
       metrics: [
         { label: 'المستخدمون', value: 'مكاتب المحاماة' },
         { label: 'النطاق', value: 'متابعة الدعاوى والتنفيذ' },
@@ -643,21 +646,21 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'hgavukatlik': {
-      tagline: 'موقع مؤسسي لمكتب محاماة، وبوابة موكلين متعددة اللغات',
-      categoryLabel: 'البوابات القانونية',
-      badge: '5 لغات (TR/EN/DE/RU/AR)',
-      shortDesc: 'بوابة قانونية مرموقة طُوّرت للتحكيم الدولي وقانون الشركات ومتابعة الدعاوى، يطّلع فيها الموكلون على ملفاتهم بأمان ويدفعون عبر الإنترنت.',
-      longDesc: 'يتضمن هذا النظام، الذي طُوّر لصالح HG Avukatlık و Açıkel Law، بنية متعددة اللغات بالإنجليزية والألمانية والعربية والروسية، ومنطقة دخول آمنة للموكلين، واعتماد الوكالات والعقود عبر الإنترنت، ووحدة تحصيل متكاملة عبر نقطة بيع افتراضية.',
+      tagline: 'أخبار قانونية ونشرة الجريدة الرسمية وأدلة البرمجيات القانونية',
+      categoryLabel: 'موقع محتوى قانوني',
+      badge: 'مرتبط بـ KGLEX',
+      shortDesc: 'موقع محتوى للمحامين يقدّم الأخبار القانونية الحديثة ونشرة الجريدة الرسمية وأدوات حساب ونماذج عرائض. يطوّره YSNSOFT، كما أن KGLEX المذكور في محتواه من منتجات YSNSOFT، ويصرّح الموقع بهذه العلاقة بوضوح.',
+      longDesc: 'HG Hukuk Gündem موقع محتوى قانوني مبني على Next.js ومنشور على hgavukatlik.com: أخبار، وملخصات الجريدة الرسمية ومحكمة النقض، وأدوات حساب، ونماذج عرائض، وأدلة لاختيار برمجيات مكاتب المحاماة. ولأن YSNSOFT، مطوّر KGLEX، هو من يطوّره، تعرض كل صفحة إفصاحًا عن هذه العلاقة.',
       metrics: [
-        { label: 'النوع', value: 'موقع مكتب محاماة' },
-        { label: 'اللغات', value: 'TR / EN / DE / RU / AR' },
-        { label: 'القسم', value: 'منطقة الموكلين' }
+        { label: 'النوع', value: 'موقع محتوى قانوني' },
+        { label: 'المحتوى', value: 'أخبار وأدلة' },
+        { label: 'العلاقة', value: 'KGLEX (YSNSOFT)' }
       ],
       features: [
-        'صفحات مؤسسية متعددة اللغات ومتوافقة مع SEO بلغات TR و EN و DE و AR و RU',
-        'بوابة موكلين محمية بكلمة مرور لعرض الملفات وتقارير الخبراء',
-        'دفع أتعاب المحاماة والرسوم عبر الإنترنت ببطاقة الائتمان بنقرة واحدة',
-        'نشرة قانونية، ولوحة لنشر المقالات، ونموذج طلب استشارة'
+        'أخبار قانونية ونشرة الجريدة الرسمية',
+        'أدوات حساب ونماذج عرائض',
+        'أدلة لاختيار برمجيات مكاتب المحاماة',
+        'إفصاح عن علاقة KGLEX / YSNSOFT في كل صفحة'
       ]
     },
     'acikellaw': {
@@ -682,7 +685,7 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'استوديو خرائط ثلاثي الأبعاد، وتخطيط عمراني، وهندسة نظم المعلومات الجغرافية بنموذج SaaS',
       categoryLabel: 'المساحة ونظم GIS',
       badge: 'ثلاثي الأبعاد عبر Three.js',
-      shortDesc: 'أكثر منصات هندسة المساحة السحابية تطورًا في تركيا؛ تحسب حصة المشاركة في التنظيم (DOP) وفق المادة 18 من قانون الإعمار التركي رقم 3194، وتنجز إفراز العقارات وتوحيدها، ونزع الملكية، ومخططات المناسيب، والحدود الحجمية للمباني بالأبعاد الثلاثة.',
+      shortDesc: 'منصة سحابية لهندسة المساحة تعمل في المتصفح؛ تحسب حصة المشاركة في التنظيم (DOP) وفق المادة 18 من قانون الإعمار التركي رقم 3194، وتنجز إفراز العقارات وتوحيدها، ونزع الملكية، ومخططات المناسيب، والحدود الحجمية للمباني بالأبعاد الثلاثة.',
       longDesc: 'صُمّمت HaritaPlan لمهندسي المساحة ومخططي المدن والبلديات، وهي منظومة احترافية لنظم المعلومات الجغرافية تقرأ ملفات Netcad (.ncn) و AutoCAD (.dxf) وتعالجها مباشرة في المتصفح، وتحسب رسوم السجل العقاري، وتُصدر جداول التوزيع الرسمية بنقرة واحدة.',
       metrics: [
         { label: 'الموضوع', value: 'إعادة تنظيم الأراضي' },
@@ -700,8 +703,8 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       tagline: 'بوابة متطورة متعددة المستأجرين لإدارة العقارات والإعلانات والمؤسسات',
       categoryLabel: 'بوابات الإدارة',
       badge: 'بنية متعددة المستأجرين',
-      shortDesc: 'منصة لبوابات الإعلانات وإدارة علاقات العملاء (CRM) ومطابقة طلبات العملاء والمحاسبة الآلية، تُدار من بنية واحدة لمئات المكاتب والوكالات المستقلة.',
-      longDesc: 'Panelde منصة مؤسسية ضخمة متعددة المستأجرين تعمل على Express 4 API و Next.js App Router وبنية الهاتف المحمول React Native. تضم مراسلة فورية قائمة على المقابس (sockets)، وبنية بيانات MariaDB/Sequelize، ومحركًا عالي الأداء متوافقًا مع iisnode.',
+      shortDesc: 'منصة لبوابات الإعلانات وإدارة علاقات العملاء (CRM) ومطابقة طلبات العملاء والمحاسبة، تُدار فيها المكاتب والوكالات المستقلة من بنية واحدة.',
+      longDesc: 'Panelde منصة مؤسسية متعددة المستأجرين تعمل على Express 4 API و Next.js App Router وبنية الهاتف المحمول React Native. تضم مراسلة فورية قائمة على المقابس (sockets)، وبنية بيانات MariaDB/Sequelize، وطبقة خادم تعمل على IIS (iisnode).',
       metrics: [
         { label: 'المستخدمون', value: 'مكاتب العقارات' },
         { label: 'البنية', value: 'متعددة المستأجرين' },
@@ -733,50 +736,51 @@ export const PRODUCT_TEXT: Record<ForeignLocale, Record<string, ProductText>> = 
       ]
     },
     'flamantyou-kozmetik': {
-      tagline: 'تحليل البشرة بالذكاء الاصطناعي، وتجارة إلكترونية للموزعين B2B والمؤثرين',
+      tagline: 'تحليل البشرة ومستشار بالذكاء الاصطناعي، وتجارة إلكترونية للموزعين B2B والمؤثرين',
       categoryLabel: 'التجارة الإلكترونية و AI',
-      badge: 'تحليل البشرة بـ AI',
-      shortDesc: 'نظام تجارة إلكترونية فاخر يضم أداة ذكاء اصطناعي تحلّل وجه المستخدم وتعدّ له وصفة منتجات مخصصة، ومصفوفة خصومات للموزعين، وشبكة تسويق بالعمولة للمؤثرين.',
-      longDesc: 'مشروع Flamantyou محرّك مبيعات رقمي متكامل من البداية إلى النهاية طُوّر لعلامات مستحضرات التجميل الفاخرة، ويشمل Prisma ORM و Next.js وتطبيقات الهاتف المحمول. يوفّر متابعة يوميات البشرة، ودعم العملات المتعددة، وتكاملًا آليًا مع شركات الشحن.',
+      badge: 'تحليل البشرة ومستشار AI',
+      shortDesc: 'نظام تجارة إلكترونية لمستحضرات التجميل يضم أداة لتحليل البشرة تقترح المنتجات المناسبة اعتمادًا على صورة مرفوعة واستبيان قصير، ومحادثة مع مستشار بالذكاء الاصطناعي، ومصفوفة خصومات للموزعين، وشبكة تسويق بالعمولة للمؤثرين.',
+      longDesc: 'مشروع Flamantyou نظام تجارة إلكترونية متكامل من البداية إلى النهاية طُوّر لعلامة مستحضرات تجميل، ويشمل Next.js و Express و Prisma ORM وتطبيقًا للهاتف المحمول. يوفّر متابعة يوميات البشرة، وأسعار الموزعين، وتكاملًا مع شركة الشحن.',
       metrics: [
         { label: 'النوع', value: 'تجارة إلكترونية' },
-        { label: 'الميزة', value: 'تحليل البشرة بـ AI' },
+        { label: 'الميزة', value: 'تحليل البشرة ومستشار AI' },
         { label: 'القناة', value: 'الموزعون والمؤثرون' }
       ],
       features: [
-        'تحليل فوري للبشرة بالذكاء الاصطناعي عبر الكاميرا ووصفة عناية مخصصة',
+        'تحليل البشرة عبر صورة مرفوعة واستبيان قصير، واقتراح المنتجات المناسبة، ومحادثة مع مستشار بالذكاء الاصطناعي',
         'نظام روابط خاصة بالمؤثرين وتتبّع العمولات (Affiliate)',
         'بوابة B2B لخصومات الموزعين المؤسسيين ونقطة بيع افتراضية بالتقسيط',
-        'باركود آلي لشركتي Yurtiçi Kargo و MNG Kargo وإشعارات SMS في الاتجاهين'
+        'تكامل مع Yurtiçi Kargo وروابط تتبّع الشحنات وإشعارات SMS'
       ]
     },
     'bodrum-luxury': {
-      tagline: 'تأجير الفلل الفاخرة في بودروم، ونقل VIP، وحجز خدمات الكونسيرج',
+      tagline: 'تأجير الفلل واليخوت في بودروم وموقع لحجز خدمات النقل',
       categoryLabel: 'السياحة والحجوزات',
-      badge: 'الفئة الفاخرة',
-      shortDesc: 'محرّك حجز متعدد اللغات يدير تأجير الفلل فائقة الفخامة وتأجير اليخوت الخاصة وخدمات نقل VIP في بودروم و Mandarin Oriental والخلجان المحيطة.',
-      longDesc: 'طُوّر هذا النظام لأرقى عمليات السياحة والعقارات في بودروم، ويوفّر توافر التقويم لحظيًا، ودفع العربون عبر الإنترنت بالعملات الأجنبية، ووحدة لتتبّع مركبات VIP مع تحسين المسارات، وواجهة فاخرة متعددة اللغات (EN, RU, AR, TR).',
+      badge: 'حجز متعدد اللغات',
+      shortDesc: 'موقع حجز متعدد اللغات يجمع تأجير الفلل وتأجير اليخوت وطلبات النقل في بودروم في مكان واحد.',
+      longDesc: 'موقع حجز متعدد اللغات طُوّر لخدمات تأجير الفلل وتأجير اليخوت والنقل في بودروم.',
       metrics: [
         { label: 'النوع', value: 'تأجير الفلل واليخوت' },
-        { label: 'الخدمة', value: 'نقل VIP' },
+        { label: 'الخدمة', value: 'النقل' },
         { label: 'المنطقة', value: 'بودروم' }
       ],
       features: [
-        'اختيار الفيلا أو اليخت عبر خريطة تفاعلية لبودروم والشريط الساحلي',
-        'تقويم حجوزات في الوقت الفعلي وعملات متعددة (EUR/USD/GBP/TRY)',
-        'أداة إلكترونية لتجميع باقات نقل VIP بسائق خاص وجولات القوارب الفاخرة',
-        'تكامل مباشر مع خدمات الكونسيرج في Mandarin Oriental و Bodrum Marina'
-      ]
+        'تأجير الفلل',
+        'تأجير اليخوت',
+        'طلبات حجز النقل',
+        'واجهة متعددة اللغات'
+      ],
+      techStack: ['موقع متعدد اللغات']
     },
     'dmyacht': {
       tagline: 'سوق إلكتروني لتأجير اليخوت وقوارب الغوليت والجولات البحرية',
       categoryLabel: 'السياحة والسوق الإلكتروني',
-      badge: 'حجز بـ 5 لغات',
+      badge: 'حجز بـ 6 لغات',
       shortDesc: 'منصة لتأجير القوارب تجمع في مكان واحد تأجير اليخوت بالساعة واليوم والأسبوع، والرحلة الزرقاء على متن قوارب الغوليت، والجولات البحرية اليومية في بودروم وغوجك وفتحية ومرمريس.',
       longDesc: 'DMyacht سوق إلكتروني تنشر فيه شركات القوارب إعلاناتها، ويطّلع فيه الضيوف على التوافر ويحجزون عبر الإنترنت. يكتب الضيف مساره وميزانيته فترسل إليه شركات المنطقة عروضها. يتضمن البحث عبر الخريطة، وحالة الطقس في البحر (الرياح والأمطار والأمواج)، ولوحة إدارة للشركات، وواجهة بالتركية والإنجليزية والألمانية والروسية والعربية.',
       metrics: [
         { label: 'النوع', value: 'سوق تأجير القوارب' },
-        { label: 'اللغات', value: 'TR / EN / DE / RU / AR' },
+        { label: 'اللغات', value: 'TR / EN / DE / RU / AR / FR' },
         { label: 'المنطقة', value: 'إيجة والمتوسط' }
       ],
       features: [

@@ -140,7 +140,7 @@ export default function Footer({ onOpenContact, onScrollTo }: FooterProps) {
                     type="button"
                     onClick={() => {
                       if (idx === 0) onScrollTo('hero');
-                      else if (idx === 1 || idx === 3) onScrollTo('architecture');
+                      else if (idx === 1) onScrollTo('architecture');
                       else if (idx === 2) onScrollTo('faq');
                       else onOpenContact(item);
                     }}

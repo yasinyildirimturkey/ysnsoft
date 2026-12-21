@@ -44,7 +44,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Hukuk Teknolojileri',
     badge: 'Canlıda Yayında',
     shortDesc: 'UYAP otomasyonu, icra ve dava takibi, müvekkil portalı, arabuluculuk ve hukuk bürosu muhasebesini tek çatı altında toplayan yeni nesil LegalTech SaaS ekosistemi.',
-    longDesc: 'KGLEX, avukatların ve kurumsal hukuk departmanlarının UYAP sorgulamalarını otonomlaştıran, duruşma ve tebligatları kaçırmayan, yapay zekayla mevzuat ve içtihat taraması yapan entegre bir hukuk yönetim platformudur. Web, mobil ve arka plan robot ajanlarıyla 7/24 çalışır.',
+    longDesc: 'KGLEX, avukatlar ve kurumsal hukuk departmanları için UYAP sorgulamalarını otomatikleştiren, duruşma ve tebligatları takip eden, yapay zekâyla mevzuat ve içtihat taraması yapan entegre bir hukuk yönetim platformudur. Web arayüzü, mobil uygulama ve büro bilgisayarında çalışan robotla kullanılır.',
     metrics: [
       { label: 'Kullanıcı', value: 'Hukuk büroları' },
       { label: 'Kapsam', value: 'Dava & icra takibi' },
@@ -56,7 +56,7 @@ export const PRODUCTS: Product[] = [
       'Müvekkil Portalı ile Güvenli Dosya Paylaşımı & Sanal POS Tahsilat',
       'Arabuluculuk & Tevkil Ağı Entegrasyonu, KEP & Mobil E-İmza Desteği'
     ],
-    techStack: ['Next.js 16', 'React 19', 'Python Robot', 'Node.js', 'PostgreSQL', 'Tailwind v4'],
+    techStack: ['Next.js 16', 'React 19', 'Node.js', 'Playwright Robot', 'MySQL / Prisma', 'Tailwind v4'],
     accentColor: '#0071E3',
     previewType: 'legal',
     liveUrl: 'https://www.kglex.com',
@@ -65,32 +65,30 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'hgavukatlik',
-    name: 'HG Avukatlık & Açıkel Law',
-    tagline: 'Kurumsal Hukuk Bürosu Web Sitesi, Çok Dilli Müvekkil Portalı',
+    name: 'HG Hukuk Gündem',
+    tagline: 'Hukuk Haberleri, Resmî Gazete Bülteni ve Hukuk Yazılımları Rehberi',
     category: 'legal',
-    categoryLabel: 'Hukuk Portalları',
-    badge: 'Çok Dilli (TR/EN/DE/RU/AR)',
-    shortDesc: 'Uluslararası tahkim, şirketler hukuku ve dava takibi için geliştirilmiş; müvekkillerin güvenle dosya incelediği ve online ödeme yaptığı prestijli hukuk portalı.',
-    longDesc: 'HG Avukatlık ve Açıkel Hukuk için geliştirilen bu sistem; İngilizce, Almanca, Arapça ve Rusça çok dilli mimari, güvenli müvekkil giriş alanı, online vekalet & sözleşme onayı ve entegre sanal POS tahsilat modülü içerir.',
+    categoryLabel: 'Hukuk İçerik Sitesi',
+    badge: 'KGLEX ile bağlantılı',
+    shortDesc: 'Avukatlar için güncel hukuk haberleri, Resmî Gazete bülteni, hesaplama araçları ve dilekçe şablonları yayınlayan içerik sitesi. Site YSNSOFT tarafından geliştirilir; içerikte yer alan KGLEX de YSNSOFT ürünüdür ve bu ilişki sitede açıkça belirtilir.',
+    longDesc: 'HG Hukuk Gündem, hgavukatlik.com adresinde yayınlanan Next.js tabanlı bir hukuk içerik sitesidir: haberler, Resmî Gazete ve Yargıtay özetleri, hesaplama araçları, dilekçe şablonları ve büro yazılımı seçimi için rehberler içerir. KGLEX’in geliştiricisi olan YSNSOFT tarafından geliştirildiği için her sayfada bağlantı açıklaması gösterilir.',
     metrics: [
-      { label: 'Tür', value: 'Hukuk bürosu sitesi' },
-      { label: 'Diller', value: 'TR / EN / DE / RU / AR' },
-      { label: 'Bölüm', value: 'Müvekkil alanı' }
+      { label: 'Tür', value: 'Hukuk içerik sitesi' },
+      { label: 'İçerik', value: 'Haber & rehber' },
+      { label: 'Bağlantı', value: 'KGLEX (YSNSOFT)' }
     ],
     features: [
-      'TR, EN, DE, AR ve RU Çok Dilli SEO Uyumlu Kurumsal Sayfalar',
-      'Şifreli Müvekkil Portalı ile Dosya & Bilirkişi Raporu Görüntüleme',
-      'Tek Tıkla Kredi Kartı ile Online Vekalet Ücreti & Harç Ödemesi',
-      'Hukuk Bülteni, Makale Yayım Paneli ve Danışmanlık Talep Formu'
+      'Hukuk Haberleri ve Resmî Gazete Bülteni',
+      'Hesaplama Araçları ve Dilekçe Şablonları',
+      'Büro Yazılımı Seçimi için Rehberler',
+      'Her Sayfada KGLEX / YSNSOFT Bağlantı Açıklaması'
     ],
-    techStack: ['Next.js 16', 'React 19', 'Tailwind CSS', 'TypeScript', 'Iyzico'],
+    techStack: ['Next.js 16', 'React 19', 'Tailwind CSS', 'TypeScript'],
     accentColor: '#0284C7',
     previewType: 'legal',
     liveUrl: 'https://www.hgavukatlik.com',
     displayDomain: 'hgavukatlik.com',
-    secondaryUrl: 'https://www.acikellaw.com',
-    secondaryDomain: 'acikellaw.com',
-    realCodePath: 'D:\\hukuk\\acikel\\law_front'
+    realCodePath: 'D:\\hukuk\\hg-medya'
   },
   {
     id: 'acikellaw',
@@ -126,7 +124,7 @@ export const PRODUCTS: Product[] = [
     category: 'cad',
     categoryLabel: 'Harita & CBS',
     badge: '3D Three.js Destekli',
-    shortDesc: '3194 Sayılı Kanun Md. 18 DOP hesabı, ifraz, tevhid, kamulaştırma, plankote ve 3D bina gabarisi üreten Türkiye’nin en gelişmiş bulut harita mühendisliği platformu.',
+    shortDesc: '3194 Sayılı Kanun Md. 18 DOP hesabı, ifraz, tevhid, kamulaştırma, plankote ve 3D bina gabarisi üreten, tarayıcıda çalışan bulut harita mühendisliği platformu.',
     longDesc: 'Harita mühendisleri, şehir plancıları ve belediyeler için tasarlanmış HaritaPlan; Netcad (.ncn) ve AutoCAD (.dxf) dosyalarını doğrudan tarayıcıda okuyup işleyen, tapu harçlarını hesaplayan ve resmi dağıtım cetvellerini tek tıkla üreten profesyonel bir CBS ekosistemidir.',
     metrics: [
       { label: 'Konu', value: 'İmar uygulaması' },
@@ -153,8 +151,8 @@ export const PRODUCTS: Product[] = [
     category: 'saas',
     categoryLabel: 'Yönetim Portalları',
     badge: 'Multi-Tenant Mimari',
-    shortDesc: 'Yüzlerce bağımsız ofis ve acente için tek altyapıdan yönetilen; ilan portalları, CRM, müşteri talep eşleme ve otomatik muhasebe platformu.',
-    longDesc: 'Panelde; Express 4 API + Next.js App Router ve React Native mobil altyapısıyla çalışan devasa bir multi-tenant kurumsal platformdur. Soket tabanlı gerçek zamanlı mesajlaşma, MariaDB/Sequelize veri mimarisi ve iisnode uyumlu yüksek performanslı motor barındırır.',
+    shortDesc: 'Birbirinden bağımsız ofis ve acentelerin tek altyapıdan yönetildiği; ilan portalları, CRM, müşteri talep eşleme ve muhasebe platformu.',
+    longDesc: 'Panelde; Express 4 API, Next.js App Router ve React Native mobil altyapısıyla çalışan çok kiracılı (multi-tenant) bir kurumsal platformdur. Soket tabanlı gerçek zamanlı mesajlaşma, MariaDB/Sequelize veri mimarisi ve IIS (iisnode) üzerinde çalışan sunucu katmanı içerir.',
     metrics: [
       { label: 'Kullanıcı', value: 'Emlak ofisleri' },
       { label: 'Yapı', value: 'Çok kiracılı' },
@@ -203,22 +201,22 @@ export const PRODUCTS: Product[] = [
   {
     id: 'flamantyou-kozmetik',
     name: 'Flamantyou Kozmetik & Beauty',
-    tagline: 'AI Destekli Cilt Analizi, B2B Bayi & Influencer E-Ticaret',
+    tagline: 'Cilt Analizi ve Yapay Zekâ Danışmanı, B2B Bayi & Influencer E-Ticaret',
     category: 'ecommerce',
     categoryLabel: 'E-Ticaret & AI',
-    badge: 'AI Cilt Analizi',
-    shortDesc: 'Kullanıcının yüzünü analiz edip kişiselleştirilmiş ürün reçetesi çıkaran yapay zeka aracı, bayi iskonto matrisi ve influencer affiliate ağı barındıran lüks e-ticaret sistemi.',
-    longDesc: 'Flamantyou projesi; Prisma ORM, Next.js ve mobil uygulamaları kapsayan lüks kozmetik markaları için geliştirilmiş uçtan uca bir dijital satış motorudur. Cilt günlüğü takibi, çoklu para birimi ve otomatik kargo entegrasyonu sunar.',
+    badge: 'Cilt Analizi & AI Danışman',
+    shortDesc: 'Yüklenen fotoğraf ve kısa anketle cilde uygun ürünleri öneren cilt analizi aracı, yapay zekâ danışman sohbeti, bayi iskonto matrisi ve influencer affiliate ağı barındıran kozmetik e-ticaret sistemi.',
+    longDesc: 'Flamantyou projesi; Next.js, Express, Prisma ORM ve mobil uygulamayı kapsayan, bir kozmetik markası için geliştirilmiş uçtan uca bir e-ticaret sistemidir. Cilt günlüğü takibi, bayi fiyatlandırması ve kargo entegrasyonu sunar.',
     metrics: [
       { label: 'Tür', value: 'E-ticaret' },
-      { label: 'Özellik', value: 'AI cilt analizi' },
+      { label: 'Özellik', value: 'Cilt analizi & AI danışman' },
       { label: 'Kanal', value: 'Bayi & influencer' }
     ],
     features: [
-      'Kamera ile Anlık AI Cilt Analizi ve Kişiselleştirilmiş Bakım Reçetesi',
+      'Fotoğraf Yükleme ve Kısa Anketle Cilt Analizi, Kişiye Uygun Ürün Önerisi ve Yapay Zekâ Danışman Sohbeti',
       'Influencer Özel Link & Komisyon Takip Sistemi (Affiliate)',
       'B2B Kurumsal Bayi İskonto & Taksitli Sanal POS Portalı',
-      'Yurtiçi & MNG Kargo Otomatik Barkod ve Çift Yönlü SMS Bildirimi'
+      'Yurtiçi Kargo Entegrasyonu, Kargo Takip Bağlantısı ve SMS Bildirimi'
     ],
     techStack: ['Next.js', 'Express', 'Prisma ORM', 'MySQL', 'Tailwind'],
     accentColor: '#EC4899',
@@ -230,24 +228,24 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bodrum-luxury',
     name: 'Dolphin & ARM Bodrum Luxury',
-    tagline: 'Bodrum Lüks Villa Kiralama, VIP Transfer & Concierge Rezervasyon',
+    tagline: 'Bodrum Villa ve Yat Kiralama, Transfer Rezervasyon Sitesi',
     category: 'tourism',
     categoryLabel: 'Turizm & Rezervasyon',
-    badge: 'Lüks Segment',
-    shortDesc: 'Bodrum, Mandarin Oriental ve çevre koylarda ultra lüks villa kiralama, özel yat kiralama ve VIP transfer süreçlerini yöneten çok dilli rezervasyon motoru.',
-    longDesc: 'Bodrum’un en seçkin turizm ve gayrimenkul operasyonları için geliştirilen bu sistem; anlık takvim müsaitliği, döviz bazlı online kaparo ödemesi, rota optimizasyonlu VIP araç takip modülü ve çok dilli (EN, RU, AR, TR) lüks arayüz sunar.',
+    badge: 'Çok Dilli Rezervasyon',
+    shortDesc: 'Bodrum’da villa kiralama, yat kiralama ve transfer taleplerini tek yerde toplayan çok dilli rezervasyon sitesi.',
+    longDesc: 'Bodrum’daki villa kiralama, yat kiralama ve transfer hizmetleri için geliştirilen çok dilli rezervasyon sitesidir.',
     metrics: [
       { label: 'Tür', value: 'Villa & yat kiralama' },
-      { label: 'Hizmet', value: 'VIP transfer' },
+      { label: 'Hizmet', value: 'Transfer' },
       { label: 'Bölge', value: 'Bodrum' }
     ],
     features: [
-      'Interaktif Bodrum & Kıyı Şeridi Haritası ile Villa/Yat Seçimi',
-      'Gerçek Zamanlı Rezervasyon Takvimi & Çoklu Para Birimi (EUR/USD/GBP/TRY)',
-      'VIP Özel Şoförlü Transfer ve Lüks Tekne Turu Online Paketleyici',
-      'Mandarin Oriental & Bodrum Marina Doğrudan Concierge Entegrasyonu'
+      'Villa Kiralama',
+      'Yat Kiralama',
+      'Transfer Rezervasyon Talebi',
+      'Çok Dilli Arayüz'
     ],
-    techStack: ['Next.js', 'Leaflet Maps', 'Stripe Global', 'Tailwind', 'Cloudflare'],
+    techStack: ['Çok dilli web sitesi'],
     accentColor: '#0284C7',
     previewType: 'tourism',
     liveUrl: 'https://www.dolphinbodrum.com',
@@ -260,12 +258,12 @@ export const PRODUCTS: Product[] = [
     tagline: 'Yat Kiralama, Gulet ve Tekne Turu Pazaryeri',
     category: 'tourism',
     categoryLabel: 'Turizm & Pazaryeri',
-    badge: '5 Dilde Rezervasyon',
+    badge: '6 Dilde Rezervasyon',
     shortDesc: 'Bodrum, Göcek, Fethiye ve Marmaris’te saatlik, günlük ve haftalık yat kiralama, gulet ile mavi tur ve günlük tekne turlarını tek yerde toplayan tekne kiralama platformu.',
     longDesc: 'DMyacht; tekne firmalarının ilanlarını yayınladığı, misafirlerin müsaitliğe bakıp çevrim içi rezervasyon yaptığı bir pazaryeridir. Misafir rotasını ve bütçesini yazar, bölgedeki firmalar teklif gönderir. Harita üzerinden arama, denizde hava durumu (rüzgâr, yağmur, dalga), firma yönetim paneli ve Türkçe, İngilizce, Almanca, Rusça, Arapça arayüz içerir.',
     metrics: [
       { label: 'Tür', value: 'Tekne kiralama pazaryeri' },
-      { label: 'Diller', value: 'TR / EN / DE / RU / AR' },
+      { label: 'Diller', value: 'TR / EN / DE / RU / AR / FR' },
       { label: 'Bölge', value: 'Ege & Akdeniz' }
     ],
     features: [
@@ -349,9 +347,9 @@ export const TECH_STACK_ITEMS = [
   { name: 'Next.js 16 & 15', desc: 'App Router & Turbopack', category: 'Frontend' },
   { name: 'React 19', desc: 'Modern Bileşen Mimarisi', category: 'Frontend' },
   { name: 'Three.js 3D', desc: '3D Harita & Gabari Modelleme', category: 'CAD' },
-  { name: 'Python UYAP Bot', desc: 'Otonom Robot & OCR', category: 'Robotics' },
+  { name: 'Node.js UYAP Robotu', desc: 'Playwright Robot & OCR', category: 'Robotics' },
   { name: 'Node.js & Express 4', desc: 'Yüksek Hızlı API Katmanı', category: 'Backend' },
-  { name: 'PostgreSQL & MariaDB', desc: 'İlişkisel Veri Güvenliği', category: 'Database' },
+  { name: 'MySQL & MariaDB', desc: 'İlişkisel Veri Güvenliği', category: 'Database' },
   { name: 'Leaflet CBS', desc: 'Harita & Parsel Sorgulama', category: 'GIS' },
   { name: 'React Native / Expo', desc: 'iOS & Android Native Mobil', category: 'Mobile' },
 ];

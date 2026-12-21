@@ -3,19 +3,19 @@ import type { Locale } from '@/i18n/config';
 const tr = {
   eyebrow: 'Mühendisler İçin Kod Radarı',
   titleA: 'Temiz, tip güvenli ve',
-  titleB: 'üretimde çalışan kaynak kodlar.',
-  lead: 'Sadece tasarım değil, arka planda en güncel yazılım standartlarına sadık kalan modüler ve test edilmiş bir mühendislik mimarisi sunuyoruz.',
+  titleB: 'okunabilir örnek kod kesitleri.',
+  lead: 'Aşağıdakiler, ürünlerimizde kullandığımız yaklaşımı gösteren sadeleştirilmiş örnek kod kesitleridir; canlı sistemlerin kaynak kodu değildir.',
   // SNIPPETS dizisiyle aynı sırada
   snippetTitles: [
-    'Next.js 16 Edge Cache',
-    'Python UYAP Robot Worker',
+    'Next.js 16 Route Handler',
+    'Node.js UYAP Robot Worker',
     'Three.js 3D Harita Stüdyosu',
     'Multi-Tenant Socket Gateway',
   ],
   copy: 'Kodu Kopyala',
   copied: 'Kopyalandı',
   language: 'Dil: {lang}',
-  footerNote: 'Zero-Downtime Deployment Ready',
+  footerNote: 'Sadeleştirilmiş örnek kod',
 };
 
 export type Messages = typeof tr;
@@ -23,69 +23,69 @@ export type Messages = typeof tr;
 const en: Messages = {
   eyebrow: 'Code Radar for Engineers',
   titleA: 'Clean, type-safe source code',
-  titleB: 'that runs in production.',
-  lead: 'It is not only about design: behind the scenes we deliver a modular, tested engineering architecture that stays true to the latest software standards.',
+  titleB: 'in simplified examples.',
+  lead: 'The snippets below are simplified examples that illustrate the approach we use in our products; they are not the source code of the live systems.',
   snippetTitles: [
-    'Next.js 16 Edge Cache',
-    'Python UYAP Robot Worker',
+    'Next.js 16 Route Handler',
+    'Node.js UYAP Robot Worker',
     'Three.js 3D Map Studio',
     'Multi-Tenant Socket Gateway',
   ],
   copy: 'Copy code',
   copied: 'Copied',
   language: 'Language: {lang}',
-  footerNote: 'Zero-Downtime Deployment Ready',
+  footerNote: 'Simplified sample code',
 };
 
 const de: Messages = {
   eyebrow: 'Code-Radar für Entwickler',
   titleA: 'Sauberer, typsicherer Quellcode,',
-  titleB: 'der in Produktion läuft.',
-  lead: 'Es geht nicht nur um Design: Im Hintergrund liefern wir eine modulare, getestete Engineering-Architektur, die den aktuellsten Softwarestandards treu bleibt.',
+  titleB: 'gezeigt an vereinfachten Beispielen.',
+  lead: 'Die folgenden Ausschnitte sind vereinfachte Beispiele, die den Ansatz in unseren Produkten veranschaulichen; sie sind nicht der Quellcode der Live-Systeme.',
   snippetTitles: [
-    'Next.js 16 Edge Cache',
-    'Python UYAP Robot Worker',
+    'Next.js 16 Route Handler',
+    'Node.js UYAP Robot Worker',
     'Three.js 3D-Kartenstudio',
     'Multi-Tenant Socket Gateway',
   ],
   copy: 'Code kopieren',
   copied: 'Kopiert',
   language: 'Sprache: {lang}',
-  footerNote: 'Bereit für Zero-Downtime-Deployment',
+  footerNote: 'Vereinfachter Beispielcode',
 };
 
 const ru: Messages = {
   eyebrow: 'Код-радар для инженеров',
   titleA: 'Чистый, типобезопасный исходный код,',
-  titleB: 'который работает в продакшене.',
-  lead: 'Мы предлагаем не только дизайн: за ним стоит модульная, протестированная инженерная архитектура, соответствующая самым актуальным стандартам разработки.',
+  titleB: 'показанный на упрощённых примерах.',
+  lead: 'Ниже приведены упрощённые примеры, которые иллюстрируют подход, применяемый в наших продуктах; это не исходный код работающих систем.',
   snippetTitles: [
-    'Next.js 16 Edge Cache',
-    'Python UYAP Robot Worker',
+    'Next.js 16 Route Handler',
+    'Node.js UYAP Robot Worker',
     '3D-студия карт на Three.js',
     'Multi-Tenant Socket Gateway',
   ],
   copy: 'Скопировать код',
   copied: 'Скопировано',
   language: 'Язык: {lang}',
-  footerNote: 'Готово к развёртыванию без простоев',
+  footerNote: 'Упрощённый пример кода',
 };
 
 const ar: Messages = {
   eyebrow: 'رادار الشيفرة للمهندسين',
   titleA: 'شيفرة مصدرية نظيفة وآمنة الأنواع',
-  titleB: 'تعمل في بيئة الإنتاج.',
-  lead: 'لا نقدّم التصميم فحسب، بل نقدّم في الخلفية بنية هندسية معيارية ومختبَرة تلتزم بأحدث معايير تطوير البرمجيات.',
+  titleB: 'في أمثلة مبسّطة.',
+  lead: 'المقاطع أدناه أمثلة مبسّطة توضّح النهج الذي نتبعه في منتجاتنا، وليست الشيفرة المصدرية للأنظمة العاملة.',
   snippetTitles: [
-    'Next.js 16 Edge Cache',
-    'Python UYAP Robot Worker',
+    'Next.js 16 Route Handler',
+    'Node.js UYAP Robot Worker',
     'استوديو الخرائط ثلاثي الأبعاد بـ Three.js',
     'Multi-Tenant Socket Gateway',
   ],
   copy: 'نسخ الشيفرة',
   copied: 'تم النسخ',
   language: 'اللغة: {lang}',
-  footerNote: 'جاهز للنشر دون توقف',
+  footerNote: 'مثال مبسّط للشيفرة',
 };
 
 export const codeRadar: Record<Locale, Messages> = { tr, en, de, ru, ar };

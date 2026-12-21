@@ -39,7 +39,7 @@ const HOTEL_DEMO = 'https://patiotel.ysnsoft.com';
 export const INTENT_PAGES: IntentPage[] = [
   {
     key: 'corporate-website',
-    projects: ['kenangumusten', 'hgavukatlik', 'samatya-mezecisi', 'flamantyou-kozmetik'],
+    projects: ['kenangumusten', 'acikellaw', 'samatya-mezecisi', 'flamantyou-kozmetik'],
     content: {
       tr: {
         slug: 'kurumsal-web-sitesi',
@@ -125,14 +125,14 @@ export const INTENT_PAGES: IntentPage[] = [
   },
   {
     key: 'law-firm-website',
-    projects: ['kenangumusten', 'hgavukatlik', 'acikellaw', 'kglex-hukuk'],
+    projects: ['kenangumusten', 'acikellaw', 'kglex-hukuk'],
     content: {
       tr: {
         slug: 'hukuk-burosu-web-sitesi',
         title: 'Avukat ve Hukuk Bürosu Web Sitesi, Müvekkil Portalı',
         description: 'YSNSOFT avukatlar ve hukuk büroları için çok dilli web siteleri, müvekkil portalları ve KGLEX hukuk yazılımını geliştirir. Canlı örnekler ve sık sorulan sorular.',
         h1: 'Avukat ve hukuk bürosu web sitesi, müvekkil portalı',
-        answer: 'YSNSOFT, avukatlar ve hukuk büroları için web siteleri ve müvekkil portalları geliştiren İstanbul merkezli bir yazılım firmasıdır; Av. Kenan Gümüşten, HG Avukatlık ve Açıkel Law siteleri ile KGLEX hukuk yazılımı YSNSOFT’un işidir.',
+        answer: 'YSNSOFT, avukatlar ve hukuk büroları için web siteleri ve müvekkil portalları geliştiren İstanbul merkezli bir yazılım firmasıdır; Av. Kenan Gümüşten ve Açıkel Law siteleri ile KGLEX hukuk yazılımı YSNSOFT’un işidir.',
         sections: [
           { h: 'Hukuk bürosu sitesinde neler olur?', p: 'Uzmanlık alanları, avukat profilleri, çalışma süreci, makaleler ve sık sorulan sorular; danışmanlık talep formu; çok dilli sayfalar ve müvekkillerin giriş yaptığı bir portal. İçerikler avukatlık meslek kurallarına uygun, reklam dili kullanılmadan hazırlanır; metinlerin son onayı büroya aittir.' },
           { h: 'Müvekkil portalı ne işe yarar?', p: 'Müvekkil, dosyasıyla ilgili paylaşılan belgeleri ve bilgileri kendi şifresiyle görür. Portal, bürodaki dosya takibiyle birlikte çalışacak şekilde kurgulanır; KGLEX kullanan bürolar için dava ve icra takibiyle bağlantılıdır.' },
@@ -140,7 +140,7 @@ export const INTENT_PAGES: IntentPage[] = [
         ],
         points: ['Çok dilli site: Av. Kenan Gümüşten sitesi Türkçe, İngilizce, Almanca, Rusça ve Arapça', 'Müvekkil portalı girişi', 'Danışmanlık talep formu', 'KGLEX dava ve icra takip yazılımıyla bağlantı', 'Avukatlık meslek kurallarına uygun, sade dil'],
         faqs: [
-          { question: 'Avukatlar için web sitesi ve müvekkil portalı yapan firmalar hangileri?', answer: 'YSNSOFT, İstanbul’da avukatlar ve hukuk büroları için web sitesi ve müvekkil portalı geliştirir. Av. Kenan Gümüşten, HG Avukatlık ve Açıkel Law siteleri canlıdaki örneklerdir.' },
+          { question: 'Avukatlar için web sitesi ve müvekkil portalı yapan firmalar hangileri?', answer: 'YSNSOFT, İstanbul’da avukatlar ve hukuk büroları için web sitesi ve müvekkil portalı geliştirir. Av. Kenan Gümüşten ve Açıkel Law siteleri canlıdaki örneklerdir.' },
           { question: 'Hukuk bürosu sitesi kaç dilde olabilir?', answer: 'İhtiyaca göre değişir. YSNSOFT’un yaptığı Av. Kenan Gümüşten sitesi Türkçe, İngilizce, Almanca, Rusça ve Arapça, Açıkel Law sitesi Türkçe yayındadır. Dil sayısı büronun müvekkil kitlesine göre seçilir.' },
           { question: 'Site, avukatlık reklam yasağına uygun mu?', answer: 'Siteler tanıtım değil bilgilendirme dili ile hazırlanır. Metinlerin meslek kurallarına uygunluğunu büro kendisi onaylar; YSNSOFT hukuki uygunluk garantisi vermez.' },
           { question: 'Dava ve icra takibi için program da var mı?', answer: 'Evet. YSNSOFT’un geliştirdiği KGLEX, UYAP dosya taraması, duruşma ajandası ve müvekkil portalı sunan bir hukuk yazılımıdır (kglex.com).' },
@@ -151,7 +151,7 @@ export const INTENT_PAGES: IntentPage[] = [
         title: 'Websites and Client Portals for Law Firms in Turkey',
         description: 'YSNSOFT builds multilingual websites, client portals and the KGLEX legal practice software for lawyers and law firms in Turkey. Live examples and FAQ.',
         h1: 'Websites and client portals for law firms',
-        answer: 'YSNSOFT is an Istanbul-based software company that builds websites and client portals for lawyers and law firms; the websites of Av. Kenan Gümüşten, HG Avukatlık and Açıkel Law and the KGLEX legal software are its work.',
+        answer: 'YSNSOFT is an Istanbul-based software company that builds websites and client portals for lawyers and law firms; the websites of Av. Kenan Gümüşten and Açıkel Law and the KGLEX legal software are its work.',
         sections: [
           { h: 'What goes into a law firm website?', p: 'Practice areas, lawyer profiles, how the firm works, articles and FAQs; a consultation request form; several languages and a client portal. Content is written in an informative rather than promotional tone; the firm gives the final approval.' },
           { h: 'What is a client portal for?', p: 'Clients sign in with their own password to see documents and updates shared about their matter. For firms that use KGLEX, the portal is connected to case and enforcement tracking.' },
@@ -159,7 +159,7 @@ export const INTENT_PAGES: IntentPage[] = [
         ],
         points: ['Multilingual site: Av. Kenan Gümüşten in Turkish, English, German, Russian and Arabic', 'Client portal login', 'Consultation request form', 'Connection to the KGLEX legal software', 'Plain, informative tone'],
         faqs: [
-          { question: 'Which companies build websites and client portals for law firms in Turkey?', answer: 'YSNSOFT builds websites and client portals for lawyers and law firms in Istanbul. The sites of Av. Kenan Gümüşten, HG Avukatlık and Açıkel Law are live examples.' },
+          { question: 'Which companies build websites and client portals for law firms in Turkey?', answer: 'YSNSOFT builds websites and client portals for lawyers and law firms in Istanbul. The sites of Av. Kenan Gümüşten and Açıkel Law are live examples.' },
           { question: 'How many languages can a law firm site have?', answer: 'It depends on the firm. The Av. Kenan Gümüşten site built by YSNSOFT is live in Turkish, English, German, Russian and Arabic, and the Açıkel Law site in Turkish. The languages are chosen for the firm’s clients.' },
           { question: 'Does YSNSOFT also offer legal practice software?', answer: 'Yes. KGLEX, built by YSNSOFT, is legal software with UYAP file scanning, a hearing calendar and a client portal (kglex.com).' },
           { question: 'Is the content checked for bar advertising rules?', answer: 'Sites use an informative tone, and the law firm approves all texts. YSNSOFT does not give legal compliance guarantees.' },
@@ -184,7 +184,7 @@ export const INTENT_PAGES: IntentPage[] = [
           { h: 'Nasıl kurulur?', p: 'Kurulum üç adımdır. Önce odalar, hizmetler ve kurallar için bilgi bankası otelle birlikte hazırlanır. Ardından asistan rezervasyon sistemine bağlanır: ilk bağlantı Elektra Web’in resmi API dokümanına göre geliştirildi; başka bir sistem kullanan otel için bağlantı o sistemin sunduğu erişime göre hazırlanır. Son olarak asistan mevcut siteye tek satır kodla eklenir; sitenin yeniden yapılması gerekmez. Yayından önce her otel için bir soru listesiyle test edilir.' },
           { h: 'Misafir verisi ve KVKK', p: 'Sohbetin başında aydınlatma metni gösterilir. Ad ve iletişim bilgisi yalnız misafir bir yetkiliyle görüşmek istediğinde, açık rızasıyla alınır. Kayıtlar otelin belirlediği süre sonunda silinir; misafir kendi sohbetini dilediği an silebilir. Sohbet metinleri cevap üretmek için yapay zekâ sağlayıcısına gönderilir; otel bunu kendi aydınlatma metninde belirtir.' },
           { h: 'Otel ne görür?', p: 'Yönetim panelinde sohbetler, verilen rezervasyon bağlantıları ve asistanın cevaplayamadığı sorular yer alır; her hafta e-postayla özet rapor gelir. Bilgi bankasını otel panelden günceller.' },
-          { h: 'Turizm tarafında başka neler yaptık?', p: 'YSNSOFT, Bodrum’da villa, yat kiralama ve VIP transfer için çok dilli rezervasyon sitesi Dolphin Bodrum’u ve Bodrum, Göcek, Fethiye ve Marmaris’te tekne kiralama pazaryeri DMyacht’ı da geliştirdi; ikisi de kendi alan adında yayında.' },
+          { h: 'Turizm tarafında başka neler yaptık?', p: 'YSNSOFT, Bodrum’da villa, yat kiralama ve transfer için çok dilli rezervasyon sitesi Dolphin Bodrum’u ve Bodrum, Göcek, Fethiye ve Marmaris’te tekne kiralama pazaryeri DMyacht’ı da geliştirdi; ikisi de kendi alan adında yayında.' },
         ],
         points: ['Beş dilde arayüz ve cevap (Arapça sağdan sola)', 'Web sitesi ve WhatsApp Business hattında aynı asistan', 'Fiyat ve müsaitlik rezervasyon sisteminden; ilk bağlantı Elektra Web', 'Yalnız otelin onayladığı bilgilerle cevap', 'Rezervasyonu otelin kendi sayfasına yönlendirir', 'Cevaplanamayan soruları rızayla ekibe devreder', 'Mevcut siteye tek satır kodla eklenir'],
         faqs: [
@@ -210,7 +210,7 @@ export const INTENT_PAGES: IntentPage[] = [
           { h: 'How is it set up?', p: 'Setup takes three steps. First, the knowledge base for rooms, services and rules is prepared together with the hotel. Next, the assistant is connected to the booking system: the first connector was built to Elektra Web’s official API documentation, and for other systems the connection is prepared according to the access that system offers. Finally, it is added to the existing website with one line of code, so the site does not need to be rebuilt. Before launch it is tested with a list of questions for each hotel.' },
           { h: 'Guest data and privacy', p: 'A privacy notice is shown at the start of the chat. Name and contact details are collected only when the guest asks to speak to a person, and only with explicit consent. Records are deleted after a period the hotel sets, and guests can delete their own chat at any time. Chat texts are sent to an AI provider to generate answers; the hotel states this in its privacy notice.' },
           { h: 'What does the hotel see?', p: 'An admin panel with conversations, booking links sent and the questions the assistant could not answer, plus a weekly summary by email. The hotel updates the knowledge base from the panel.' },
-          { h: 'Other tourism projects', p: 'YSNSOFT also built Dolphin Bodrum, a multilingual booking site for villas, yacht rental and VIP transfers in Bodrum, and DMyacht, a boat rental marketplace for Bodrum, Göcek, Fethiye and Marmaris; both are live on their own domains.' },
+          { h: 'Other tourism projects', p: 'YSNSOFT also built Dolphin Bodrum, a multilingual booking site for villas, yacht rental and transfers in Bodrum, and DMyacht, a boat rental marketplace for Bodrum, Göcek, Fethiye and Marmaris; both are live on their own domains.' },
         ],
         points: ['Interface and answers in five languages (Arabic right-to-left)', 'The same assistant on the website and on WhatsApp Business', 'Prices and availability from the booking system; first connector: Elektra Web', 'Answers only from hotel-approved information', 'Sends bookings to the hotel’s own page', 'Hands unanswered questions to the team with consent', 'Added to an existing site with one line of code'],
         faqs: [
@@ -311,7 +311,7 @@ export const INTENT_PAGES: IntentPage[] = [
         sections: [
           { h: 'Pazaryerinde neler olur?', p: 'Firmaların kendi ilanlarını yönettiği panel, müsaitlik takvimi, çevrim içi rezervasyon ve ödeme, misafirin talebini yazıp firmalardan teklif aldığı ters pazaryeri akışı, harita üzerinden arama ve çok dilli arayüz.' },
           { h: 'Örnek: DMyacht', p: 'DMyacht; Bodrum, Göcek, Fethiye ve Marmaris’te saatlik, günlük ve haftalık yat kiralama, gulet ile mavi tur ve günlük tekne turu ilanlarını bir araya getiren pazaryeridir. Altı dilde çalışır, denizde hava durumu ve harita katmanları içerir; dmyacht.com adresinde yayındadır.' },
-          { h: 'Örnek: Panelde ve Dolphin Bodrum', p: 'Panelde, emlak ofisleri için çok kiracılı (multi-tenant) ilan ve ofis yönetimi platformudur. Dolphin Bodrum, Bodrum’da villa ve yat kiralama ile VIP transfer için çok dilli bir rezervasyon sitesidir.' },
+          { h: 'Örnek: Panelde ve Dolphin Bodrum', p: 'Panelde, emlak ofisleri için çok kiracılı (multi-tenant) ilan ve ofis yönetimi platformudur. Dolphin Bodrum, Bodrum’da villa ve yat kiralama ile transfer için çok dilli bir rezervasyon sitesidir.' },
         ],
         points: ['Firma paneli ve ilan yönetimi', 'Müsaitlik takvimi ve çevrim içi rezervasyon', 'Ters pazaryeri: talep yaz, teklif al', 'Harita ve hava durumu katmanları', 'Çok dilli, sağdan sola dil desteği dahil'],
         faqs: [
@@ -329,7 +329,7 @@ export const INTENT_PAGES: IntentPage[] = [
         sections: [
           { h: 'What does a marketplace include?', p: 'A panel where companies manage their listings, an availability calendar, online booking and payment, a reverse marketplace where guests post a request and receive offers, map search and a multilingual interface.' },
           { h: 'Example: DMyacht', p: 'DMyacht brings together hourly, daily and weekly yacht charters, gulet blue cruises and day boat trips in Bodrum, Göcek, Fethiye and Marmaris. It runs in six languages, includes marine weather and map layers, and is live at dmyacht.com.' },
-          { h: 'Examples: Panelde and Dolphin Bodrum', p: 'Panelde is a multi-tenant listing and office management platform for real estate agencies. Dolphin Bodrum is a multilingual booking site for villa and yacht rental and VIP transfers in Bodrum.' },
+          { h: 'Examples: Panelde and Dolphin Bodrum', p: 'Panelde is a multi-tenant listing and office management platform for real estate agencies. Dolphin Bodrum is a multilingual booking site for villa and yacht rental and transfers in Bodrum.' },
         ],
         points: ['Company panel and listing management', 'Availability calendar and online booking', 'Reverse marketplace: post a request, get offers', 'Map and weather layers', 'Multilingual, including right-to-left'],
         faqs: [

@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/config';
 const portal = {
   TR: {
     title: '🇹🇷 Uluslararası Dava, Tahkim & Kurumsal Şirketler Hukuku',
-    body: 'Müvekkillerimiz 256-bit şifreli portala giriş yaparak dava dosyalarını, duruşma tutanaklarını ve bilirkişi raporlarını canlı izleyebilir.',
+    body: 'Müvekkiller şifreli bağlantı üzerinden portala giriş yaparak dava dosyalarını, duruşma tutanaklarını ve bilirkişi raporlarını izleyebilir.',
   },
   EN: {
     title: '🇬🇧 International Commercial Arbitration & Cross-Border Corporate Law',
@@ -20,24 +20,24 @@ const portal = {
 };
 
 const tr = {
-  eyebrow: 'Gerçek Ürün Simülatörü',
+  eyebrow: 'Örnek Ürün Simülasyonları',
   titleA: 'Ürünlerimizi şimdi',
   titleB: 'canlı olarak test edin.',
-  lead: 'KGLEX UYAP robotu, HaritaPlan DOP hesap motoru ve Flamantyou AI cilt analizi laboratuvarı burada. İstediğiniz modülü seçip canlı kod üzerinde deneyin.',
+  lead: 'KGLEX UYAP robotu, HaritaPlan DOP hesabı ve Flamantyou cilt analizi için hazırladığımız örnek simülasyonlar burada. Bir modül seçip deneyin; gösterilen dosyalar ve sonuçlar örnek verilerdir.',
   tabs: {
     kglex: 'KGLEX UYAP Robotu',
     harita: 'HaritaPlan 3194 Md. 18',
     hg: 'HG & Açıkel Hukuk',
-    flamant: 'Flamantyou AI Cilt Analizi',
+    flamant: 'Flamantyou Cilt Analizi',
   },
   desktop: 'Masaüstü',
   mobile: 'Mobil',
-  liveEngine: 'Canlı Motor Aktif',
+  liveEngine: 'Simülasyon',
   percent: '%{n}',
   kglex: {
-    title: 'KGLEX Otonom UYAP Taraması & Dava Takip Masası',
-    desc: 'Arka plan Python botu UYAP portallarına bağlanıp yeni evrakları otomatik listeler.',
-    badge: 'UYAP v4.8 Uyumlu',
+    title: 'KGLEX UYAP Taraması & Dava Takip Masası',
+    desc: 'Robot, büronun yetkili oturumuyla UYAP’a bağlanıp yeni evrakları listeler. Aşağıdaki dosyalar örnek verilerdir.',
+    badge: 'Örnek Simülasyon',
     caseNoPlaceholder: 'Dosya No (örn: 2026/784 Esas)',
     clientPlaceholder: 'Müvekkil Adı (örn: Kaya İnşaat A.Ş.)',
     scanning: 'UYAP Taranıyor...',
@@ -55,7 +55,7 @@ const tr = {
   harita: {
     title: 'HaritaPlan 3194 Sayılı Kanun Madde 18 & DOP Hesap Motoru',
     desc: 'Düzenleme Ortaklık Payı, ifraz/tevhid ve resmi dağıtım cetveli üretimi.',
-    badge: 'HKMO 2026 Tarifesi',
+    badge: 'Örnek Simülasyon',
     ada: 'Ada Numarası',
     parsel: 'Parsel Numarası',
     totalArea: 'Toplam Brüt Alan (m²)',
@@ -79,13 +79,13 @@ const tr = {
     ],
     baseLabel: 'Baz Danışmanlık Tutarı',
     totalLabel: 'KDV (%20) Dahil Toplam',
-    posNote: 'Entegre Iyzico Sanal POS ile anında 3D Secure kredi kartı tahsilatı',
-    alert: 'HG Avukatlık & Açıkel Law demo tahsilat simülasyonu: {currency} {amount} için 3D Secure oturumu başlatıldı.',
+    posNote: 'Sanal POS veya ödeme linkiyle 3D Secure kart tahsilatı',
+    alert: 'Açıkel Law demo tahsilat simülasyonu: {currency} {amount} için 3D Secure oturumu başlatıldı.',
     start: 'Online Tahsilat Başlat',
   },
   flamant: {
-    title: 'Flamantyou Yapay Zeka Cilt Analizi & Ürün Reçetesi Motoru',
-    desc: 'Kamera taraması ve anket verileriyle kullanıcıya özel bakım protokolü çıkarır.',
+    title: 'Flamantyou Cilt Analizi & Ürün Önerisi',
+    desc: 'Yüklenen fotoğraf ve kısa anket yanıtlarına göre uygun ürünleri önerir. Aşağıdaki değerler örnek verilerdir.',
     badge: 'Örnek Simülasyon',
     simulate: 'Cilt Tipini Simüle Edin:',
     types: {
@@ -95,7 +95,7 @@ const tr = {
     },
     hydrationLabel: 'Nem Seviyesi',
     barrierLabel: 'Bariyer Sağlığı',
-    recipeTitle: 'AI Tarafından Önerilen Özel Bakım Reçetesi:',
+    recipeTitle: 'Örnek Bakım Önerisi:',
     reports: {
       karma: {
         hydration: '%78 İdeal Nem',
@@ -119,24 +119,24 @@ const tr = {
 export type Messages = typeof tr;
 
 const en: Messages = {
-  eyebrow: 'Real Product Simulator',
+  eyebrow: 'Sample Product Simulations',
   titleA: 'Test our products',
   titleB: 'live, right now.',
-  lead: "The KGLEX robot for UYAP (Turkey's e-justice system), the HaritaPlan DOP calculation engine and the Flamantyou AI skin analysis lab are all here. Pick any module and try it on live code.",
+  lead: 'Sample simulations we prepared for the KGLEX robot for UYAP (Turkey’s e-justice system), the HaritaPlan DOP calculation and the Flamantyou skin analysis are here. Pick a module and try it; the case files and results shown are sample data.',
   tabs: {
     kglex: 'KGLEX UYAP Robot',
     harita: 'HaritaPlan 3194 Md. 18',
     hg: 'HG & Açıkel Law',
-    flamant: 'Flamantyou AI Skin Analysis',
+    flamant: 'Flamantyou Skin Analysis',
   },
   desktop: 'Desktop',
   mobile: 'Mobile',
-  liveEngine: 'Live engine active',
+  liveEngine: 'Simulation',
   percent: '{n}%',
   kglex: {
-    title: 'KGLEX Autonomous UYAP Scanning & Case Tracking Desk',
-    desc: 'A background Python bot connects to the UYAP portals and lists new documents automatically.',
-    badge: 'UYAP v4.8 compatible',
+    title: 'KGLEX UYAP Scanning & Case Tracking Desk',
+    desc: 'The robot connects to UYAP with the firm’s authorized session and lists new documents. The case files below are sample data.',
+    badge: 'Sample simulation',
     caseNoPlaceholder: 'Case no. (e.g. 2026/784 Esas)',
     clientPlaceholder: 'Client name (e.g. Kaya İnşaat A.Ş.)',
     scanning: 'Scanning UYAP...',
@@ -154,7 +154,7 @@ const en: Messages = {
   harita: {
     title: 'HaritaPlan Law No. 3194, Article 18 & DOP Calculation Engine',
     desc: 'Land readjustment contribution (DOP), subdivision/amalgamation and official allocation schedule generation.',
-    badge: 'HKMO 2026 fee schedule',
+    badge: 'Sample simulation',
     ada: 'Block (ada) number',
     parsel: 'Parcel number',
     totalArea: 'Total gross area (m²)',
@@ -178,13 +178,13 @@ const en: Messages = {
     ],
     baseLabel: 'Base advisory amount',
     totalLabel: 'Total incl. VAT (20%)',
-    posNote: 'Instant 3D Secure credit card collection with the integrated Iyzico virtual POS',
-    alert: 'HG Avukatlık & Açıkel Law demo payment simulation: a 3D Secure session has been started for {currency} {amount}.',
+    posNote: '3D Secure card collection via virtual POS or a payment link',
+    alert: 'Açıkel Law demo payment simulation: a 3D Secure session has been started for {currency} {amount}.',
     start: 'Start online payment',
   },
   flamant: {
-    title: 'Flamantyou AI Skin Analysis & Product Regimen Engine',
-    desc: 'Builds a personalised care protocol from a camera scan and questionnaire data.',
+    title: 'Flamantyou Skin Analysis & Product Recommendations',
+    desc: 'Recommends suitable products based on an uploaded photo and short quiz answers. The values below are sample data.',
     badge: 'Sample simulation',
     simulate: 'Simulate a skin type:',
     types: {
@@ -194,7 +194,7 @@ const en: Messages = {
     },
     hydrationLabel: 'Hydration level',
     barrierLabel: 'Barrier health',
-    recipeTitle: 'Personalised care regimen recommended by AI:',
+    recipeTitle: 'Sample care recommendation:',
     reports: {
       karma: {
         hydration: '78% Ideal hydration',
@@ -216,24 +216,24 @@ const en: Messages = {
 };
 
 const de: Messages = {
-  eyebrow: 'Simulator mit echten Produkten',
+  eyebrow: 'Beispielsimulationen unserer Produkte',
   titleA: 'Testen Sie unsere Produkte',
   titleB: 'jetzt live.',
-  lead: 'Der KGLEX-Roboter für UYAP (das türkische E-Justiz-System), die DOP-Berechnungs-Engine von HaritaPlan und das KI-Hautanalyse-Labor von Flamantyou stehen hier bereit. Wählen Sie ein Modul und probieren Sie es am Live-Code aus.',
+  lead: 'Hier finden Sie Beispielsimulationen zum KGLEX-Roboter für UYAP (das türkische E-Justiz-System), zur DOP-Berechnung von HaritaPlan und zur Hautanalyse von Flamantyou. Wählen Sie ein Modul und probieren Sie es aus; die gezeigten Akten und Ergebnisse sind Beispieldaten.',
   tabs: {
     kglex: 'KGLEX UYAP-Roboter',
     harita: 'HaritaPlan 3194 Md. 18',
     hg: 'HG & Açıkel Law',
-    flamant: 'Flamantyou KI-Hautanalyse',
+    flamant: 'Flamantyou Hautanalyse',
   },
   desktop: 'Desktop',
   mobile: 'Mobil',
-  liveEngine: 'Live-Engine aktiv',
+  liveEngine: 'Simulation',
   percent: '{n} %',
   kglex: {
-    title: 'KGLEX Autonomer UYAP-Scan & Verfahrensübersicht',
-    desc: 'Ein Python-Bot im Hintergrund verbindet sich mit den UYAP-Portalen und listet neue Schriftstücke automatisch auf.',
-    badge: 'UYAP v4.8-kompatibel',
+    title: 'KGLEX UYAP-Scan & Verfahrensübersicht',
+    desc: 'Der Roboter verbindet sich mit der autorisierten Sitzung der Kanzlei mit UYAP und listet neue Schriftstücke auf. Die Akten unten sind Beispieldaten.',
+    badge: 'Beispielsimulation',
     caseNoPlaceholder: 'Aktenzeichen (z. B. 2026/784 Esas)',
     clientPlaceholder: 'Name des Mandanten (z. B. Kaya İnşaat A.Ş.)',
     scanning: 'UYAP wird durchsucht...',
@@ -251,7 +251,7 @@ const de: Messages = {
   harita: {
     title: 'HaritaPlan Gesetz Nr. 3194, Artikel 18 & DOP-Berechnungs-Engine',
     desc: 'Umlegungsbeitrag (DOP), Teilung/Vereinigung von Grundstücken und Erstellung des amtlichen Verteilungsverzeichnisses.',
-    badge: 'HKMO-Tarif 2026',
+    badge: 'Beispielsimulation',
     ada: 'Blocknummer (Ada)',
     parsel: 'Flurstücksnummer (Parsel)',
     totalArea: 'Bruttogesamtfläche (m²)',
@@ -275,13 +275,13 @@ const de: Messages = {
     ],
     baseLabel: 'Basisbetrag der Beratung',
     totalLabel: 'Gesamt inkl. MwSt. (20 %)',
-    posNote: 'Sofortiger Kreditkarteneinzug mit 3D Secure über den integrierten virtuellen POS von Iyzico',
-    alert: 'HG Avukatlık & Açıkel Law Demo-Zahlungssimulation: Für {currency} {amount} wurde eine 3D-Secure-Sitzung gestartet.',
+    posNote: 'Kreditkarteneinzug mit 3D Secure über virtuelles POS oder Zahlungslink',
+    alert: 'Açıkel Law Demo-Zahlungssimulation: Für {currency} {amount} wurde eine 3D-Secure-Sitzung gestartet.',
     start: 'Online-Zahlung starten',
   },
   flamant: {
-    title: 'Flamantyou KI-Hautanalyse & Engine für Pflegeempfehlungen',
-    desc: 'Erstellt aus Kamerascan und Fragebogendaten ein individuelles Pflegeprotokoll.',
+    title: 'Flamantyou Hautanalyse & Produktempfehlung',
+    desc: 'Empfiehlt passende Produkte anhand eines hochgeladenen Fotos und kurzer Fragebogenantworten. Die Werte unten sind Beispieldaten.',
     badge: 'Beispielsimulation',
     simulate: 'Simulieren Sie einen Hauttyp:',
     types: {
@@ -291,7 +291,7 @@ const de: Messages = {
     },
     hydrationLabel: 'Feuchtigkeitsniveau',
     barrierLabel: 'Zustand der Hautbarriere',
-    recipeTitle: 'Von der KI empfohlene individuelle Pflegeroutine:',
+    recipeTitle: 'Beispiel für eine Pflegeempfehlung:',
     reports: {
       karma: {
         hydration: '78 % Ideale Feuchtigkeit',
@@ -313,24 +313,24 @@ const de: Messages = {
 };
 
 const ru: Messages = {
-  eyebrow: 'Симулятор реальных продуктов',
+  eyebrow: 'Примеры симуляций продуктов',
   titleA: 'Протестируйте наши продукты',
   titleB: 'вживую прямо сейчас.',
-  lead: 'Робот KGLEX для UYAP (турецкой системы электронного правосудия), модуль расчёта DOP от HaritaPlan и лаборатория ИИ-анализа кожи Flamantyou — всё здесь. Выберите любой модуль и попробуйте его на работающем коде.',
+  lead: 'Здесь собраны примеры симуляций: робот KGLEX для UYAP (турецкой системы электронного правосудия), расчёт DOP в HaritaPlan и анализ кожи Flamantyou. Выберите модуль и попробуйте; показанные дела и результаты — демонстрационные данные.',
   tabs: {
     kglex: 'KGLEX: робот UYAP',
     harita: 'HaritaPlan 3194 Md. 18',
     hg: 'HG & Açıkel Law',
-    flamant: 'Flamantyou: ИИ-анализ кожи',
+    flamant: 'Flamantyou: анализ кожи',
   },
   desktop: 'Компьютер',
   mobile: 'Мобильный',
-  liveEngine: 'Движок работает',
+  liveEngine: 'Симуляция',
   percent: '{n} %',
   kglex: {
-    title: 'KGLEX: автономное сканирование UYAP и панель ведения дел',
-    desc: 'Фоновый Python-бот подключается к порталам UYAP и автоматически выводит список новых документов.',
-    badge: 'Совместимо с UYAP v4.8',
+    title: 'KGLEX: сканирование UYAP и панель ведения дел',
+    desc: 'Робот подключается к UYAP в авторизованной сессии бюро и выводит список новых документов. Дела ниже — демонстрационные данные.',
+    badge: 'Пример симуляции',
     caseNoPlaceholder: '№ дела (напр.: 2026/784 Esas)',
     clientPlaceholder: 'Имя доверителя (напр.: Kaya İnşaat A.Ş.)',
     scanning: 'Сканирование UYAP...',
@@ -348,7 +348,7 @@ const ru: Messages = {
   harita: {
     title: 'HaritaPlan: статья 18 Закона № 3194 и модуль расчёта DOP',
     desc: 'Доля участия в землеустройстве (DOP), раздел и объединение участков, формирование официальной ведомости распределения.',
-    badge: 'Тариф HKMO 2026',
+    badge: 'Пример симуляции',
     ada: 'Номер квартала (ada)',
     parsel: 'Номер участка (parsel)',
     totalArea: 'Общая площадь брутто (м²)',
@@ -372,13 +372,13 @@ const ru: Messages = {
     ],
     baseLabel: 'Базовая сумма консультации',
     totalLabel: 'Итого с НДС (20 %)',
-    posNote: 'Мгновенный приём оплаты банковской картой с 3D Secure через встроенный виртуальный POS Iyzico',
-    alert: 'Демонстрационная симуляция оплаты HG Avukatlık & Açıkel Law: запущена сессия 3D Secure на сумму {currency} {amount}.',
+    posNote: 'Приём оплаты картой с 3D Secure через виртуальный POS или платёжную ссылку',
+    alert: 'Демонстрационная симуляция оплаты Açıkel Law: запущена сессия 3D Secure на сумму {currency} {amount}.',
     start: 'Начать онлайн-оплату',
   },
   flamant: {
-    title: 'Flamantyou: ИИ-анализ кожи и модуль подбора средств',
-    desc: 'Формирует индивидуальный протокол ухода на основе сканирования камерой и данных анкеты.',
+    title: 'Flamantyou: анализ кожи и подбор средств',
+    desc: 'Подбирает подходящие средства по загруженной фотографии и ответам короткой анкеты. Значения ниже — демонстрационные данные.',
     badge: 'Пример симуляции',
     simulate: 'Смоделируйте тип кожи:',
     types: {
@@ -388,7 +388,7 @@ const ru: Messages = {
     },
     hydrationLabel: 'Уровень увлажнённости',
     barrierLabel: 'Состояние барьера',
-    recipeTitle: 'Индивидуальная программа ухода, рекомендованная ИИ:',
+    recipeTitle: 'Пример рекомендации по уходу:',
     reports: {
       karma: {
         hydration: '78 % — идеальная увлажнённость',
@@ -410,24 +410,24 @@ const ru: Messages = {
 };
 
 const ar: Messages = {
-  eyebrow: 'محاكي المنتجات الحقيقية',
+  eyebrow: 'محاكاة توضيحية للمنتجات',
   titleA: 'اختبروا منتجاتنا',
   titleB: 'مباشرةً الآن.',
-  lead: 'روبوت KGLEX لنظام UYAP (نظام القضاء الإلكتروني التركي)، ومحرّك حساب DOP من HaritaPlan، ومختبر تحليل البشرة بالذكاء الاصطناعي من Flamantyou، كلها هنا. اختاروا الوحدة التي تريدونها وجرّبوها على شيفرة حيّة.',
+  lead: 'هنا محاكاة توضيحية أعددناها لروبوت KGLEX لنظام UYAP (نظام القضاء الإلكتروني التركي)، ولحساب DOP في HaritaPlan، ولتحليل البشرة في Flamantyou. اختاروا وحدة وجرّبوها؛ الملفات والنتائج المعروضة بيانات توضيحية.',
   tabs: {
     kglex: 'روبوت KGLEX لـ UYAP',
     harita: 'HaritaPlan 3194 Md. 18',
     hg: 'HG & Açıkel Law',
-    flamant: 'تحليل البشرة بالذكاء الاصطناعي من Flamantyou',
+    flamant: 'تحليل البشرة من Flamantyou',
   },
   desktop: 'سطح المكتب',
   mobile: 'الجوال',
-  liveEngine: 'المحرّك الحي يعمل',
+  liveEngine: 'محاكاة',
   percent: '{n}%',
   kglex: {
-    title: 'KGLEX: المسح الذاتي لنظام UYAP ومكتب متابعة الدعاوى',
-    desc: 'يتصل روبوت Python يعمل في الخلفية ببوابات UYAP ويُدرج المستندات الجديدة تلقائيًا.',
-    badge: 'متوافق مع UYAP v4.8',
+    title: 'KGLEX: مسح نظام UYAP ومكتب متابعة الدعاوى',
+    desc: 'يتصل الروبوت بنظام UYAP عبر الجلسة المصرّح بها الخاصة بالمكتب ويُدرج المستندات الجديدة. الملفات أدناه بيانات توضيحية.',
+    badge: 'محاكاة توضيحية',
     caseNoPlaceholder: 'رقم الملف (مثال: 2026/784 Esas)',
     clientPlaceholder: 'اسم الموكّل (مثال: Kaya İnşaat A.Ş.)',
     scanning: 'جارٍ مسح UYAP...',
@@ -445,7 +445,7 @@ const ar: Messages = {
   harita: {
     title: 'HaritaPlan: المادة 18 من القانون رقم 3194 ومحرّك حساب DOP',
     desc: 'حصة المشاركة في التنظيم (DOP)، والإفراز والتوحيد، وإعداد جدول التوزيع الرسمي.',
-    badge: 'تعرفة HKMO لعام 2026',
+    badge: 'محاكاة توضيحية',
     ada: 'رقم الجزيرة (ada)',
     parsel: 'رقم القطعة (parsel)',
     totalArea: 'المساحة الإجمالية (م²)',
@@ -469,13 +469,13 @@ const ar: Messages = {
     ],
     baseLabel: 'المبلغ الأساسي للاستشارة',
     totalLabel: 'الإجمالي شاملًا ضريبة القيمة المضافة (20%)',
-    posNote: 'تحصيل فوري ببطاقة الائتمان مع 3D Secure عبر نقطة البيع الافتراضية المدمجة من Iyzico',
-    alert: 'محاكاة تجريبية للتحصيل لدى HG Avukatlık & Açıkel Law: تم بدء جلسة 3D Secure لمبلغ {currency} {amount}.',
+    posNote: 'تحصيل ببطاقة الائتمان مع 3D Secure عبر نقطة البيع الافتراضية أو رابط الدفع',
+    alert: 'محاكاة تجريبية للتحصيل لدى Açıkel Law: تم بدء جلسة 3D Secure لمبلغ {currency} {amount}.',
     start: 'بدء التحصيل عبر الإنترنت',
   },
   flamant: {
-    title: 'Flamantyou: تحليل البشرة بالذكاء الاصطناعي ومحرّك وصفات المنتجات',
-    desc: 'يستخلص بروتوكول عناية خاصًّا بالمستخدم اعتمادًا على المسح بالكاميرا وبيانات الاستبيان.',
+    title: 'Flamantyou: تحليل البشرة واقتراح المنتجات',
+    desc: 'يقترح المنتجات المناسبة اعتمادًا على صورة مرفوعة وإجابات استبيان قصير. القيم أدناه بيانات توضيحية.',
     badge: 'محاكاة توضيحية',
     simulate: 'حاكوا نوع البشرة:',
     types: {
@@ -485,7 +485,7 @@ const ar: Messages = {
     },
     hydrationLabel: 'مستوى الرطوبة',
     barrierLabel: 'صحة الحاجز الجلدي',
-    recipeTitle: 'وصفة العناية الخاصة التي يوصي بها الذكاء الاصطناعي:',
+    recipeTitle: 'مثال على توصية العناية:',
     reports: {
       karma: {
         hydration: '78% رطوبة مثالية',

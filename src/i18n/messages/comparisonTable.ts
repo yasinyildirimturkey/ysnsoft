@@ -12,7 +12,7 @@ const tr = {
     {
       feature: 'Hukuk & UYAP Entegrasyonu (KGLEX)',
       traditional: 'Manuel portal taraması, kaçan tebligatlar ve süreli duruşma riskleri',
-      ysnsoft: 'Otonom Python UYAP robotu ile 7/24 otomatik tarama ve anlık SMS',
+      ysnsoft: 'UYAP robotuyla otomatik evrak taraması ve büro ekibine bildirim',
     },
     {
       feature: 'Harita & İmar CAD Desteği (HaritaPlan)',
@@ -27,7 +27,7 @@ const tr = {
     {
       feature: 'E-Ticarette Yapay Zeka (Flamantyou)',
       traditional: 'Standart ürün listesi ve statik filtreler',
-      ysnsoft: 'Kamerayla AI cilt analizi ve kişiye özel bakım önerisi',
+      ysnsoft: 'Fotoğraf ve kısa anketle cilt analizi, yapay zekâ danışmanıyla ürün önerisi',
     },
     {
       feature: 'Açılış & İşlem Hızı',
@@ -37,7 +37,7 @@ const tr = {
     {
       feature: 'Sunucu ve Bakım Masrafları',
       traditional: 'Fahiş yıllık yenileme ücretleri ve şirket içi sunucu elektrik masrafı',
-      ysnsoft: 'Sıfır donanım masrafı; otomatik yedekli bulut ve kesintisiz arka plan güncellemeleri',
+      ysnsoft: 'Kendi sunucunuzu almanız gerekmez; barındırma, yedekleme ve güncellemeler sözleşme kapsamında yürütülür',
     },
   ],
 };
@@ -56,7 +56,7 @@ const en: Messages = {
     {
       feature: 'Legal & UYAP Integration (KGLEX)',
       traditional: 'Manual checks of the UYAP court portal, missed notifications and the risk of missing time-limited hearings',
-      ysnsoft: 'Autonomous Python UYAP robot with 24/7 automatic scanning and instant SMS alerts',
+      ysnsoft: 'Automatic document scanning with the UYAP robot and notifications for the firm’s team',
     },
     {
       feature: 'Surveying & Zoning CAD Support (HaritaPlan)',
@@ -71,7 +71,7 @@ const en: Messages = {
     {
       feature: 'AI in E-Commerce (Flamantyou)',
       traditional: 'Standard product listings and static filters',
-      ysnsoft: 'Camera-based AI skin analysis and personalised care recommendations',
+      ysnsoft: 'Skin analysis from a photo and a short quiz, with product advice from an AI advisor',
     },
     {
       feature: 'Load & Processing Speed',
@@ -81,7 +81,7 @@ const en: Messages = {
     {
       feature: 'Server & Maintenance Costs',
       traditional: 'Exorbitant annual renewal fees and the electricity cost of on-premise servers',
-      ysnsoft: 'Zero hardware costs; cloud with automatic backups and uninterrupted background updates',
+      ysnsoft: 'No need to buy your own server; hosting, backups and updates are handled within the scope of the contract',
     },
   ],
 };
@@ -98,7 +98,7 @@ const de: Messages = {
     {
       feature: 'Recht & UYAP-Integration (KGLEX)',
       traditional: 'Manuelles Durchsuchen des UYAP-Justizportals, verpasste Zustellungen und das Risiko versäumter fristgebundener Verhandlungen',
-      ysnsoft: 'Autonomer Python-UYAP-Roboter mit automatischer Abfrage rund um die Uhr und sofortiger SMS',
+      ysnsoft: 'Automatische Abfrage neuer Schriftstücke mit dem UYAP-Roboter und Benachrichtigung des Kanzleiteams',
     },
     {
       feature: 'Vermessungs- & Bauleitplanungs-CAD (HaritaPlan)',
@@ -113,7 +113,7 @@ const de: Messages = {
     {
       feature: 'Künstliche Intelligenz im E-Commerce (Flamantyou)',
       traditional: 'Standard-Produktliste und statische Filter',
-      ysnsoft: 'KI-Hautanalyse per Kamera und persönliche Pflegeempfehlung',
+      ysnsoft: 'Hautanalyse per Foto und kurzem Fragebogen, Produktempfehlung durch einen KI-Berater',
     },
     {
       feature: 'Lade- & Verarbeitungsgeschwindigkeit',
@@ -123,7 +123,7 @@ const de: Messages = {
     {
       feature: 'Server- und Wartungskosten',
       traditional: 'Überhöhte jährliche Verlängerungsgebühren und Stromkosten für firmeneigene Server',
-      ysnsoft: 'Keine Hardwarekosten; Cloud mit automatischen Backups und unterbrechungsfreien Hintergrund-Updates',
+      ysnsoft: 'Kein eigener Server nötig; Hosting, Backups und Updates erfolgen im vertraglich vereinbarten Umfang',
     },
   ],
 };
@@ -140,7 +140,7 @@ const ru: Messages = {
     {
       feature: 'Право и интеграция с UYAP (KGLEX)',
       traditional: 'Ручной просмотр судебного портала UYAP, пропущенные уведомления и риск пропустить заседания с жёсткими сроками',
-      ysnsoft: 'Автономный Python-робот UYAP: автоматическая проверка 24/7 и мгновенные SMS',
+      ysnsoft: 'Автоматическая проверка документов роботом UYAP и уведомления для сотрудников бюро',
     },
     {
       feature: 'CAD для геодезии и градостроительства (HaritaPlan)',
@@ -155,7 +155,7 @@ const ru: Messages = {
     {
       feature: 'Искусственный интеллект в e-commerce (Flamantyou)',
       traditional: 'Стандартный список товаров и статичные фильтры',
-      ysnsoft: 'ИИ-анализ кожи через камеру и персональные рекомендации по уходу',
+      ysnsoft: 'Анализ кожи по фотографии и короткой анкете, подбор средств с ИИ-консультантом',
     },
     {
       feature: 'Скорость загрузки и обработки',
@@ -165,7 +165,7 @@ const ru: Messages = {
     {
       feature: 'Расходы на серверы и обслуживание',
       traditional: 'Завышенные ежегодные платежи за продление и расходы на электричество для собственных серверов',
-      ysnsoft: 'Ноль расходов на оборудование; облако с автоматическим резервным копированием и обновления в фоне без простоев',
+      ysnsoft: 'Собственный сервер покупать не нужно; хостинг, резервное копирование и обновления выполняются в рамках договора',
     },
   ],
 };
@@ -182,7 +182,7 @@ const ar: Messages = {
     {
       feature: 'القانون والتكامل مع UYAP ‏(KGLEX)',
       traditional: 'فحص يدوي لبوابة القضاء UYAP، وتبليغات فائتة، وخطر تفويت الجلسات المحددة بمهل',
-      ysnsoft: 'روبوت UYAP مستقل مبني بلغة Python يفحص تلقائيًا على مدار الساعة ويرسل رسائل SMS فورية',
+      ysnsoft: 'فحص تلقائي للمستندات بروبوت UYAP وإشعارات لفريق المكتب',
     },
     {
       feature: 'دعم CAD للمساحة والتنظيم العمراني (HaritaPlan)',
@@ -197,7 +197,7 @@ const ar: Messages = {
     {
       feature: 'الذكاء الاصطناعي في التجارة الإلكترونية (Flamantyou)',
       traditional: 'قائمة منتجات عادية وفلاتر ثابتة',
-      ysnsoft: 'تحليل البشرة بالذكاء الاصطناعي عبر الكاميرا وتوصيات عناية مخصصة',
+      ysnsoft: 'تحليل البشرة عبر صورة واستبيان قصير، واقتراح المنتجات عبر مستشار بالذكاء الاصطناعي',
     },
     {
       feature: 'سرعة التحميل والمعالجة',
@@ -207,7 +207,7 @@ const ar: Messages = {
     {
       feature: 'تكاليف الخوادم والصيانة',
       traditional: 'رسوم تجديد سنوية باهظة وتكلفة كهرباء الخوادم داخل الشركة',
-      ysnsoft: 'صفر تكاليف عتاد؛ سحابة بنسخ احتياطي تلقائي وتحديثات في الخلفية دون انقطاع',
+      ysnsoft: 'لا حاجة لشراء خادم خاص؛ تُنفَّذ الاستضافة والنسخ الاحتياطي والتحديثات ضمن نطاق العقد',
     },
   ],
 };

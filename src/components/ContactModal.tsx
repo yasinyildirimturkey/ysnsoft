@@ -17,7 +17,7 @@ import { useT, useLocale } from '@/i18n/I18nProvider';
 // Sunucuya giden değerler dilden bağımsızdır; görünen metinler t.products / t.budgets içinde aynı sırayla durur
 const PRODUCT_VALUES = [
   'KGLEX LegalTech AI',
-  'HG Avukatlık & Açıkel Law',
+  'Açıkel Law',
   'HaritaPlan / GeoPlan',
   'Panelde Multi-Tenant SaaS',
   'Flamantyou Kozmetik AI',

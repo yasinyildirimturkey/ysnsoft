@@ -6,68 +6,61 @@ import { useT } from '@/i18n/I18nProvider';
 import { fmt } from '@/i18n/format';
 
 const SNIPPETS = [
+  // Kesitler sadeleştirilmiş ÖRNEKLERDİR (bölüm metni de bunu söyler); canlı sistemlerin kaynak kodu değildir.
+  // Yalnız projelerde gerçekten kullanılan teknolojileri göstermeli (ör. Redis, edge runtime, Python robotu YOK).
   {
-    id: 'nextjs-edge',
-    title: 'Next.js 16 Edge Cache',
+    id: 'nextjs-route',
+    title: 'Next.js 16 Route Handler',
     language: 'typescript',
-    file: 'app/api/v1/uyap/status/route.ts',
+    file: 'app/api/v1/cases/route.ts',
     code: `import { NextRequest, NextResponse } from 'next/server';
 import { verifyAuthToken } from '@/lib/auth';
-import { redisClient } from '@/lib/redis';
 
-// Turbopack Edge Runtime - 45ms P99 Latency
-export const runtime = 'edge';
-
+// Sadeleştirilmiş örnek: oturum doğrulama + büroya ait dosyaların listesi
 export async function GET(req: NextRequest) {
   const session = await verifyAuthToken(req);
   if (!session?.lawOfficeId) {
     return NextResponse.json({ error: 'Yetkisiz erişim' }, { status: 401 });
   }
 
-  // Redis in-memory cache lookup
-  const cacheKey = \`uyap:cases:\${session.lawOfficeId}\`;
-  const cached = await redisClient.get(cacheKey);
-  if (cached) {
-    return NextResponse.json({ data: JSON.parse(cached), cached: true });
+  // Her büro yalnız kendi kayıtlarını görür
+  const res = await fetch(\`\${process.env.API_URL}/offices/\${session.lawOfficeId}/cases\`, {
+    headers: { Authorization: \`Bearer \${session.token}\` },
+    cache: 'no-store', // kişiye özel veri önbelleğe alınmaz
+  });
+  if (!res.ok) {
+    return NextResponse.json({ error: 'Liste alınamadı' }, { status: 502 });
   }
 
-  // Fetch real-time cases and update cache (TTL: 60s)
-  const freshData = await fetchLawOfficeCases(session.lawOfficeId);
-  await redisClient.set(cacheKey, JSON.stringify(freshData), { ex: 60 });
-
-  return NextResponse.json({ data: freshData, cached: false });
+  return NextResponse.json({ data: await res.json() });
 }`
   },
   {
-    id: 'python-bot',
-    title: 'Python UYAP Robot Worker',
-    language: 'python',
-    file: 'services/uyap_crawler/robot_worker.py',
-    code: `import asyncio
-from playwright.async_api import async_playwright
-from logger import log_audit_trail
+    id: 'node-robot',
+    title: 'Node.js UYAP Robot Worker',
+    language: 'javascript',
+    file: 'robot/lib/tarama.js',
+    code: `const { chromium } = require('playwright-core');
 
-async def run_uyap_case_scan(baro_sicil: str, e_imza_token: str):
-    """
-    7/24 Kesintisiz Otonom UYAP Dava ve İcra Sorgulama Motoru
-    """
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        context = await browser.new_context(viewport={'width': 1920, 'height': 1080})
-        page = await context.new_page()
+// Sadeleştirilmiş örnek: robot büronun bilgisayarında, avukatın kendi
+// yetkili oturumuyla çalışır ve yeni evrakları sunucuya bildirir.
+async function yeniEvraklariTara(dosyalar, { bildir, gunluk }) {
+  const browser = await chromium.launch({ headless: false });
+  const page = await browser.newPage();
 
-        # UYAP Avukat Portalı Güvenli Oturum Başlatma
-        await page.goto("https://avukat.uyap.gov.tr/main/login")
-        await page.fill("#txtSicil", baro_sicil)
-        
-        # Otonom Tebligat & Duruşma Taraması
-        unseen_docs = await page.locator(".unread-tebligat-row").all()
-        for doc in unseen_docs:
-            case_id = await doc.get_attribute("data-case-id")
-            await notify_lawyer_sms(baro_sicil, case_id)
-            await log_audit_trail("UYAP_SYNC_SUCCESS", case_id)
+  for (const dosya of dosyalar) {
+    const evraklar = await dosyaEvraklariniOku(page, dosya);
+    const yeniler = evraklar.filter((e) => !dosya.bilinenEvraklar.has(e.id));
 
-        await browser.close()`
+    if (yeniler.length > 0) {
+      await bildir(dosya.id, yeniler);
+      gunluk('YENI_EVRAK', { dosya: dosya.no, adet: yeniler.length });
+    }
+    await insanTemposundaBekle(); // istekler arasında bekleme
+  }
+
+  await browser.close();
+}`
   },
   {
     id: 'threejs-cad',

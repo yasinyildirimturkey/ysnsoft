@@ -21,7 +21,7 @@ const SITES: Record<string, SiteBridgeStatus> = {
   },
   'hgavukatlik.com': {
     domain: 'hgavukatlik.com',
-    name: 'HG Avukatlık Bürosu (Çok Dilli Hukuk Portalı)',
+    name: 'HG Hukuk Gündem (Hukuk İçerik Sitesi)',
     environment: 'production',
     allowedFrameOrigins: ['http://localhost:3000', 'https://ysnsoft.com']
   },
@@ -63,7 +63,7 @@ const SITES: Record<string, SiteBridgeStatus> = {
   },
   'dolphinbodrum.com': {
     domain: 'dolphinbodrum.com',
-    name: 'Dolphin & ARM Bodrum (VIP Concierge)',
+    name: 'Dolphin & ARM Bodrum (Rezervasyon Sitesi)',
     environment: 'production',
     allowedFrameOrigins: ['http://localhost:3000', 'https://ysnsoft.com']
   }

@@ -12,7 +12,7 @@ const tr = {
   suites: [
     {
       tab: 'KGLEX',
-      title: 'Avukatlar ve hukuk büroları için tam otonom işletim sistemi',
+      title: 'Avukatlar ve hukuk büroları için büro yönetim platformu',
       desc: 'Duruşma ajandası, müvekkil sanal POS tahsilatı, KEP entegrasyonu ve yapay zekâ mevzuat arama robotu.',
       cta: 'KGLEX detayları',
       stats: [
@@ -46,10 +46,10 @@ const tr = {
     {
       tab: 'E-Ticaret',
       title: 'Özel e-ticaret, restoran ve turizm çözümleri',
-      desc: 'Kamera ile AI cilt taraması, QR menü ve online sipariş, Bodrum lüks villa/transfer rezervasyon motorları.',
+      desc: 'Fotoğraf ve kısa anketle cilt analizi, QR menü ve online sipariş, Bodrum villa/transfer rezervasyon sitesi.',
       cta: 'Flamantyou & Samatya detayları',
       stats: [
-        { label: 'AI cilt analizi · Flamantyou', value: 'Kamera ile', note: 'ürün önerisi' },
+        { label: 'Cilt analizi · Flamantyou', value: 'Fotoğraf & anket', note: 'ürün önerisi' },
         { label: 'QR menü · Samatya', value: 'Online sipariş', note: 'B2B + B2C' },
         { label: 'Rezervasyon · Dolphin Bodrum', value: 'Villa & transfer', note: 'çok dilli' },
       ],
@@ -57,7 +57,7 @@ const tr = {
   ],
   proof: [
     { value: 'Web & mobil', label: 'özel yazılım geliştirme' },
-    { value: '8', label: 'canlı ürün ve portal' },
+    { value: 'Canlıda', label: 'kendi alan adında ürün ve portallar' },
     { value: 'TR / EN / DE', label: 'çok dilli projeler' },
     { value: 'Doğrudan', label: 'geliştiriciyle iletişim' },
   ],
@@ -77,7 +77,7 @@ const en: Messages = {
   suites: [
     {
       tab: 'KGLEX',
-      title: 'A fully autonomous operating system for lawyers and law firms',
+      title: 'A practice management platform for lawyers and law firms',
       desc: 'Hearing calendar, client payments via virtual POS, KEP (registered e-mail) integration and an AI legislation search bot.',
       cta: 'KGLEX details',
       stats: [
@@ -111,10 +111,10 @@ const en: Messages = {
     {
       tab: 'E-Commerce',
       title: 'Custom e-commerce, restaurant and tourism solutions',
-      desc: 'AI skin scanning by camera, QR menus and online ordering, and booking engines for luxury villas and transfers in Bodrum.',
+      desc: 'Skin analysis from a photo and a short quiz, QR menus and online ordering, and a booking website for villas and transfers in Bodrum.',
       cta: 'Flamantyou & Samatya details',
       stats: [
-        { label: 'AI skin analysis · Flamantyou', value: 'By camera', note: 'product recommendations' },
+        { label: 'Skin analysis · Flamantyou', value: 'Photo & quiz', note: 'product recommendations' },
         { label: 'QR menu · Samatya', value: 'Online ordering', note: 'B2B + B2C' },
         { label: 'Bookings · Dolphin Bodrum', value: 'Villas & transfers', note: 'multilingual' },
       ],
@@ -122,7 +122,7 @@ const en: Messages = {
   ],
   proof: [
     { value: 'Web & mobile', label: 'custom software development' },
-    { value: '8', label: 'live products and portals' },
+    { value: 'Live', label: 'products and portals on their own domains' },
     { value: 'TR / EN / DE', label: 'multilingual projects' },
     { value: 'Direct', label: 'contact with the developer' },
   ],
@@ -140,7 +140,7 @@ const de: Messages = {
   suites: [
     {
       tab: 'KGLEX',
-      title: 'Ein vollautonomes Betriebssystem für Anwälte und Kanzleien',
+      title: 'Eine Kanzleimanagement-Plattform für Anwälte und Kanzleien',
       desc: 'Terminkalender für Verhandlungen, Mandantenzahlungen per virtuellem POS, KEP-Integration (registrierte E-Mail) und ein KI-Bot für die Rechtsrecherche.',
       cta: 'Details zu KGLEX',
       stats: [
@@ -174,10 +174,10 @@ const de: Messages = {
     {
       tab: 'E-Commerce',
       title: 'Individuelle Lösungen für E-Commerce, Gastronomie und Tourismus',
-      desc: 'KI-Hautscan per Kamera, QR-Speisekarte und Online-Bestellung sowie Buchungssysteme für Luxusvillen und Transfers in Bodrum.',
+      desc: 'Hautanalyse per Foto und kurzem Fragebogen, QR-Speisekarte und Online-Bestellung sowie eine Buchungswebsite für Villen und Transfers in Bodrum.',
       cta: 'Details zu Flamantyou & Samatya',
       stats: [
-        { label: 'KI-Hautanalyse · Flamantyou', value: 'Per Kamera', note: 'Produktempfehlung' },
+        { label: 'Hautanalyse · Flamantyou', value: 'Foto & Fragebogen', note: 'Produktempfehlung' },
         { label: 'QR-Speisekarte · Samatya', value: 'Online-Bestellung', note: 'B2B + B2C' },
         { label: 'Buchung · Dolphin Bodrum', value: 'Villa & Transfer', note: 'mehrsprachig' },
       ],
@@ -185,7 +185,7 @@ const de: Messages = {
   ],
   proof: [
     { value: 'Web & mobil', label: 'individuelle Softwareentwicklung' },
-    { value: '8', label: 'Produkte und Portale im Live-Betrieb' },
+    { value: 'Live', label: 'Produkte und Portale unter eigener Domain' },
     { value: 'TR / EN / DE', label: 'mehrsprachige Projekte' },
     { value: 'Direkt', label: 'Kontakt zum Entwickler' },
   ],
@@ -203,7 +203,7 @@ const ru: Messages = {
   suites: [
     {
       tab: 'KGLEX',
-      title: 'Полностью автономная операционная система для адвокатов и юридических бюро',
+      title: 'Платформа управления практикой для адвокатов и юридических бюро',
       desc: 'Календарь заседаний, приём платежей от клиентов через виртуальный POS, интеграция с KEP (зарегистрированная эл. почта) и ИИ-робот для поиска по законодательству.',
       cta: 'Подробнее о KGLEX',
       stats: [
@@ -237,10 +237,10 @@ const ru: Messages = {
     {
       tab: 'E-commerce',
       title: 'Индивидуальные решения для e-commerce, ресторанов и туризма',
-      desc: 'ИИ-сканирование кожи через камеру, QR-меню и онлайн-заказ, а также системы бронирования люксовых вилл и трансферов в Бодруме.',
+      desc: 'Анализ кожи по фотографии и короткой анкете, QR-меню и онлайн-заказ, а также сайт бронирования вилл и трансферов в Бодруме.',
       cta: 'Подробнее о Flamantyou и Samatya',
       stats: [
-        { label: 'ИИ-анализ кожи · Flamantyou', value: 'Через камеру', note: 'подбор продуктов' },
+        { label: 'Анализ кожи · Flamantyou', value: 'Фото и анкета', note: 'подбор продуктов' },
         { label: 'QR-меню · Samatya', value: 'Онлайн-заказ', note: 'B2B + B2C' },
         { label: 'Бронирование · Dolphin Bodrum', value: 'Виллы и трансферы', note: 'на нескольких языках' },
       ],
@@ -248,7 +248,7 @@ const ru: Messages = {
   ],
   proof: [
     { value: 'Веб и мобильные', label: 'разработка ПО на заказ' },
-    { value: '8', label: 'работающих продуктов и порталов' },
+    { value: 'В работе', label: 'продукты и порталы на своих доменах' },
     { value: 'TR / EN / DE', label: 'многоязычные проекты' },
     { value: 'Напрямую', label: 'общение с разработчиком' },
   ],
@@ -266,7 +266,7 @@ const ar: Messages = {
   suites: [
     {
       tab: 'KGLEX',
-      title: 'نظام تشغيل مستقل بالكامل للمحامين ومكاتب المحاماة',
+      title: 'منصة لإدارة العمل للمحامين ومكاتب المحاماة',
       desc: 'أجندة الجلسات، وتحصيل مدفوعات الموكلين عبر نقطة بيع افتراضية، والتكامل مع KEP (البريد الإلكتروني المسجّل)، وروبوت بحث في التشريعات بالذكاء الاصطناعي.',
       cta: 'تفاصيل KGLEX',
       stats: [
@@ -300,10 +300,10 @@ const ar: Messages = {
     {
       tab: 'التجارة الإلكترونية',
       title: 'حلول مخصصة للتجارة الإلكترونية والمطاعم والسياحة',
-      desc: 'فحص البشرة بالذكاء الاصطناعي عبر الكاميرا، وقائمة QR والطلب عبر الإنترنت، ومحركات حجز الفلل الفاخرة وخدمات النقل في بودروم.',
+      desc: 'تحليل البشرة عبر صورة واستبيان قصير، وقائمة QR والطلب عبر الإنترنت، وموقع لحجز الفلل وخدمات النقل في بودروم.',
       cta: 'تفاصيل Flamantyou و Samatya',
       stats: [
-        { label: 'تحليل البشرة بالذكاء الاصطناعي · Flamantyou', value: 'عبر الكاميرا', note: 'اقتراح المنتجات' },
+        { label: 'تحليل البشرة · Flamantyou', value: 'صورة واستبيان', note: 'اقتراح المنتجات' },
         { label: 'قائمة QR · Samatya', value: 'الطلب عبر الإنترنت', note: 'B2B + B2C' },
         { label: 'الحجز · Dolphin Bodrum', value: 'فلل ونقل', note: 'متعدد اللغات' },
       ],
@@ -311,7 +311,7 @@ const ar: Messages = {
   ],
   proof: [
     { value: 'الويب والجوال', label: 'تطوير برمجيات مخصصة' },
-    { value: '8', label: 'منتجات وبوابات قيد التشغيل' },
+    { value: 'قيد التشغيل', label: 'منتجات وبوابات على نطاقاتها الخاصة' },
     { value: 'TR / EN / DE', label: 'مشاريع متعددة اللغات' },
     { value: 'مباشرة', label: 'تواصل مع المطوّر' },
   ],

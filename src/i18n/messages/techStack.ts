@@ -4,11 +4,11 @@ const tr = {
   eyebrow: 'Mühendislik & Altyapı Standartları',
   titleA: 'Geleceğin teknolojileriyle',
   titleB: 'sağlam temeller üzerine kurulu.',
-  lead: 'Hantal sistemler yerine modern web ve bulut teknolojilerini kullanıyoruz. Ürünleriniz hem bugün ışık hızında çalışır hem de gelecekteki büyümenize hazır olur.',
+  lead: 'Hantal sistemler yerine modern web teknolojilerini kullanıyoruz; ürünleriniz bugün hızlı çalışır ve büyümeye uygun bir temel üzerine kurulur.',
   pillars: [
     {
-      title: 'Milisaniyelik Edge Hızı',
-      desc: 'Next.js 15 App Router ve sunucu taraflı önbellekleme (ISR) ile sayfalarınız ve API uç noktalarınız kullanıcıya göz açıp kapayıncaya kadar ulaşır.',
+      title: 'Hızlı Açılan Sayfalar',
+      desc: 'Next.js App Router ve sunucu taraflı önbellekleme ile sayfalar önceden hazırlanır ve hızlı açılır.',
     },
     {
       title: 'Kurumsal Güvenlik & KVKK',
@@ -39,11 +39,11 @@ const en: Messages = {
   eyebrow: 'Engineering & Infrastructure Standards',
   titleA: 'Built on solid foundations',
   titleB: 'with the technologies of the future.',
-  lead: 'Instead of sluggish systems, we use modern web and cloud technologies. Your products run at lightning speed today and are ready for your future growth.',
+  lead: 'Instead of sluggish systems, we use modern web technologies; your products run fast today and are built on a foundation that can grow with you.',
   pillars: [
     {
-      title: 'Millisecond Edge Speed',
-      desc: 'With the Next.js 15 App Router and server-side caching (ISR), your pages and API endpoints reach users in the blink of an eye.',
+      title: 'Fast-Loading Pages',
+      desc: 'With the Next.js App Router and server-side caching, pages are prepared in advance and load quickly.',
     },
     {
       title: 'Enterprise Security & KVKK',
@@ -71,11 +71,11 @@ const de: Messages = {
   eyebrow: 'Engineering- & Infrastrukturstandards',
   titleA: 'Mit den Technologien der Zukunft',
   titleB: 'auf solidem Fundament gebaut.',
-  lead: 'Statt schwerfälliger Systeme setzen wir auf moderne Web- und Cloud-Technologien. Ihre Produkte laufen schon heute blitzschnell und sind für Ihr künftiges Wachstum gerüstet.',
+  lead: 'Statt schwerfälliger Systeme setzen wir auf moderne Webtechnologien; Ihre Produkte laufen heute schnell und stehen auf einem Fundament, das mit Ihnen wachsen kann.',
   pillars: [
     {
-      title: 'Edge-Geschwindigkeit in Millisekunden',
-      desc: 'Mit dem Next.js 15 App Router und serverseitigem Caching (ISR) erreichen Ihre Seiten und API-Endpunkte die Nutzer im Handumdrehen.',
+      title: 'Schnell ladende Seiten',
+      desc: 'Mit dem Next.js App Router und serverseitigem Caching werden Seiten vorab aufbereitet und laden schnell.',
     },
     {
       title: 'Unternehmenssicherheit & KVKK',
@@ -103,11 +103,11 @@ const ru: Messages = {
   eyebrow: 'Стандарты инженерии и инфраструктуры',
   titleA: 'На технологиях будущего,',
   titleB: 'на прочном фундаменте.',
-  lead: 'Вместо громоздких систем мы используем современные веб- и облачные технологии. Ваши продукты уже сегодня работают молниеносно и готовы к вашему будущему росту.',
+  lead: 'Вместо громоздких систем мы используем современные веб-технологии; ваши продукты быстро работают уже сегодня и построены на основе, которая может расти вместе с вами.',
   pillars: [
     {
-      title: 'Edge-скорость в миллисекундах',
-      desc: 'Благодаря Next.js 15 App Router и серверному кешированию (ISR) ваши страницы и конечные точки API доходят до пользователя в мгновение ока.',
+      title: 'Быстрая загрузка страниц',
+      desc: 'Благодаря Next.js App Router и серверному кешированию страницы готовятся заранее и быстро открываются.',
     },
     {
       title: 'Корпоративная безопасность и KVKK',
@@ -135,11 +135,11 @@ const ar: Messages = {
   eyebrow: 'معايير الهندسة والبنية التحتية',
   titleA: 'بتقنيات المستقبل',
   titleB: 'وعلى أسس متينة.',
-  lead: 'نستخدم تقنيات الويب والسحابة الحديثة بدلًا من الأنظمة الثقيلة. تعمل منتجاتكم اليوم بسرعة البرق وتكون جاهزة لنموكم في المستقبل.',
+  lead: 'نستخدم تقنيات الويب الحديثة بدلًا من الأنظمة الثقيلة؛ تعمل منتجاتكم بسرعة اليوم وتُبنى على أساس قادر على النمو معكم.',
   pillars: [
     {
-      title: 'سرعة Edge بالمللي ثانية',
-      desc: 'بفضل Next.js 15 App Router والتخزين المؤقت من جهة الخادم (ISR) تصل صفحاتكم ونقاط نهاية API إلى المستخدم في لمح البصر.',
+      title: 'صفحات سريعة التحميل',
+      desc: 'بفضل Next.js App Router والتخزين المؤقت من جهة الخادم تُجهَّز الصفحات مسبقًا وتُفتح بسرعة.',
     },
     {
       title: 'أمان مؤسسي و KVKK',

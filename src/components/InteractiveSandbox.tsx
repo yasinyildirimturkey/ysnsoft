@@ -334,7 +334,7 @@ export default function InteractiveSandbox() {
               </div>
             )}
 
-            {/* TAB 3: HG Avukatlık & Açıkel Law Simulator */}
+            {/* TAB 3: Açıkel Law hukuk portalı simülatörü */}
             {activeTab === 'hg' && (
               <div className="bg-white rounded-2xl p-5 sm:p-6 border border-black/[0.06] shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-black/[0.06] gap-3 mb-5">
