@@ -454,7 +454,7 @@ export default function AdminLoginPage() {
                 <span className="text-left min-w-0">
                   <span className="block text-[13px] font-semibold text-[#1D1D1F]">Müşteri Proje Portalı</span>
                   <span className="block text-xs text-[#6E6E73] truncate">
-                    Proje kodunuzla sprint ve fatura takibi yapın
+                    Örnek gösterim: portal önizlemesi
                   </span>
                 </span>
               </span>

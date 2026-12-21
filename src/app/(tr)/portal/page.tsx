@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { 
-  ArrowLeft, CheckCircle2, Clock, ShieldCheck, AlertCircle, 
-  FileText, Download, GitCommit, Users, Terminal, ExternalLink, 
-  Send, Sparkles, Server, Layers, Cpu, Check
+import {
+  ArrowLeft, CheckCircle2, Clock, ShieldCheck,
+  FileText, Download, GitCommit, Users, Info,
+  Send, Sparkles, Server, Layers, Check
 } from 'lucide-react';
 
 interface ProjectMilestone {
@@ -20,7 +20,6 @@ interface ProjectData {
   code: string;
   clientName: string;
   projectName: string;
-  domain: string;
   category: string;
   overallProgress: number;
   currentSprint: string;
@@ -33,280 +32,283 @@ interface ProjectData {
   invoices: { no: string; title: string; amount: string; status: 'paid' | 'pending' }[];
 }
 
+/**
+ * ÖRNEK VERİ. Buradaki müşteriler, ekip, tarihler, fatura numaraları ve tutarlar KURGUSALDIR;
+ * hiçbir gerçek müşteriye, projeye veya çalışana karşılık gelmez. Sayfa, hazırlanan müşteri portalının
+ * nasıl görüneceğini gösteren bir önizlemedir. Gerçek müşteri adı, gerçek proje alan adı, kullanıcı/sipariş
+ * sayısı, uptime oranı gibi ölçülmemiş rakamlar veya gerçek projede olmayan özellikler buraya EKLENMEMELİ.
+ */
 const mockProjects: Record<string, ProjectData> = {
-  'YSN-KGLEX-2026': {
-    code: 'YSN-KGLEX-2026',
-    clientName: 'Açıkel Hukuk & Arabuluculuk',
-    projectName: 'KGLEX Hukuk & UYAP Bot Otomasyonu',
-    domain: 'kglex.com',
-    category: 'LegalTech SaaS',
+  'YSN-HUKUK-2026': {
+    code: 'YSN-HUKUK-2026',
+    clientName: 'Örnek Hukuk Bürosu (kurgusal)',
+    projectName: 'Hukuk Bürosu Dava Takip Yazılımı',
+    category: 'Hukuk Yazılımı',
     overallProgress: 92,
-    currentSprint: 'Sprint 6 / 6 (Canlıya Alım & UYAP Stres Testleri)',
+    currentSprint: 'Sprint 6 / 6 (Canlıya Alım Hazırlığı)',
     startDate: '15 Ağustos 2026',
     targetLaunch: '10 Kasım 2026',
-    techStack: ['Next.js 16', 'Python Playwright', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes'],
+    techStack: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'TypeScript'],
     team: [
-      { name: 'Yasin Yıldırım', role: 'Lead Solutions Architect & Founder', avatar: '👨‍💼' },
-      { name: 'Eren K.', role: 'Senior Backend & UYAP Bot Eng', avatar: '⚡' },
-      { name: 'Deniz A.', role: 'Frontend & UI/UX Specialist', avatar: '🎨' }
+      { name: 'Proje Yöneticisi', role: 'Tek iletişim noktanız', avatar: '👤' },
+      { name: 'Backend Geliştirici', role: 'API ve veritabanı', avatar: '⚙️' },
+      { name: 'Arayüz Geliştirici', role: 'Web arayüzü', avatar: '🎨' }
     ],
     milestones: [
       {
-        title: 'Mimari Tasarım & UYAP Protokol Analizi',
+        title: 'İhtiyaç Analizi & Mimari Tasarım',
         status: 'completed',
         date: '20 Ağustos 2026',
-        description: 'T.C. Adalet Bakanlığı UYAP Portal API & bot simülasyon protokolleri belirlendi.',
-        deliverables: ['Yazılım Mimari Şartnamesi (SRS)', 'Veritabanı ER Diyagramı', 'Siber Güvenlik Matrisi']
+        description: 'Büronun dosya takip süreci incelendi, ekranlar ve veri yapısı belirlendi.',
+        deliverables: ['Kapsam Belgesi', 'Veritabanı Şeması', 'Ekran Taslakları']
       },
       {
-        title: 'Çekirdek Dava & İcra Takip Motoru',
+        title: 'Dava & İcra Dosya Takibi',
         status: 'completed',
         date: '10 Eylül 2026',
-        description: 'Dava dosya indeksleme, tensip zaptı OCR ayrıştırıcı ve mazeret botu tamamlandı.',
-        deliverables: ['Dava Yönetim API', 'İcra Dosyası Sorgulama Servisi', 'Webhook Dinleyiciler']
+        description: 'Dosya kartları, duruşma ajandası ve hatırlatmalar tamamlandı.',
+        deliverables: ['Dosya Yönetimi', 'Duruşma Ajandası', 'Hatırlatma Bildirimleri']
       },
       {
-        title: 'Müvekkil Portalı & E-Tahsilat Entegrasyonu',
+        title: 'Müvekkil Portalı',
         status: 'completed',
         date: '05 Ekim 2026',
-        description: 'Müvekkillerin dosya safahatını SMS doğrulamasıyla takip edebileceği web arayüzü kuruldu.',
-        deliverables: ['Client Portal UI', 'İyzico / PayTR Sanal POS', 'SMS OTP Servisi']
+        description: 'Müvekkilin kendi şifresiyle dosya durumunu gördüğü web arayüzü kuruldu.',
+        deliverables: ['Müvekkil Girişi', 'Belge Paylaşımı']
       },
       {
-        title: 'UYAP Otomatik Bot Entegrasyonu & Yük Testi',
+        title: 'Test & Canlıya Alım Hazırlığı',
         status: 'in_progress',
         date: '30 Ekim 2026',
-        description: 'Günde 15.000 dosya taraması yapan bot kümesinin yük ve re-captcha dayanıklılık testleri sürüyor.',
-        deliverables: ['K8s Worker Pool', 'Prometheus Uptime Monitor', 'Otomatik Hata Loglama']
+        description: 'Uçtan uca testler ve büro ekibiyle kabul testleri sürüyor.',
+        deliverables: ['Test Raporu', 'Hata Düzeltmeleri']
       },
       {
-        title: 'Resmi Prodüksiyon Lansmanı & Personel Eğitimi',
+        title: 'Canlıya Geçiş & Ekip Eğitimi',
         status: 'upcoming',
         date: '10 Kasım 2026',
-        description: 'Büro avukatlarına interaktif onboarding ve canlı sistem geçişi.',
-        deliverables: ['Kullanıcı El Kitabı', 'Video Eğitim Seti', '7/24 SLA Desteği']
+        description: 'Büro ekibine kullanım eğitimi ve canlı sisteme geçiş.',
+        deliverables: ['Kullanım Kılavuzu', 'Eğitim Oturumu']
       }
     ],
     gitActivity: [
-      { hash: 'e9a4f21', msg: 'fix(uyap-bot): optimize proxy rotation pool during night scans', time: '2 saat önce', branch: 'main' },
-      { hash: '7c8b10d', msg: 'feat(portal): add instant PDF export for court hearing timeline', time: '6 saat önce', branch: 'release/v1.0' },
-      { hash: '3a1f94e', msg: 'perf(db): add composite index on case_number and court_id', time: '1 gün önce', branch: 'main' }
+      { hash: 'e9a4f21', msg: 'fix(ajanda): duruşma hatırlatmasında saat dilimi düzeltmesi', time: '2 saat önce', branch: 'main' },
+      { hash: '7c8b10d', msg: 'feat(portal): duruşma takvimi için PDF çıktısı', time: '6 saat önce', branch: 'release/v1.0' },
+      { hash: '3a1f94e', msg: 'perf(db): dosya numarası araması için indeks', time: '1 gün önce', branch: 'main' }
     ],
     invoices: [
-      { no: 'YSN2026000000142', title: 'KGLEX SaaS Yıllık Lisans & UYAP Bot Entegrasyonu', amount: '₺180.000', status: 'paid' },
-      { no: 'YSN2026000000145', title: 'Sprint 5-6 Canlıya Alım & Cloud Sunucu Bakımı', amount: '₺65.000', status: 'pending' }
+      { no: 'ORNEK-0001', title: 'Geliştirme Bedeli (1. Hakediş)', amount: '₺ 00.000', status: 'paid' },
+      { no: 'ORNEK-0002', title: 'Canlıya Alım & Bakım', amount: '₺ 00.000', status: 'pending' }
     ]
   },
   'YSN-HARITA-2026': {
     code: 'YSN-HARITA-2026',
-    clientName: 'HaritaPlan CBS & Mühendislik',
-    projectName: 'HaritaPlan 3194 Md. 18 & 3D WebGL Parselasyon',
-    domain: 'haritaplan.com',
-    category: 'GIS & CAD Platform',
+    clientName: 'Örnek Harita Mühendislik (kurgusal)',
+    projectName: 'İmar Uygulaması Hesap ve 3D Görüntüleme Yazılımı',
+    category: 'Harita & CBS',
     overallProgress: 85,
-    currentSprint: 'Sprint 5 / 6 (WebGL 3D Render & İmar Cetvelleri)',
+    currentSprint: 'Sprint 5 / 6 (3D Görüntüleyici & Çıktılar)',
     startDate: '01 Eylül 2026',
     targetLaunch: '25 Kasım 2026',
-    techStack: ['React 19', 'Three.js / WebGL', 'PostGIS', 'Node.js GeoJSON', 'Tailwind CSS'],
+    techStack: ['Next.js', 'Three.js', 'Leaflet', 'Node.js', 'TypeScript'],
     team: [
-      { name: 'Yasin Ş. (YSN)', role: 'GIS Architect & Tech Lead', avatar: '🗺️' },
-      { name: 'Kerem B.', role: 'Three.js / WebGL Developer', avatar: '📐' }
+      { name: 'Proje Yöneticisi', role: 'Tek iletişim noktanız', avatar: '👤' },
+      { name: '3D & Harita Geliştirici', role: 'Görüntüleyici ve hesap modülleri', avatar: '📐' }
     ],
     milestones: [
       {
-        title: '3194 Sayılı Kanun Md. 18 Matematiksel Hesap Motoru',
+        title: 'Düzenleme Ortaklık Payı (DOP) Hesap Modülü',
         status: 'completed',
         date: '15 Eylül 2026',
-        description: 'DOP (Düzenleme Ortaklık Payı) algoritması ve hisse dağıtım tabloları oluşturuldu.',
-        deliverables: ['DOP Hesap Motoru', 'Hisse Çözümleme Algoritması', 'Birim Test Paketi']
+        description: 'DOP hesabı ve dağıtım tabloları oluşturuldu; çıktılar mühendis tarafından kontrol edilir.',
+        deliverables: ['DOP Hesap Modülü', 'Dağıtım Tablosu', 'Birim Testleri']
       },
       {
-        title: 'DXF / Netcad NCN Dosya Ayrıştırıcı API',
+        title: 'DXF Dosya İçe Aktarma',
         status: 'completed',
         date: '08 Ekim 2026',
-        description: 'Kadastro mühendislerinin CAD dosyalarını web tarayıcısına sürükleyip bırakabilmesi sağlandı.',
-        deliverables: ['DXF Parser', 'GeoJSON Koordinat Dönüştürücü', 'ITRF95 Projeksiyon Motoru']
+        description: 'CAD dosyalarının tarayıcıda açılıp parsel verisine dönüştürülmesi sağlandı.',
+        deliverables: ['DXF Okuyucu', 'Koordinat Dönüşümü']
       },
       {
-        title: 'WebGL 3D Uydu & Parsel Görüntüleyici',
+        title: '3D Parsel Görüntüleyici',
         status: 'in_progress',
         date: '28 Ekim 2026',
-        description: 'Arazi eğimi ve bina gabarilerini interaktif 3D sahneye döken görselleştirici entegre ediliyor.',
-        deliverables: ['Three.js Shaders', '3D Parsel Extrusion', 'Yükseklik Haritası Doku Katmanı']
+        description: 'Parsel ve bina kütlelerini tarayıcıda 3D gösteren görüntüleyici ekleniyor.',
+        deliverables: ['3D Sahne', 'Parsel Kütle Gösterimi']
       },
       {
-        title: 'Resmi Belediye İmar Dağıtım Cetveli PDF Motoru',
+        title: 'PDF Çıktıları',
         status: 'upcoming',
         date: '15 Kasım 2026',
-        description: 'Mevzuata uygun formatta resmi tapu sicil ve belediye onay cetvelleri üretimi.',
-        deliverables: ['A3/A4 Vektörel PDF Çıktı', 'E-İmza Entegrasyonu']
+        description: 'Hesap sonuçlarının yazdırılabilir PDF olarak alınması.',
+        deliverables: ['A3/A4 PDF Çıktı']
       }
     ],
     gitActivity: [
-      { hash: 'f21a89c', msg: 'feat(cad): support polyline smoothing for irregular parcel borders', time: '4 saat önce', branch: 'feature/cad-engine' },
-      { hash: '109dbca', msg: 'fix(dop): handle rounding precision edge cases on 0.45 threshold', time: '1 gün önce', branch: 'main' }
+      { hash: 'f21a89c', msg: 'feat(cad): düzensiz parsel sınırları için çizgi yumuşatma', time: '4 saat önce', branch: 'feature/cad' },
+      { hash: '109dbca', msg: 'fix(dop): yuvarlama hassasiyeti düzeltmesi', time: '1 gün önce', branch: 'main' }
     ],
     invoices: [
-      { no: 'YSN2026000000143', title: '3194 Madde 18 DOP Hesaplama Motoru (Sprint 1-3)', amount: '₺342.000', status: 'paid' },
-      { no: 'YSN2026000000146', title: '3D WebGL Parselasyon & İmar Dağıtım Modülü', amount: '₺120.000', status: 'pending' }
+      { no: 'ORNEK-0003', title: 'Hesap Modülü (Sprint 1-3)', amount: '₺ 00.000', status: 'paid' },
+      { no: 'ORNEK-0004', title: '3D Görüntüleyici & Çıktılar', amount: '₺ 00.000', status: 'pending' }
     ]
   },
-  'YSN-PANELDE-2026': {
-    code: 'YSN-PANELDE-2026',
-    clientName: 'Panelde Emlak Teknolojileri',
-    projectName: 'Panelde Multi-Tenant Gayrimenkul SaaS',
-    domain: 'panelde.com',
-    category: 'PropTech SaaS',
+  'YSN-EMLAK-2026': {
+    code: 'YSN-EMLAK-2026',
+    clientName: 'Örnek Emlak Ofisi (kurgusal)',
+    projectName: 'Emlak Ofisi İlan ve Müşteri Yönetimi',
+    category: 'Emlak Yazılımı',
     overallProgress: 100,
-    currentSprint: 'Sprint Tamamlandı (Canlıda & Aktif Bakım)',
+    currentSprint: 'Tamamlandı (Canlıda, Bakım Aşamasında)',
     startDate: '10 Mayıs 2026',
     targetLaunch: '15 Eylül 2026',
-    techStack: ['Next.js 16', 'NestJS Microservices', 'PostgreSQL', 'AWS S3', 'Redis'],
+    techStack: ['Next.js', 'Express', 'MariaDB', 'Socket.IO'],
     team: [
-      { name: 'Yasin Ş. (YSN)', role: 'Enterprise Cloud Architect', avatar: '🏢' },
-      { name: 'Bora T.', role: 'DevOps & Multi-Tenant Specialist', avatar: '☁️' }
+      { name: 'Proje Yöneticisi', role: 'Tek iletişim noktanız', avatar: '👤' },
+      { name: 'Backend Geliştirici', role: 'API ve veritabanı', avatar: '⚙️' }
     ],
     milestones: [
       {
-        title: 'Multi-Tenant Çoklu Kiracılı Veritabanı Mimarisi',
+        title: 'Ofis & Kullanıcı Yapısı',
         status: 'completed',
         date: '01 Haziran 2026',
-        description: 'Her emlak ofisi için izole şema ve özel alt alan adı (subdomain) altyapısı.',
-        deliverables: ['Multi-Tenant Routing', 'PostgreSQL Row Level Security']
+        description: 'Her ofisin kendi kullanıcıları ve yetkileriyle çalıştığı yapı kuruldu.',
+        deliverables: ['Ofis Hesapları', 'Rol ve Yetkiler']
       },
       {
-        title: 'Portal Çapraz İlan Senkronizasyon Botları',
+        title: 'İlan & Portföy Yönetimi',
         status: 'completed',
         date: '20 Temmuz 2026',
-        description: 'Tek tıkla Sahibinden ve HepsiEmlak ilan aktarım köprüsü.',
-        deliverables: ['Sync Engine', 'Watermark Görsel İşleme']
+        description: 'İlan girişi, fotoğraf yükleme ve müşteri talebi eşleştirme ekranları tamamlandı.',
+        deliverables: ['İlan Yönetimi', 'Talep Eşleştirme']
       },
       {
-        title: 'Canlı Prodüksiyon Lansmanı & %99.98 Uptime',
+        title: 'Canlıya Geçiş',
         status: 'completed',
         date: '15 Eylül 2026',
-        description: '350+ aktif emlak ofisiyle başarılı prodüksiyon açılışı.',
-        deliverables: ['Canlı Domain (panelde.com)', 'SLA Bakım Protokolü']
+        description: 'Sistem canlıya alındı; bakım ve destek sözleşme kapsamında sürüyor.',
+        deliverables: ['Canlı Kurulum', 'Bakım Planı']
       }
     ],
     gitActivity: [
-      { hash: 'a1b2c3d', msg: 'chore: routine security update for Next 16 edge functions', time: '3 gün önce', branch: 'main' }
+      { hash: 'a1b2c3d', msg: 'chore: bağımlılık güvenlik güncellemeleri', time: '3 gün önce', branch: 'main' }
     ],
     invoices: [
-      { no: 'YSN2026000000120', title: 'Panelde Core SaaS Platform Geliştirme Bedeli', amount: '₺420.000', status: 'paid' }
+      { no: 'ORNEK-0005', title: 'Geliştirme Bedeli', amount: '₺ 00.000', status: 'paid' }
     ]
   },
-  'YSN-HG-2026': {
-    code: 'YSN-HG-2026',
-    clientName: 'HG Avukatlık & Açıkel Hukuk',
-    projectName: 'HG Avukatlık & Açıkel Law Çok Dilli Portalı',
-    domain: 'hgavukatlik.com',
-    category: 'LegalTech & Kurumsal Portal',
+  'YSN-SITE-2026': {
+    code: 'YSN-SITE-2026',
+    clientName: 'Örnek Avukatlık Bürosu (kurgusal)',
+    projectName: 'Çok Dilli Kurumsal Web Sitesi',
+    category: 'Kurumsal Web Sitesi',
     overallProgress: 96,
-    currentSprint: 'Sprint 4 / 4 (Çok Dilli SEO & Sanal POS Canlı Geçiş)',
+    currentSprint: 'Sprint 4 / 4 (Çeviriler & Canlıya Geçiş)',
     startDate: '10 Temmuz 2026',
     targetLaunch: '05 Kasım 2026',
-    techStack: ['Next.js 16', 'React 19', 'Iyzico 3D Secure', 'Tailwind CSS', 'TypeScript'],
+    techStack: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
     team: [
-      { name: 'Yasin Yıldırım', role: 'Solutions Architect & Founder', avatar: '👨‍💼' },
-      { name: 'Deniz A.', role: 'Frontend & Multilingual Specialist', avatar: '🌐' }
+      { name: 'Proje Yöneticisi', role: 'Tek iletişim noktanız', avatar: '👤' },
+      { name: 'Arayüz Geliştirici', role: 'Tasarım ve çok dilli sayfalar', avatar: '🌐' }
     ],
     milestones: [
       {
-        title: 'Çok Dilli Mimari (TR/EN/DE/AR) ve Kurumsal Tasarım',
+        title: 'Tasarım & Çok Dilli Yapı',
         status: 'completed',
         date: '25 Temmuz 2026',
-        description: 'Uluslararası tahkim ve şirketler hukuku için SEO uyumlu Cupertino arayüzü kodlandı.',
-        deliverables: ['i18n Dil Motoru', 'Responsive Apple Tasarım Şablonları']
+        description: 'Sayfa tasarımları onaylandı, dil altyapısı kuruldu.',
+        deliverables: ['Tasarım Onayı', 'Dil Altyapısı']
       },
       {
-        title: 'Şifreli Müvekkil Dosya Kasası & Portal Girişi',
+        title: 'İçerik Sayfaları & İletişim Formu',
         status: 'completed',
         date: '15 Ağustos 2026',
-        description: 'Müvekkillerin dava dosyalarını, duruşma tarihlerini ve raporları incelediği portal tamamlandı.',
-        deliverables: ['Client Portal Authentication', 'Güvenli Evrak İndirme']
+        description: 'Uzmanlık alanları, ekip ve sık sorulan sorular sayfaları ile danışmanlık talep formu eklendi.',
+        deliverables: ['İçerik Sayfaları', 'Talep Formu']
       },
       {
-        title: 'Iyzico Sanal POS Online Vekalet & Harç Tahsilatı',
+        title: 'Çeviriler & Arama Motoru Ayarları',
         status: 'completed',
         date: '20 Eylül 2026',
-        description: 'Tek tıkla kredi kartıyla güvenli 3D Secure ödeme altyapısı devreye alındı.',
-        deliverables: ['Sanal POS Entegrasyonu', 'Otomatik E-Makbuz Üretici']
+        description: 'Çeviriler yerleştirildi; başlık, açıklama ve site haritası düzenlendi.',
+        deliverables: ['Çeviri Kontrolü', 'Site Haritası']
       },
       {
-        title: 'Açıkel Hukuk (acikellaw.com) Entegrasyonu & Canlı Lansman',
+        title: 'Canlıya Geçiş',
         status: 'in_progress',
         date: '02 Kasım 2026',
-        description: 'Açıkel Law kardeş domaini ile tek merkezden yönetilen içerik ağı aktif ediliyor.',
-        deliverables: ['Multi-Domain Routing', 'Canlı SSL Yapılandırması']
+        description: 'Alan adı yönlendirmesi ve SSL kurulumu yapılıyor.',
+        deliverables: ['Alan Adı Yönlendirmesi', 'SSL Kurulumu']
       }
     ],
     gitActivity: [
-      { hash: 'b4c5d6e', msg: 'feat(i18n): finalize German and Arabic legal disclaimer translations', time: '1 saat önce', branch: 'main' },
-      { hash: '8e9f0a1', msg: 'fix(iyzico): ensure callback URL handles multi-currency GBP and EUR', time: '12 saat önce', branch: 'main' }
+      { hash: 'b4c5d6e', msg: 'feat(i18n): Almanca ve Arapça yasal uyarı metinleri', time: '1 saat önce', branch: 'main' },
+      { hash: '8e9f0a1', msg: 'fix(form): talep formunda telefon doğrulaması', time: '12 saat önce', branch: 'main' }
     ],
     invoices: [
-      { no: 'YSN2026000000138', title: 'HG & Açıkel Çok Dilli Portal Tasarım & Geliştirme', amount: '₺160.000', status: 'paid' },
-      { no: 'YSN2026000000147', title: 'Sanal POS & Müvekkil Kasası Canlıya Geçiş', amount: '₺45.000', status: 'pending' }
+      { no: 'ORNEK-0006', title: 'Tasarım & Geliştirme', amount: '₺ 00.000', status: 'paid' },
+      { no: 'ORNEK-0007', title: 'Çeviri & Canlıya Geçiş', amount: '₺ 00.000', status: 'pending' }
     ]
   },
-  'YSN-SAMATYA-2026': {
-    code: 'YSN-SAMATYA-2026',
-    clientName: 'Tarihi Samatya Mezecisi Gıda Ltd.',
-    projectName: 'Tarihi Samatya Mezecisi B2B/B2C & QR POS',
-    domain: 'tarihisamatyamezecisi.com',
-    category: 'Gıda & Restoran SaaS',
+  'YSN-RESTORAN-2026': {
+    code: 'YSN-RESTORAN-2026',
+    clientName: 'Örnek Restoran (kurgusal)',
+    projectName: 'QR Menü & Online Sipariş Sitesi',
+    category: 'Restoran & E-Ticaret',
     overallProgress: 100,
-    currentSprint: 'Sprint Tamamlandı (Canlıda & Aktif Hizmet Veriyor)',
+    currentSprint: 'Tamamlandı (Canlıda, Bakım Aşamasında)',
     startDate: '10 Haziran 2026',
     targetLaunch: '15 Ekim 2026',
-    techStack: ['Next.js 16', 'React 19', 'Socket.io', 'Thermal Printer Driver', 'Tailwind CSS'],
+    techStack: ['Next.js', 'React', 'Node.js', 'Tailwind CSS'],
     team: [
-      { name: 'Yasin Yıldırım', role: 'Solutions Architect & Founder', avatar: '👨‍💼' },
-      { name: 'Eren K.', role: 'POS & Mutfak Entegrasyon Mühendisi', avatar: '🍳' }
+      { name: 'Proje Yöneticisi', role: 'Tek iletişim noktanız', avatar: '👤' },
+      { name: 'Web Geliştirici', role: 'Menü, sipariş ve yönetim paneli', avatar: '🍽️' }
     ],
     milestones: [
       {
-        title: 'QR Menü & Masadan Sipariş Arayüzü',
+        title: 'QR Menü',
         status: 'completed',
         date: '01 Temmuz 2026',
-        description: 'Müşterilerin telefon kamerasıyla menü açıp sipariş ilettiği mobil arayüz.',
-        deliverables: ['PWA Menü', 'Kategori & Varyasyon Motoru']
+        description: 'Müşterinin telefon kamerasıyla açtığı, kategorili ve fotoğraflı menü.',
+        deliverables: ['QR Menü Sayfası', 'QR Kod İndirme']
       },
       {
-        title: 'Akıllı Mutfak Ekranı (KDS) ve Termal Fiş Entegrasyonu',
+        title: 'Online Sipariş & Ödeme Adımı',
         status: 'completed',
         date: '10 Ağustos 2026',
-        description: 'Masanın siparişi verildiği anda mutfaktaki ve bardaki termal yazıcılardan anında fiş basımı.',
-        deliverables: ['ESC/POS Protokol Sürücüsü', 'WebSocket İletişim']
+        description: 'Sepet, sipariş verme ve müşterinin siparişini izlediği takip sayfası.',
+        deliverables: ['Sepet & Sipariş', 'Sipariş Takip Sayfası']
       },
       {
-        title: 'Soğuk Zincir Gurme E-Ticaret & Kurye Takip Motoru',
+        title: 'Yönetim Paneli & Mutfak Sipariş Ekranı',
         status: 'completed',
         date: '15 Eylül 2026',
-        description: 'İstanbul geneli soğuk meze teslimatı için canlı kurye harita takibi.',
-        deliverables: ['GPS Takip API', 'Soğuk Zincir Sıcaklık Uyarısı']
+        description: 'Ürün, kategori ve stok yönetimi; yeni siparişi sesli uyarıyla gösteren mutfak ekranı.',
+        deliverables: ['Ürün & Stok Yönetimi', 'Mutfak Sipariş Ekranı']
       },
       {
-        title: 'Resmi Canlı Lansman (tarihisamatyamezecisi.com)',
+        title: 'Canlıya Geçiş',
         status: 'completed',
         date: '15 Ekim 2026',
-        description: '3.500+ günlük sipariş hacmiyle kesintisiz canlı hizmet.',
-        deliverables: ['Canlı Domain & SSL', '%99.95 Uptime Garantisi']
+        description: 'Site işletmenin kendi alan adında yayına alındı.',
+        deliverables: ['Alan Adı & SSL']
       }
     ],
     gitActivity: [
-      { hash: 'c7d8e9f', msg: 'perf(pos): optimize socket reconnection on unstable restaurant wifi', time: '5 gün önce', branch: 'main' }
+      { hash: 'c7d8e9f', msg: 'fix(mutfak): yeni sipariş uyarı sesinin tekrar çalması', time: '5 gün önce', branch: 'main' }
     ],
     invoices: [
-      { no: 'YSN2026000000146', title: 'Restoran QR Menü & Mutfak Yazıcı Entegrasyonu', amount: '₺38.400', status: 'paid' }
+      { no: 'ORNEK-0008', title: 'QR Menü & Sipariş Sitesi', amount: '₺ 00.000', status: 'paid' }
     ]
   }
 };
 
+const DEFAULT_CODE = 'YSN-HUKUK-2026';
+
 export default function ClientPortalPage() {
-  const [projectCodeInput, setProjectCodeInput] = useState('YSN-KGLEX-2026');
-  const [selectedCode, setSelectedCode] = useState('YSN-KGLEX-2026');
+  const [projectCodeInput, setProjectCodeInput] = useState(DEFAULT_CODE);
+  const [selectedCode, setSelectedCode] = useState(DEFAULT_CODE);
   const [feedback, setFeedback] = useState('');
   const [feedbackSuccess, setFeedbackSuccess] = useState(false);
   const [codeError, setCodeError] = useState('');
@@ -316,7 +318,7 @@ export default function ClientPortalPage() {
     setTimeout(() => setNotice(''), 4000);
   };
 
-  const currentProject = mockProjects[selectedCode] || mockProjects['YSN-KGLEX-2026'];
+  const currentProject = mockProjects[selectedCode] || mockProjects[DEFAULT_CODE];
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -325,7 +327,7 @@ export default function ClientPortalPage() {
       setSelectedCode(clean);
       setCodeError('');
     } else {
-      setCodeError(`"${clean}" kodlu proje bulunamadı. Size iletilen YSN-XXXX-2026 biçimindeki kodu girin.`);
+      setCodeError(`"${clean}" kodlu örnek proje yok. Bu sayfa yalnız yukarıdaki örnek projeleri gösterir.`);
     }
   };
 
@@ -389,11 +391,21 @@ export default function ClientPortalPage() {
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+        {/* Örnek veri uyarısı: sayfadaki her şey kurgusal */}
+        <div role="note" className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900">
+          <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+          <p>
+            <strong>Örnek gösterim.</strong> Bu sayfa, hazırlanmakta olan müşteri portalının önizlemesidir. Buradaki
+            müşteriler, ekip, tarihler, faturalar ve tüm rakamlar kurgusaldır; gerçek bir müşteriye veya projeye ait
+            değildir. Fatura indirme ve geri bildirim düğmeleri gerçek bir işlem yapmaz.
+          </p>
+        </div>
+
         {/* Header & Code Switcher */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 mb-1">
-              <Sparkles className="w-4 h-4" /> Şeffaf & Canlı Yazılım Süreci Takibi
+              <Sparkles className="w-4 h-4" /> Müşteri Portalı Önizlemesi · Örnek Veri
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F]">
               {currentProject.projectName}
@@ -403,14 +415,7 @@ export default function ClientPortalPage() {
               <span>•</span>
               <span>Proje Kodu: <code className="bg-gray-100 px-2 py-0.5 rounded text-xs font-mono font-bold text-blue-600">{currentProject.code}</code></span>
               <span>•</span>
-              <a
-                href={`https://${currentProject.domain}`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-blue-600 hover:underline inline-flex items-center gap-1 font-medium"
-              >
-                {currentProject.domain} <ExternalLink className="w-3 h-3" />
-              </a>
+              <span>{currentProject.category}</span>
             </p>
           </div>
 
@@ -508,25 +513,25 @@ export default function ClientPortalPage() {
 
           <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-2xs">
             <div className="text-xs text-[#6E6E73] font-medium flex items-center gap-1.5">
-              <Server className="w-3.5 h-3.5 text-emerald-500" /> SLA & Çalışma Süresi
+              <Server className="w-3.5 h-3.5 text-emerald-500" /> Başlangıç Tarihi
             </div>
-            <div className="mt-2 text-2xl font-bold text-emerald-600 flex items-center gap-1.5">
-              %99.98 <span className="text-xs font-normal text-[#6E6E73]">Uptime</span>
+            <div className="mt-2 text-sm font-bold text-[#1D1D1F]">
+              {currentProject.startDate}
             </div>
             <div className="text-xs text-[#6E6E73] mt-2">
-              Ortalama Yanıt: <strong className="text-emerald-700">24ms (Edge)</strong>
+              Örnek tarih
             </div>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-2xs">
             <div className="text-xs text-[#6E6E73] font-medium flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-500" /> Güvenlik & KVKK Uyumu
+              <ShieldCheck className="w-3.5 h-3.5 text-blue-500" /> Teslimat Durumu
             </div>
-            <div className="mt-2 text-2xl font-bold text-blue-600 flex items-center gap-1.5">
-              A+ Seviye
+            <div className="mt-2 text-sm font-bold text-[#1D1D1F]">
+              {currentProject.milestones.filter(m => m.status === 'completed').length} / {currentProject.milestones.length} aşama tamamlandı
             </div>
             <div className="text-xs text-[#6E6E73] mt-2">
-              Sıfır Güvenlik Zafiyeti (OWASP Denetimli)
+              Örnek veri
             </div>
           </div>
         </div>
@@ -539,10 +544,10 @@ export default function ClientPortalPage() {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="text-lg font-bold text-[#1D1D1F]">Proje Fazları & Aşama Detayları</h2>
-                  <p className="text-xs text-[#6E6E73] mt-0.5">Sözleşme ve teknik şartname kapsamındaki teslimatlar</p>
+                  <p className="text-xs text-[#6E6E73] mt-0.5">Örnek aşamalar ve teslimatlar</p>
                 </div>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg border border-blue-200">
-                  Agile Scrum 2-Haftalık Sprintler
+                  Örnek Veri
                 </span>
               </div>
 
@@ -614,9 +619,9 @@ export default function ClientPortalPage() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <GitCommit className="w-4 h-4 text-purple-600" />
-                  <h3 className="text-sm font-bold text-[#1D1D1F]">Canlı Git Geliştirme Akışı</h3>
+                  <h3 className="text-sm font-bold text-[#1D1D1F]">Geliştirme Akışı (Örnek)</h3>
                 </div>
-                <span className="text-xs text-[#6E6E73] font-mono">YSNSOFT Private Repo (GitHub Enterprise)</span>
+                <span className="text-xs text-[#6E6E73] font-mono">Örnek kayıtlar</span>
               </div>
               <div className="space-y-2.5">
                 {currentProject.gitActivity.map((git, i) => (
@@ -647,7 +652,7 @@ export default function ClientPortalPage() {
             {/* Assigned Team */}
             <div className="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-xs">
               <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2 mb-4">
-                <Users className="w-4 h-4 text-blue-600" /> Atanan Yazılım Ekibi
+                <Users className="w-4 h-4 text-blue-600" /> Proje Ekibi (Örnek Roller)
               </h3>
               <div className="space-y-3">
                 {currentProject.team.map((member, i) => (
@@ -687,7 +692,7 @@ export default function ClientPortalPage() {
                 <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
                   <FileText className="w-4 h-4 text-emerald-600" /> Proje Faturaları
                 </h3>
-                <span className="text-xs text-[#6E6E73]">E-Fatura (GİB)</span>
+                <span className="text-xs text-[#6E6E73]">Örnek</span>
               </div>
               <div className="space-y-2.5">
                 {currentProject.invoices.map((inv, i) => (
@@ -709,7 +714,7 @@ export default function ClientPortalPage() {
                       <span className="text-xs font-bold text-blue-600">{inv.amount}</span>
                       <button
                         type="button"
-                        onClick={() => showNotice(`${inv.no} numaralı e-fatura PDF'i indirildi.`)}
+                        onClick={() => showNotice('Örnek gösterim: gerçek bir fatura indirilmez.')}
                         className="text-[11px] text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1"
                       >
                         <Download className="w-3 h-3" /> PDF İndir
@@ -726,12 +731,12 @@ export default function ClientPortalPage() {
                 <Send className="w-4 h-4 text-blue-600" /> Revizyon & Geri Bildirim Talebi
               </h3>
               <p className="text-xs text-[#6E6E73] mb-3">
-                Doğrudan Çözüm Mimarımız ve Lead Geliştiricimize iletilir.
+                Bu önizlemede mesaj gönderilmez. Gerçek talepleriniz için WhatsApp veya destek@ysnsoft.com.
               </p>
               {feedbackSuccess ? (
                 <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-                  Geri bildiriminiz Jira / Slack sprint panomuza başarıyla eklendi.
+                  Örnek gösterim: mesajınız gönderilmedi. Bize WhatsApp veya destek@ysnsoft.com üzerinden ulaşabilirsiniz.
                 </div>
               ) : (
                 <form onSubmit={handleSendFeedback} className="space-y-3">
@@ -739,14 +744,14 @@ export default function ClientPortalPage() {
                     rows={3}
                     value={feedback}
                     onChange={e => setFeedback(e.target.value)}
-                    placeholder="Örn: UYAP bot tarama saatlerinin 02:00 yerine 04:00'e çekilmesini rica ederiz..."
+                    placeholder="Örn: Ana sayfadaki iletişim formuna telefon alanı eklenmesini rica ederiz..."
                     className="w-full p-3 bg-[#F5F5F7] border border-gray-200 rounded-xl text-xs text-[#1D1D1F] focus:outline-none focus:border-blue-500 resize-none"
                   />
                   <button
                     type="submit"
                     className="w-full py-2.5 bg-[#0071E3] hover:bg-blue-600 text-white font-semibold text-xs rounded-xl transition-all shadow-xs"
                   >
-                    Talebi Sprint Panosuna İlet
+                    Örnek Talep Gönder
                   </button>
                 </form>
               )}

@@ -22,8 +22,8 @@ const tr = {
     {
       title: '3. Robotik & Yapay Zeka Çekirdeği',
       badge: 'Otonom Otomasyon',
-      tech: ['Python UYAP Botu', 'OCR Belge Ayrıştırıcı', 'Yerel LLM RAG', 'TensorFlow Cilt Analizi'],
-      description: 'KGLEX için UYAP portallarını 7/24 tarayan otonom robotlar ve Flamantyou için kamera görüntüsünden cilt tipini tespit eden yapay zeka modelleri.',
+      tech: ['Python UYAP Botu', 'OCR Belge Ayrıştırıcı', 'Yerel LLM RAG', 'Cilt Analizi & Ürün Önerisi'],
+      description: 'KGLEX için UYAP portallarını 7/24 tarayan otonom robotlar ve Flamantyou için fotoğraf ve kısa anketle ürün öneren cilt analizi aracı.',
     },
     {
       title: '4. Veri & Önbellek Mimarisi',
@@ -33,7 +33,7 @@ const tr = {
     },
     {
       title: '5. Kurumsal Güvenlik & KVKK',
-      badge: 'ISO 27001 Uyumlu',
+      badge: 'Şifreli Bağlantı',
       tech: ['TLS 1.3 & AES-256', 'Cloudflare WAF / Anti-DDoS', 'KVKK & GDPR Denetim Logları', 'Mobil E-İmza & KEP'],
       description: 'Avukatların müvekkil sırları ve e-ticaret kullanıcılarının ödeme bilgileri banka düzeyinde şifreleme ve sürekli güvenlik izleme protokolleriyle korunur.',
     },
@@ -41,7 +41,7 @@ const tr = {
   activeLabel: 'Aktif Katman Özellikleri',
   techLabel: 'Kullanılan Kütüphaneler & Motorlar:',
   callout: 'Sıfır Güven (Zero-Trust) & Otomatik Yedeklilik',
-  uptime: '99.99% Uptime',
+  uptime: 'Katmanlı Mimari',
 };
 
 export type Messages = typeof tr;
@@ -67,8 +67,8 @@ const en: Messages = {
     {
       title: '3. Robotics & AI Core',
       badge: 'Autonomous Automation',
-      tech: ['Python UYAP Bot', 'OCR Document Parser', 'Local LLM RAG', 'TensorFlow Skin Analysis'],
-      description: 'Autonomous bots that scan the UYAP portals (Turkey’s e-justice system) 24/7 for KGLEX, and AI models that detect skin type from a camera image for Flamantyou.',
+      tech: ['Python UYAP Bot', 'OCR Document Parser', 'Local LLM RAG', 'Skin Analysis & Product Advice'],
+      description: 'Autonomous bots that scan the UYAP portals (Turkey’s e-justice system) 24/7 for KGLEX, and a skin analysis tool for Flamantyou that recommends products from a photo and a short quiz.',
     },
     {
       title: '4. Data & Cache Architecture',
@@ -78,7 +78,7 @@ const en: Messages = {
     },
     {
       title: '5. Enterprise Security & KVKK',
-      badge: 'ISO 27001 Compliant',
+      badge: 'Encrypted Connections',
       tech: ['TLS 1.3 & AES-256', 'Cloudflare WAF / Anti-DDoS', 'KVKK & GDPR Audit Logs', 'Mobile E-Signature & KEP'],
       description: 'Lawyers’ client confidences and e-commerce users’ payment details are protected by bank-grade encryption and continuous security monitoring protocols.',
     },
@@ -86,7 +86,7 @@ const en: Messages = {
   activeLabel: 'Active Layer Details',
   techLabel: 'Libraries & Engines Used:',
   callout: 'Zero-Trust & Automatic Redundancy',
-  uptime: '99.99% Uptime',
+  uptime: 'Layered Architecture',
 };
 
 const de: Messages = {
@@ -110,8 +110,8 @@ const de: Messages = {
     {
       title: '3. Robotik- & KI-Kern',
       badge: 'Autonome Automatisierung',
-      tech: ['Python-UYAP-Bot', 'OCR-Dokumentenparser', 'Lokales LLM mit RAG', 'TensorFlow-Hautanalyse'],
-      description: 'Autonome Bots, die für KGLEX rund um die Uhr die UYAP-Portale (türkisches Justizportal) durchsuchen, und KI-Modelle, die für Flamantyou den Hauttyp aus dem Kamerabild erkennen.',
+      tech: ['Python-UYAP-Bot', 'OCR-Dokumentenparser', 'Lokales LLM mit RAG', 'Hautanalyse & Produktempfehlung'],
+      description: 'Autonome Bots, die für KGLEX rund um die Uhr die UYAP-Portale (türkisches Justizportal) durchsuchen, und ein Hautanalyse-Tool für Flamantyou, das anhand eines Fotos und eines kurzen Fragebogens Produkte empfiehlt.',
     },
     {
       title: '4. Daten- & Cache-Architektur',
@@ -121,7 +121,7 @@ const de: Messages = {
     },
     {
       title: '5. Unternehmenssicherheit & KVKK',
-      badge: 'ISO 27001-konform',
+      badge: 'Verschlüsselte Verbindung',
       tech: ['TLS 1.3 & AES-256', 'Cloudflare WAF / Anti-DDoS', 'KVKK- & DSGVO-Audit-Logs', 'Mobile E-Signatur & KEP'],
       description: 'Mandantengeheimnisse von Anwälten und Zahlungsdaten von E-Commerce-Nutzern werden durch Verschlüsselung auf Bankniveau und Protokolle zur kontinuierlichen Sicherheitsüberwachung geschützt.',
     },
@@ -129,7 +129,7 @@ const de: Messages = {
   activeLabel: 'Merkmale der aktiven Schicht',
   techLabel: 'Eingesetzte Bibliotheken & Engines:',
   callout: 'Zero-Trust & automatische Redundanz',
-  uptime: '99,99 % Uptime',
+  uptime: 'Schichtenarchitektur',
 };
 
 const ru: Messages = {
@@ -153,8 +153,8 @@ const ru: Messages = {
     {
       title: '3. Ядро роботизации и ИИ',
       badge: 'Автономная автоматизация',
-      tech: ['Python-бот для UYAP', 'OCR-парсер документов', 'Локальная LLM с RAG', 'Анализ кожи на TensorFlow'],
-      description: 'Автономные роботы, которые для KGLEX круглосуточно сканируют порталы UYAP (турецкая система электронного правосудия), и модели ИИ, определяющие для Flamantyou тип кожи по изображению с камеры.',
+      tech: ['Python-бот для UYAP', 'OCR-парсер документов', 'Локальная LLM с RAG', 'Анализ кожи и подбор средств'],
+      description: 'Автономные роботы, которые для KGLEX круглосуточно сканируют порталы UYAP (турецкая система электронного правосудия), и инструмент анализа кожи для Flamantyou, который подбирает средства по фотографии и короткой анкете.',
     },
     {
       title: '4. Архитектура данных и кэша',
@@ -164,7 +164,7 @@ const ru: Messages = {
     },
     {
       title: '5. Корпоративная безопасность и KVKK',
-      badge: 'Соответствует ISO 27001',
+      badge: 'Шифрованное соединение',
       tech: ['TLS 1.3 & AES-256', 'Cloudflare WAF / Anti-DDoS', 'Журналы аудита KVKK и GDPR', 'Мобильная э-подпись и KEP'],
       description: 'Тайны клиентов адвокатов и платёжные данные пользователей интернет-магазинов защищены шифрованием банковского уровня и протоколами непрерывного мониторинга безопасности.',
     },
@@ -172,7 +172,7 @@ const ru: Messages = {
   activeLabel: 'Характеристики активного уровня',
   techLabel: 'Используемые библиотеки и движки:',
   callout: 'Нулевое доверие (Zero-Trust) и автоматическое резервирование',
-  uptime: '99,99% Uptime',
+  uptime: 'Многоуровневая архитектура',
 };
 
 const ar: Messages = {
@@ -196,8 +196,8 @@ const ar: Messages = {
     {
       title: '3. نواة الروبوتات والذكاء الاصطناعي',
       badge: 'أتمتة ذاتية التشغيل',
-      tech: ['روبوت Python لـ UYAP', 'محلل مستندات OCR', 'LLM محلي مع RAG', 'تحليل البشرة عبر TensorFlow'],
-      description: 'روبوتات ذاتية التشغيل تمسح بوابات UYAP (نظام القضاء الإلكتروني التركي) على مدار الساعة لصالح KGLEX، ونماذج ذكاء اصطناعي تحدد نوع البشرة من صورة الكاميرا لصالح Flamantyou.',
+      tech: ['روبوت Python لـ UYAP', 'محلل مستندات OCR', 'LLM محلي مع RAG', 'تحليل البشرة واقتراح المنتجات'],
+      description: 'روبوتات ذاتية التشغيل تمسح بوابات UYAP (نظام القضاء الإلكتروني التركي) على مدار الساعة لصالح KGLEX، وأداة لتحليل البشرة لصالح Flamantyou تقترح المنتجات اعتمادًا على صورة واستبيان قصير.',
     },
     {
       title: '4. معمارية البيانات والتخزين المؤقت',
@@ -207,7 +207,7 @@ const ar: Messages = {
     },
     {
       title: '5. أمن المؤسسات و KVKK',
-      badge: 'متوافق مع ISO 27001',
+      badge: 'اتصال مشفّر',
       tech: ['TLS 1.3 & AES-256', 'Cloudflare WAF / Anti-DDoS', 'سجلات تدقيق KVKK و GDPR', 'توقيع إلكتروني عبر الهاتف و KEP'],
       description: 'تُحمى أسرار موكلي المحامين وبيانات الدفع لمستخدمي التجارة الإلكترونية بتشفير بمستوى البنوك وبروتوكولات مراقبة أمنية مستمرة.',
     },
@@ -215,7 +215,7 @@ const ar: Messages = {
   activeLabel: 'خصائص الطبقة النشطة',
   techLabel: 'المكتبات والمحركات المستخدمة:',
   callout: 'انعدام الثقة (Zero-Trust) واحتياط تلقائي',
-  uptime: '99.99% Uptime',
+  uptime: 'معمارية متعددة الطبقات',
 };
 
 export const architectureBlueprint: Record<Locale, Messages> = { tr, en, de, ru, ar };

@@ -21,7 +21,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
       answer: 'Absolutely. By default, our solutions are hosted on our high-security cloud infrastructure (IIS, Docker, Kubernetes, Cloudflare); however, for corporate law offices, municipalities and businesses that request it, we provide on-premise (in-house server) installation and dedicated database isolation.'
     },
     {
-      question: 'Is the Tarihi Samatya Mezecisi QR menu and restaurant POS system compatible with existing receipt printers?',
+      question: 'Is the Tarihi Samatya Mezecisi QR menu and ordering system compatible with existing receipt printers?',
       answer: 'The system we built for Tarihi Samatya Mezecisi has a QR menu, online ordering and a kitchen order screen that shows new orders with a sound alert. Receipt printer and POS integration depend on the business’s hardware and are clarified when preparing the quote.'
     },
     {
@@ -56,7 +56,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
       answer: 'Selbstverständlich. Unsere Lösungen werden standardmäßig in unserer hochsicheren Cloud-Infrastruktur (IIS, Docker, Kubernetes, Cloudflare) betrieben; für Wirtschaftskanzleien, Kommunen und Unternehmen, die dies wünschen, bieten wir jedoch eine On-Premise-Installation (auf dem unternehmenseigenen Server) und eine dedizierte Datenbankisolierung an.'
     },
     {
-      question: 'Ist das QR-Speisekarten- und Restaurant-POS-System von Tarihi Samatya Mezecisi mit vorhandenen Bondruckern kompatibel?',
+      question: 'Ist das QR-Speisekarten- und Bestellsystem von Tarihi Samatya Mezecisi mit vorhandenen Bondruckern kompatibel?',
       answer: 'Das System, das wir für Tarihi Samatya Mezecisi entwickelt haben, umfasst eine QR-Speisekarte, Online-Bestellung und einen Küchen-Bestellbildschirm, der neue Bestellungen mit Tonsignal anzeigt. Die Anbindung von Bondrucker und Kasse hängt von der vorhandenen Hardware ab und wird im Angebot geklärt.'
     },
     {
@@ -91,7 +91,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
       answer: 'Безусловно. По умолчанию наши решения размещаются в нашей облачной инфраструктуре с высоким уровнем защиты (IIS, Docker, Kubernetes, Cloudflare); однако для корпоративных юридических фирм, муниципалитетов и компаний, которым это требуется, мы обеспечиваем установку On-Premise (на внутреннем сервере компании) и отдельную изоляцию базы данных.'
     },
     {
-      question: 'Совместима ли система QR-меню и ресторанного POS Tarihi Samatya Mezecisi с имеющимися чековыми принтерами?',
+      question: 'Совместима ли система QR-меню и заказов Tarihi Samatya Mezecisi с имеющимися чековыми принтерами?',
       answer: 'Система, которую мы разработали для Tarihi Samatya Mezecisi, включает QR-меню, онлайн-заказ и кухонный экран, который показывает новые заказы со звуковым сигналом. Подключение чекового принтера и кассы зависит от оборудования заведения и уточняется при подготовке предложения.'
     },
     {
@@ -126,7 +126,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
       answer: 'بكل تأكيد. تُستضاف حلولنا افتراضيًا على بنيتنا السحابية عالية الأمان (IIS, Docker, Kubernetes, Cloudflare)؛ لكننا نوفّر لمكاتب المحاماة المؤسسية والبلديات والشركات التي تطلب ذلك تثبيتًا محليًا On-Premise (على خادم داخل الشركة) وعزلًا خاصًا لقاعدة البيانات.'
     },
     {
-      question: 'هل يتوافق نظام قائمة QR ونقاط البيع للمطاعم الخاص بـ Tarihi Samatya Mezecisi مع طابعات الإيصالات الحالية؟',
+      question: 'هل يتوافق نظام قائمة QR والطلبات الخاص بـ Tarihi Samatya Mezecisi مع طابعات الإيصالات الحالية؟',
       answer: 'يتضمن النظام الذي طوّرناه لـ Tarihi Samatya Mezecisi قائمة QR والطلب عبر الإنترنت وشاشة طلبات للمطبخ تعرض الطلبات الجديدة بتنبيه صوتي. أما ربط طابعة الإيصالات ونقطة البيع فيعتمد على أجهزة المنشأة ويُحدَّد عند إعداد العرض.'
     },
     {

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Multi-Tenant Emlak Portalı",
     "Tarihi Samatya Mezecisi",
     "Restoran QR Menü",
-    "Mutfak POS Sistemi",
+    "Online Sipariş Sistemi",
     "Flamantyou",
     "DMyacht",
     "Yat Kiralama Pazaryeri",

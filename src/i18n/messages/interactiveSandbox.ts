@@ -86,7 +86,7 @@ const tr = {
   flamant: {
     title: 'Flamantyou Yapay Zeka Cilt Analizi & Ürün Reçetesi Motoru',
     desc: 'Kamera taraması ve anket verileriyle kullanıcıya özel bakım protokolü çıkarır.',
-    badge: '%94 Doğruluk',
+    badge: 'Örnek Simülasyon',
     simulate: 'Cilt Tipini Simüle Edin:',
     types: {
       karma: 'Karma / Normal',
@@ -185,7 +185,7 @@ const en: Messages = {
   flamant: {
     title: 'Flamantyou AI Skin Analysis & Product Regimen Engine',
     desc: 'Builds a personalised care protocol from a camera scan and questionnaire data.',
-    badge: '94% accuracy',
+    badge: 'Sample simulation',
     simulate: 'Simulate a skin type:',
     types: {
       karma: 'Combination / Normal',
@@ -282,7 +282,7 @@ const de: Messages = {
   flamant: {
     title: 'Flamantyou KI-Hautanalyse & Engine für Pflegeempfehlungen',
     desc: 'Erstellt aus Kamerascan und Fragebogendaten ein individuelles Pflegeprotokoll.',
-    badge: '94 % Genauigkeit',
+    badge: 'Beispielsimulation',
     simulate: 'Simulieren Sie einen Hauttyp:',
     types: {
       karma: 'Mischhaut / Normal',
@@ -379,7 +379,7 @@ const ru: Messages = {
   flamant: {
     title: 'Flamantyou: ИИ-анализ кожи и модуль подбора средств',
     desc: 'Формирует индивидуальный протокол ухода на основе сканирования камерой и данных анкеты.',
-    badge: 'Точность 94 %',
+    badge: 'Пример симуляции',
     simulate: 'Смоделируйте тип кожи:',
     types: {
       karma: 'Комбинированная / нормальная',
@@ -476,7 +476,7 @@ const ar: Messages = {
   flamant: {
     title: 'Flamantyou: تحليل البشرة بالذكاء الاصطناعي ومحرّك وصفات المنتجات',
     desc: 'يستخلص بروتوكول عناية خاصًّا بالمستخدم اعتمادًا على المسح بالكاميرا وبيانات الاستبيان.',
-    badge: 'دقة 94%',
+    badge: 'محاكاة توضيحية',
     simulate: 'حاكوا نوع البشرة:',
     types: {
       karma: 'مختلطة / عادية',

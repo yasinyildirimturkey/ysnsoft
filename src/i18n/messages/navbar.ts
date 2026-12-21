@@ -30,7 +30,7 @@ const tr = {
     staffTitle: 'Personel & Yönetim',
     staffDesc: 'CRM, Posta Merkezi ve Kasa',
     portalTitle: 'Müşteri Portalı',
-    portalDesc: 'Canlı proje ve sprint takibi',
+    portalDesc: 'Örnek gösterim (önizleme)',
   },
   workspaceMenu: {
     adminTitle: 'Yönetim Konsolu',
@@ -74,7 +74,7 @@ const en: Messages = {
     staffTitle: 'Staff & Admin',
     staffDesc: 'CRM, Mail Center & Vault',
     portalTitle: 'Client Portal',
-    portalDesc: 'Live project & sprint tracking',
+    portalDesc: 'Sample preview',
   },
   workspaceMenu: {
     adminTitle: 'Admin Console',
@@ -116,7 +116,7 @@ const de: Messages = {
     staffTitle: 'Team & Verwaltung',
     staffDesc: 'CRM, Postfach & Tresor',
     portalTitle: 'Kundenportal',
-    portalDesc: 'Live-Projekt- & Sprint-Status',
+    portalDesc: 'Beispielansicht (Vorschau)',
   },
   workspaceMenu: {
     adminTitle: 'Verwaltungskonsole',
@@ -158,7 +158,7 @@ const ru: Messages = {
     staffTitle: 'Сотрудники и панель',
     staffDesc: 'CRM, почта и сейф',
     portalTitle: 'Клиентский портал',
-    portalDesc: 'Отслеживание проектов',
+    portalDesc: 'Демонстрационный пример',
   },
   workspaceMenu: {
     adminTitle: 'Панель управления',
@@ -200,7 +200,7 @@ const ar: Messages = {
     staffTitle: 'الموظفون والإدارة',
     staffDesc: 'CRM والبريد والخزنة',
     portalTitle: 'بوابة العملاء',
-    portalDesc: 'متابعة المشاريع المباشرة',
+    portalDesc: 'عرض تجريبي (معاينة)',
   },
   workspaceMenu: {
     adminTitle: 'لوحة الإدارة',

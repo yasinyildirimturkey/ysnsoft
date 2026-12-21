@@ -12,7 +12,7 @@ const tr = {
     },
     {
       title: 'Kurumsal Güvenlik & KVKK',
-      desc: 'Tüm veri tabanları şifrelenmiş (AES-256), otomatik yedeklenen ve ISO 27001 bilişim güvenliği yönergelerine tam uyumlu sunucularda barındırılır.',
+      desc: 'Bağlantılar TLS ile şifrelenir, veri tabanları düzenli yedeklenir. KVKK ve benzeri uyum gereklilikleri her projede ayrıca değerlendirilir.',
     },
     {
       title: 'Apple UI/UX Deneyimi',
@@ -47,7 +47,7 @@ const en: Messages = {
     },
     {
       title: 'Enterprise Security & KVKK',
-      desc: 'All databases are hosted on servers that are encrypted (AES-256), backed up automatically and fully compliant with ISO 27001 information security guidelines.',
+      desc: 'Connections are encrypted with TLS and databases are backed up regularly. Compliance requirements such as KVKK or GDPR are assessed separately for each project.',
     },
     {
       title: 'Apple UI/UX Experience',
@@ -79,7 +79,7 @@ const de: Messages = {
     },
     {
       title: 'Unternehmenssicherheit & KVKK',
-      desc: 'Alle Datenbanken liegen auf Servern, die verschlüsselt (AES-256) sind, automatisch gesichert werden und den ISO-27001-Richtlinien für Informationssicherheit vollständig entsprechen.',
+      desc: 'Verbindungen sind per TLS verschlüsselt, Datenbanken werden regelmäßig gesichert. Anforderungen wie DSGVO oder KVKK werden für jedes Projekt gesondert geprüft.',
     },
     {
       title: 'Apple-UI/UX-Erlebnis',
@@ -111,7 +111,7 @@ const ru: Messages = {
     },
     {
       title: 'Корпоративная безопасность и KVKK',
-      desc: 'Все базы данных размещены на серверах с шифрованием (AES-256), автоматическим резервным копированием и полным соответствием требованиям информационной безопасности ISO 27001.',
+      desc: 'Соединения шифруются по TLS, базы данных регулярно резервируются. Требования вроде KVKK или GDPR оцениваются отдельно для каждого проекта.',
     },
     {
       title: 'UI/UX в стиле Apple',
@@ -143,7 +143,7 @@ const ar: Messages = {
     },
     {
       title: 'أمان مؤسسي و KVKK',
-      desc: 'تُستضاف جميع قواعد البيانات على خوادم مشفّرة (AES-256) تُنسخ احتياطيًا تلقائيًا ومتوافقة تمامًا مع إرشادات أمن المعلومات ISO 27001.',
+      desc: 'تُشفَّر الاتصالات عبر TLS وتُنسخ قواعد البيانات احتياطيًا بانتظام. تُقيَّم متطلبات الامتثال مثل KVKK أو GDPR لكل مشروع على حدة.',
     },
     {
       title: 'تجربة Apple UI/UX',

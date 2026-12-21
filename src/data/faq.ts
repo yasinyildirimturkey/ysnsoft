@@ -29,7 +29,7 @@ export const FAQS: FaqItem[] = [
     answer: 'Kesinlikle. Çözümlerimiz standart olarak yüksek güvenlikli bulut altyapımızda (IIS, Docker, Kubernetes, Cloudflare) barındırılır; ancak talep eden kurumsal hukuk ofisleri, belediyeler ve işletmeler için On-Premise (şirket içi sunucu) kurulumu ve özel veri tabanı izolasyonu sağlıyoruz.'
   },
   {
-    question: 'Tarihi Samatya Mezecisi QR menü ve restoran POS sistemi mevcut fiş yazıcılarıyla uyumlu mu?',
+    question: 'Tarihi Samatya Mezecisi QR menü ve sipariş sistemi mevcut fiş yazıcılarıyla uyumlu mu?',
     answer: 'Tarihi Samatya Mezecisi için geliştirdiğimiz sistemde QR menü, online sipariş ve yeni siparişleri sesli uyarıyla gösteren bir mutfak sipariş ekranı var. Fiş yazıcısı ve kasa entegrasyonu işletmenin donanımına göre ayrıca değerlendirilir ve teklif aşamasında netleştirilir.'
   },
   {

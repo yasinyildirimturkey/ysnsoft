@@ -56,8 +56,8 @@ func (w *UyapWorker) ProcessCaseAudit(ctx context.Context, caseRef *LegalCase) (
     date: '22 Ekim 2026',
     isoDate: '2026-10-22',
     author: { name: 'Harita Müh. Danışman & YSN Ekibi', role: 'GIS Lead', avatar: '📐' },
-    summary: 'Masaüstü CAD programlarına bağlı kalmadan imar adalarının tarayıcıda parsellenmesi ve DOP hesabının 3D görselleştirilmesi için kurduğumuz WebGL ve PostGIS tabanlı yaklaşım.',
-    tags: ['WebGL', 'Three.js', 'PostGIS', 'Computational Geometry', 'HaritaPlan'],
+    summary: 'Masaüstü CAD programlarına bağlı kalmadan imar adalarının tarayıcıda parsellenmesi ve DOP hesabının 3D görselleştirilmesi için kurduğumuz WebGL tabanlı yaklaşım.',
+    tags: ['WebGL', 'Three.js', 'Computational Geometry', 'HaritaPlan'],
     content: {
       problem: 'Geleneksel imar uygulamalarında DOP (Düzenleme Ortaklık Payı) hesabı çoğunlukla Excel ve eski CAD eklentileriyle yapılıyor; yuvarlama ve veri aktarım hataları sonradan itirazlara konu olabiliyor.',
       solution: 'HaritaPlan’da kadastro parselleri ve kamu terk alanlarından DOP oranı hesaplanır, dağıtım sonuçları anında 3D olarak görselleştirilir. Hesap sonuçları resmi işlemden önce bir harita mühendisi tarafından kontrol edilmelidir.',
@@ -86,7 +86,7 @@ export function calculateDOP(kadastroParseller: KadastroParcel[], kamuTerkAlan: 
     tags: ['Next.js 16', 'React 19', 'Edge Network', 'Turbopack', 'Flamantyou'],
     content: {
       problem: 'Görsel yoğunluğu yüksek e-ticaret sitelerinde yavaş açılan sayfalar ziyaretçi kaybına ve daha yüksek reklam maliyetine yol açabiliyor.',
-      solution: 'Next.js 16 App Router ve React 19 akışlı SSR ile sayfa iskeletini önce gönderip ürün içeriğini arkadan akıttık. MediaPipe cilt analizi modelini ise tarayıcıda WebAssembly ile çalıştırdık.',
+      solution: 'Next.js 16 App Router ve React 19 akışlı SSR ile sayfa iskeletini önce gönderip ürün içeriğini arkadan akıttık. Cilt analizi aracında fotoğraf tarayıcıda işlenir; görsel sunucuya yüklenmez.',
       architectureSnippet: `// Next.js 16 App Router Partial Prerendering Config
 export const experimental_ppr = true;
 export const runtime = 'edge';

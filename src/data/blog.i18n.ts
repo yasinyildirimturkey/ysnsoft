@@ -28,7 +28,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'Article 18 of Turkish Zoning Law No. 3194: A Web-Based 3D Parcelling and DOP Calculation Algorithm',
       category: 'GIS & Computational Geometry',
       readTime: '8 min read',
-      summary: 'Our WebGL- and PostGIS-based approach to parcelling zoning blocks in the browser and visualizing the land readjustment contribution share (DOP) calculation in 3D, without being tied to desktop CAD programs.',
+      summary: 'Our WebGL-based approach to parcelling zoning blocks in the browser and visualizing the land readjustment contribution share (DOP) calculation in 3D, without being tied to desktop CAD programs.',
       authorName: 'Survey Engineering Consultant & YSN Team',
       authorRole: 'GIS Lead',
       problem: 'In conventional land readjustment practice, the calculation of the DOP (land readjustment contribution share) is mostly done with Excel and old CAD plug-ins; rounding and data transfer errors can later become the subject of objections.',
@@ -41,7 +41,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       summary: 'How did we use Partial Prerendering, streaming server rendering and image optimization to speed up image-heavy pages on the Flamantyou cosmetics platform?',
       authorRole: 'Frontend & Cloud Architect',
       problem: 'On image-heavy e-commerce sites, slow-loading pages can lead to lost visitors and higher advertising costs.',
-      solution: 'With the Next.js 16 App Router and React 19 streaming SSR, we sent the page skeleton first and streamed the product content in afterwards. We ran the MediaPipe skin analysis model in the browser with WebAssembly.'
+      solution: 'With the Next.js 16 App Router and React 19 streaming SSR, we sent the page skeleton first and streamed the product content in afterwards. In the skin analysis tool the photo is processed in the browser; the image is not uploaded to the server.'
     }
   },
 
@@ -59,7 +59,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'Art. 18 des türkischen Bebauungsgesetzes Nr. 3194: Webbasierter Algorithmus für 3D-Parzellierung und DOP-Berechnung',
       category: 'GIS & algorithmische Geometrie',
       readTime: '8 Min. Lesezeit',
-      summary: 'Unser Ansatz auf Basis von WebGL und PostGIS, mit dem Baublöcke ohne Bindung an Desktop-CAD-Programme im Browser parzelliert werden und die Berechnung des Umlegungsbeitrags (DOP) in 3D visualisiert wird.',
+      summary: 'Unser Ansatz auf Basis von WebGL, mit dem Baublöcke ohne Bindung an Desktop-CAD-Programme im Browser parzelliert werden und die Berechnung des Umlegungsbeitrags (DOP) in 3D visualisiert wird.',
       authorName: 'Berater für Vermessungsingenieurwesen & YSN-Team',
       authorRole: 'GIS Lead',
       problem: 'In der herkömmlichen Baulandumlegung wird der DOP (Umlegungsbeitrag) meist mit Excel und alten CAD-Erweiterungen berechnet; Rundungs- und Datenübertragungsfehler können später Gegenstand von Einsprüchen werden.',
@@ -72,7 +72,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       summary: 'Wie haben wir Partial Prerendering, gestreamtes Server-Rendering und Bildoptimierung genutzt, um bildlastige Seiten der Kosmetikplattform Flamantyou zu beschleunigen?',
       authorRole: 'Frontend & Cloud Architect',
       problem: 'Bei bildlastigen E-Commerce-Websites können langsam ladende Seiten zu Besucherverlusten und höheren Werbekosten führen.',
-      solution: 'Mit dem Next.js 16 App Router und dem Streaming-SSR von React 19 haben wir zuerst das Seitengerüst gesendet und die Produktinhalte anschließend nachgestreamt. Das MediaPipe-Modell für die Hautanalyse haben wir mit WebAssembly im Browser ausgeführt.'
+      solution: 'Mit dem Next.js 16 App Router und dem Streaming-SSR von React 19 haben wir zuerst das Seitengerüst gesendet und die Produktinhalte anschließend nachgestreamt. Im Hautanalyse-Tool wird das Foto im Browser verarbeitet; das Bild wird nicht auf den Server hochgeladen.'
     }
   },
 
@@ -90,7 +90,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'Статья 18 турецкого Закона о градостроительстве № 3194: веб-алгоритм 3D-парцелляции и расчёта DOP',
       category: 'ГИС и вычислительная геометрия',
       readTime: '8 мин чтения',
-      summary: 'Наш подход на базе WebGL и PostGIS: разбивка градостроительных кварталов на участки прямо в браузере и 3D-визуализация расчёта доли участия в перераспределении земель (DOP) без привязки к настольным CAD-программам.',
+      summary: 'Наш подход на базе WebGL: разбивка градостроительных кварталов на участки прямо в браузере и 3D-визуализация расчёта доли участия в перераспределении земель (DOP) без привязки к настольным CAD-программам.',
       authorName: 'Консультант по инженерной геодезии и команда YSN',
       authorRole: 'Руководитель направления ГИС',
       problem: 'В традиционной практике перераспределения земель расчёт DOP (доли участия в перераспределении) чаще всего выполняют в Excel и старых CAD-надстройках; ошибки округления и переноса данных впоследствии могут стать предметом возражений.',
@@ -103,7 +103,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       summary: 'Как мы использовали Partial Prerendering, потоковый серверный рендеринг и оптимизацию изображений, чтобы ускорить насыщенные изображениями страницы косметической платформы Flamantyou?',
       authorRole: 'Архитектор фронтенда и облачных решений',
       problem: 'На сайтах интернет-торговли с большим количеством изображений медленно загружающиеся страницы могут приводить к потере посетителей и росту расходов на рекламу.',
-      solution: 'С помощью Next.js 16 App Router и потокового SSR в React 19 мы сначала отправляли каркас страницы, а затем потоком догружали содержимое о товарах. Модель анализа кожи MediaPipe мы запускали в браузере с помощью WebAssembly.'
+      solution: 'С помощью Next.js 16 App Router и потокового SSR в React 19 мы сначала отправляли каркас страницы, а затем потоком догружали содержимое о товарах. В инструменте анализа кожи фотография обрабатывается в браузере; изображение не загружается на сервер.'
     }
   },
 
@@ -121,7 +121,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       title: 'المادة 18 من قانون الإعمار التركي رقم 3194: خوارزمية ويب للتقسيم ثلاثي الأبعاد وحساب DOP',
       category: 'نظم المعلومات الجغرافية والهندسة الحسابية',
       readTime: '8 دقائق قراءة',
-      summary: 'منهجنا القائم على WebGL و PostGIS لتقسيم الجزر التنظيمية إلى قطع داخل المتصفح وعرض حساب حصة المشاركة في التنظيم (DOP) بالأبعاد الثلاثة، من دون الارتباط ببرامج CAD المكتبية.',
+      summary: 'منهجنا القائم على WebGL لتقسيم الجزر التنظيمية إلى قطع داخل المتصفح وعرض حساب حصة المشاركة في التنظيم (DOP) بالأبعاد الثلاثة، من دون الارتباط ببرامج CAD المكتبية.',
       authorName: 'مستشار في هندسة المساحة وفريق YSN',
       authorRole: 'قائد فريق نظم المعلومات الجغرافية',
       problem: 'في تطبيقات التنظيم العمراني التقليدية يُجرى حساب DOP (حصة المشاركة في التنظيم) غالبًا باستخدام Excel وإضافات CAD القديمة؛ وقد تصبح أخطاء التقريب ونقل البيانات لاحقًا موضوعًا للاعتراضات.',
@@ -134,7 +134,7 @@ export const BLOG_TEXT: Record<ForeignLocale, Record<string, BlogText>> = {
       summary: 'كيف استفدنا من Partial Prerendering والتصيير المتدفق من الخادم وتحسين الصور لتسريع الصفحات الغنية بالصور في منصة Flamantyou لمستحضرات التجميل؟',
       authorRole: 'معماري الواجهات الأمامية والسحابة',
       problem: 'في مواقع التجارة الإلكترونية الغنية بالصور قد تؤدي الصفحات البطيئة التحميل إلى فقدان الزوار وارتفاع تكاليف الإعلانات.',
-      solution: 'باستخدام Next.js 16 App Router و SSR المتدفق في React 19 أرسلنا هيكل الصفحة أولًا ثم دفعنا محتوى المنتجات تباعًا. أما نموذج تحليل البشرة MediaPipe فشغّلناه داخل المتصفح بواسطة WebAssembly.'
+      solution: 'باستخدام Next.js 16 App Router و SSR المتدفق في React 19 أرسلنا هيكل الصفحة أولًا ثم دفعنا محتوى المنتجات تباعًا. وفي أداة تحليل البشرة تُعالَج الصورة داخل المتصفح ولا تُرفع إلى الخادم.'
     }
   }
 };

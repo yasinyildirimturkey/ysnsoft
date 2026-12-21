@@ -220,7 +220,7 @@ export const PRODUCTS: Product[] = [
       'B2B Kurumsal Bayi İskonto & Taksitli Sanal POS Portalı',
       'Yurtiçi & MNG Kargo Otomatik Barkod ve Çift Yönlü SMS Bildirimi'
     ],
-    techStack: ['Next.js', 'Prisma ORM', 'TensorFlow / AI', 'PostgreSQL', 'Tailwind'],
+    techStack: ['Next.js', 'Express', 'Prisma ORM', 'MySQL', 'Tailwind'],
     accentColor: '#EC4899',
     previewType: 'ecommerce',
     liveUrl: 'https://www.flamantyou.com',
@@ -252,8 +252,6 @@ export const PRODUCTS: Product[] = [
     previewType: 'tourism',
     liveUrl: 'https://www.dolphinbodrum.com',
     displayDomain: 'dolphinbodrum.com',
-    secondaryUrl: 'https://www.armbodrum.com',
-    secondaryDomain: 'armbodrum.com',
     realCodePath: 'D:\\web\\2026yy'
   },
   {
