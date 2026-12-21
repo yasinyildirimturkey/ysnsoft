@@ -1,5 +1,5 @@
 import { LOCALE_TAGS, type Locale } from '@/i18n/config';
-import { PRODUCTS, type Product } from '@/data/products';
+import { isListed, PRODUCTS, type Product } from '@/data/products';
 import { PRODUCT_TEXT } from '@/data/products.i18n';
 import { FAQS, type FaqItem } from '@/data/faq';
 import { FAQ_TEXT } from '@/data/faq.i18n';
@@ -16,7 +16,7 @@ export function getProducts(locale: Locale): Product[] {
   return PRODUCTS.map((p) => (text[p.id] ? { ...p, ...text[p.id] } : p));
 }
 
-export const getPortfolio = (locale: Locale): Product[] => getProducts(locale).filter((p) => !p.isDemo);
+export const getPortfolio = (locale: Locale): Product[] => getProducts(locale).filter(isListed);
 
 export const getLocalizedProduct = (locale: Locale, id: string): Product | undefined =>
   getPortfolio(locale).find((p) => p.id === id);

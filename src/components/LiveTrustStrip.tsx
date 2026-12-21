@@ -4,6 +4,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useLocale, useLocalePath, usePortfolio } from '@/i18n/I18nProvider';
 import type { Locale } from '@/i18n/config';
+import { isListed } from '@/data/products';
 
 const LABELS: Record<Locale, { eyebrow: string; all: string }> = {
   tr: { eyebrow: 'Canlıda çalışan projelerimiz', all: 'Tümünü gör' },
@@ -40,7 +41,7 @@ export default function LiveTrustStrip() {
           </div>
 
           <div className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-            {portfolio.filter((item) => !item.isDemo).map((item) => (
+            {portfolio.filter(isListed).map((item) => (
               <a
                 key={item.id}
                 href={lp(`/projeler/${item.id}`)}

@@ -31,7 +31,8 @@ export default function ProductBentoGrid({ onSelectProduct, onOpenContact }: Pro
   const [selectedFilter, setSelectedFilter] = useState<FilterId>('all');
   const t = useT('productBentoGrid');
   const lp = useLocalePath();
-  const PRODUCTS = useProducts();
+  // Örnek kurulumlar burada kalır; alan adı şu an erişilemeyen siteler (offlineSince) gösterilmez.
+  const PRODUCTS = useProducts().filter(p => !p.offlineSince);
 
   const filteredProducts = selectedFilter === 'all' 
     ? PRODUCTS 

@@ -42,6 +42,6 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'YSNSOFT’un canlıdaki projeleri hangileri?',
-    answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com), DMyacht (dmyacht.com) ve Dolphin Bodrum (dolphinbodrum.com). Her projenin ayrıntı sayfası ysnsoft.com/projeler adresindedir.'
+    answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com) ve DMyacht (dmyacht.com). Her projenin ayrıntı sayfası ysnsoft.com/projeler adresindedir.'
   }
 ];

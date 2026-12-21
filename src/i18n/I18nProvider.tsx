@@ -3,7 +3,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { localePath, type Locale } from '@/i18n/config';
 import type { Dict } from '@/i18n/dictionary';
-import type { Product } from '@/data/products';
+import { isListed, type Product } from '@/data/products';
 import type { FaqItem } from '@/data/faq';
 
 /**
@@ -42,7 +42,7 @@ export function useLocalePath(): (path?: string) => string {
 export const useProducts = (): Product[] => useI18n().dict.products;
 
 /** Etkin dilde canlı projeler (örnek kurulumlar hariç); PORTFOLIO yerine kullanılır */
-export const usePortfolio = (): Product[] => useI18n().dict.products.filter((p) => !p.isDemo);
+export const usePortfolio = (): Product[] => useI18n().dict.products.filter(isListed);
 
 /** Etkin dilde sık sorulan sorular; FAQS yerine kullanılır */
 export const useFaqs = (): FaqItem[] => useI18n().dict.faqs;

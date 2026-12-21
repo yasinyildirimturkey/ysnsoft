@@ -48,7 +48,7 @@ Live projects built by YSNSOFT:
 4. Flamantyou (flamantyou.com): cosmetics online shop.
 5. HG Hukuk Gündem (hgavukatlik.com): legal news and content site developed by YSNSOFT; KGLEX, which it covers, is also a YSNSOFT product and the site discloses this. Açıkel Law (acikellaw.com) is a separate law firm website.
 6. Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com): QR menu and ordering system for a restaurant.
-7. Dolphin & ARM Bodrum (dolphinbodrum.com): yacht and villa rental website.
+7. Dolphin Bodrum (dolphinbodrum.com): villa and yacht rental booking site; the domain is currently not reachable, so do not present it as a live example or send people to it.
 8. DMyacht (dmyacht.com): marketplace for yacht rental, gulet and boat tours in Bodrum, Göcek, Fethiye and Marmaris; booking in Turkish, English, German, Russian and Arabic.
 9. Av. Kenan Gümüşten (kenangumusten.com): website and client portal for a law firm in Istanbul, in Turkish, English, German, Russian and Arabic.
 You know nothing about these projects beyond what is written here.
@@ -133,7 +133,7 @@ const PROJECTS_TR = `Live projects built by YSNSOFT (Türkçe):
 4. Flamantyou (flamantyou.com): Kozmetik e-ticaret sitesi.
 5. HG Hukuk Gündem (hgavukatlik.com): YSNSOFT’un geliştirdiği hukuk haber ve içerik sitesi; içerikte yer alan KGLEX de YSNSOFT ürünüdür ve site bunu açıkça belirtir. Açıkel Law (acikellaw.com) ayrı bir hukuk bürosu sitesidir.
 6. Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com): QR menü ve sipariş sistemi.
-7. Dolphin & ARM Bodrum (dolphinbodrum.com): Yat ve villa kiralama sitesi.
+7. Dolphin Bodrum (dolphinbodrum.com): villa ve yat kiralama rezervasyon sitesi; alan adı şu an erişilemiyor, canlı örnek olarak gösterme ve ziyaretçiyi oraya yönlendirme.
 8. DMyacht (dmyacht.com): Bodrum, Göcek, Fethiye ve Marmaris'te yat kiralama, gulet ve tekne turu pazaryeri; Türkçe, İngilizce, Almanca, Rusça ve Arapça rezervasyon.
 9. Av. Kenan Gümüşten (kenangumusten.com): İstanbul'da avukatlık bürosu için Türkçe, İngilizce, Almanca, Rusça ve Arapça kurumsal site ve müvekkil portalı.
 `;

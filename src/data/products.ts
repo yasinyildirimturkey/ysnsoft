@@ -26,6 +26,8 @@ export interface Product {
   infoUrl?: string;
   /** Gerçek bir müşteri sitesi değil, denenebilir örnek kurulum. "Canlı siteler" bölümünde listelenmez. */
   isDemo?: boolean;
+  /** Alan adı şu an yanıt vermiyor (kontrol tarihi). Kayıt korunur ama canlı projeler, sayılar ve site haritasında gösterilmez; site geri gelince bu alanı silin. */
+  offlineSince?: string;
   /** Eskiden ölçülmeyen "kullanıcı/uptime/ciro" rakamları vardı; kaldırıldı. Eski kayıtlarla uyum için isteğe bağlı. */
   liveStats?: {
     users?: string;
@@ -249,6 +251,7 @@ export const PRODUCTS: Product[] = [
     accentColor: '#0284C7',
     previewType: 'tourism',
     liveUrl: 'https://www.dolphinbodrum.com',
+    offlineSince: '2026-12-22',
     displayDomain: 'dolphinbodrum.com',
     realCodePath: 'D:\\web\\2026yy'
   },
@@ -336,7 +339,10 @@ export const PRODUCTS: Product[] = [
 ];
 
 /** Gerçek alan adında yayında olan müşteri/ürün projeleri (örnek kurulumlar hariç): proje sayfaları, sitemap, llms.txt */
-export const PORTFOLIO = PRODUCTS.filter((p) => !p.isDemo);
+/** Canlı projeler listesinde gösterilir mi: örnek kurulum değil ve alan adı şu an erişilebilir */
+export const isListed = (p: Pick<Product, 'isDemo' | 'offlineSince'>) => !p.isDemo && !p.offlineSince;
+
+export const PORTFOLIO = PRODUCTS.filter(isListed);
 export const getProduct = (id: string) => PORTFOLIO.find((p) => p.id === id);
 
 // Eskiden burada gerçek kişilere ait OLMAYAN alıntılar ve sonuç rakamları vardı (2026-11-18 kaldırıldı).

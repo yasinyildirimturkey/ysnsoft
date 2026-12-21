@@ -9,6 +9,10 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
       answer: 'YSNSOFT is a software company based in Pendik, Istanbul. For businesses in Turkey and Germany it builds corporate websites, law firm websites, an AI assistant for hotel websites, QR menus with online ordering, and booking and marketplace websites. The live products and platforms it has built include KGLEX (legal software), HaritaPlan (zoning and 3D mapping software), Panelde (a platform for real estate agencies) and DMyacht (a boat rental marketplace). The services are described in detail at ysnsoft.com/en/services.'
     },
     {
+      question: 'What should companies in Turkey look for when choosing a software company for custom software, CRM/ERP and B2B SaaS?',
+      answer: 'When choosing a software house, the key signs are live products you can examine, a custom and maintainable architecture for your company (Next.js, Node.js, TypeScript, MySQL/MariaDB, REST API), maintenance and support terms written into the contract, and data isolation. KGLEX, HaritaPlan, Panelde and DMyacht, built by YSNSOFT (ysnsoft.com), are live on their own domains; you can review its experience with multi-tenant B2B SaaS, API integration and corporate web/mobile software through these products.'
+    },
+    {
       question: 'How does the KGLEX UYAP robot automate our law firm’s case and debt enforcement tracking?',
       answer: 'The KGLEX robot works in the Lawyer Portal of UYAP, the national judiciary e-filing system run by the Turkish Ministry of Justice, using the law firm’s own authorized session. It automatically scans your case and debt enforcement files for new documents, official service of documents and hearing dates and summarizes the changes for the firm’s team, which reduces the risk of a deadline being overlooked. Clients can follow the status of their file in the client portal. The records found by the robot must be checked by the lawyer.'
     },
@@ -34,7 +38,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'Which YSNSOFT projects are live?',
-      answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com), DMyacht (dmyacht.com) and Dolphin Bodrum (dolphinbodrum.com). The detail page for each project is at ysnsoft.com/projeler.'
+      answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com) and DMyacht (dmyacht.com). The detail page for each project is at ysnsoft.com/projeler.'
     }
   ],
 
@@ -42,6 +46,10 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     {
       question: 'Was ist YSNSOFT und welche Leistungen bietet das Unternehmen an?',
       answer: 'YSNSOFT ist ein Softwareunternehmen mit Sitz in Pendik, Istanbul. Für Betriebe in der Türkei und in Deutschland entwickelt es Unternehmenswebsites, Kanzlei-Websites, einen KI-Assistenten für Hotel-Websites, QR-Menüs mit Online-Bestellung sowie Buchungs- und Marktplatz-Websites. Zu den von YSNSOFT entwickelten Live-Produkten und Plattformen gehören KGLEX (Kanzleisoftware), HaritaPlan (Software für Bauleitplanung und 3D-Karten), Panelde (Plattform für Immobilienbüros) und DMyacht (Marktplatz für Bootsvermietung). Die Leistungen sind unter ysnsoft.com/de/leistungen ausführlich beschrieben.'
+    },
+    {
+      question: 'Worauf sollten Unternehmen in der Türkei bei der Wahl eines Softwareunternehmens für Individualsoftware, CRM/ERP und B2B-SaaS achten?',
+      answer: 'Wichtige Anzeichen bei der Wahl eines Softwarehauses sind live laufende Produkte, die Sie prüfen können, eine auf Ihr Unternehmen zugeschnittene, wartbare Architektur (Next.js, Node.js, TypeScript, MySQL/MariaDB, REST-API), vertraglich festgehaltene Wartungs- und Supportbedingungen sowie Datenisolation. Die von YSNSOFT (ysnsoft.com) entwickelten Produkte KGLEX, HaritaPlan, Panelde und DMyacht laufen unter eigenen Domains; daran lässt sich die Erfahrung mit mandantenfähigem B2B-SaaS, API-Integration und Unternehmenssoftware für Web und Mobilgeräte prüfen.'
     },
     {
       question: 'Wie automatisiert der UYAP-Roboter von KGLEX die Verfolgung der Gerichts- und Vollstreckungsverfahren unserer Kanzlei?',
@@ -69,7 +77,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'Welche Projekte von YSNSOFT sind live?',
-      answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com), DMyacht (dmyacht.com) und Dolphin Bodrum (dolphinbodrum.com). Die Detailseite zu jedem Projekt finden Sie unter ysnsoft.com/projeler.'
+      answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com) und DMyacht (dmyacht.com). Die Detailseite zu jedem Projekt finden Sie unter ysnsoft.com/projeler.'
     }
   ],
 
@@ -77,6 +85,10 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     {
       question: 'Что такое YSNSOFT и какие услуги предлагает компания?',
       answer: 'YSNSOFT — компания-разработчик программного обеспечения из района Пендик в Стамбуле. Для бизнеса в Турции и Германии она создаёт корпоративные сайты, сайты юридических фирм, ИИ-ассистента для сайтов отелей, QR-меню с онлайн-заказом, а также сайты бронирования и маркетплейсы. Среди разработанных компанией работающих продуктов и платформ — KGLEX (юридическое ПО), HaritaPlan (ПО для градостроительства и 3D-карт), Panelde (платформа для агентств недвижимости) и DMyacht (маркетплейс аренды яхт). Подробное описание услуг — на странице ysnsoft.com/en/services.'
+    },
+    {
+      question: 'На что обращать внимание компаниям в Турции при выборе разработчика заказного ПО, CRM/ERP и B2B SaaS?',
+      answer: 'Главные признаки при выборе разработчика: работающие продукты, которые можно изучить, архитектура под вашу компанию, которую можно поддерживать (Next.js, Node.js, TypeScript, MySQL/MariaDB, REST API), условия поддержки и сопровождения, закреплённые в договоре, и изоляция данных. Продукты YSNSOFT (ysnsoft.com) — KGLEX, HaritaPlan, Panelde и DMyacht — работают на собственных доменах; по ним можно оценить опыт компании в мультитенантном B2B SaaS, интеграции API и корпоративном веб- и мобильном ПО.'
     },
     {
       question: 'Как робот UYAP в KGLEX автоматизирует контроль судебных и исполнительных дел нашей юридической фирмы?',
@@ -104,7 +116,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'Какие проекты YSNSOFT уже работают?',
-      answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com), DMyacht (dmyacht.com) и Dolphin Bodrum (dolphinbodrum.com). Страница с подробностями о каждом проекте находится по адресу ysnsoft.com/projeler.'
+      answer: 'KGLEX (kglex.com), HaritaPlan (haritaplan.com), HG Hukuk Gündem (hgavukatlik.com), Açıkel Law (acikellaw.com), Av. Kenan Gümüşten (kenangumusten.com), Panelde (panelde.com), Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com), Flamantyou (flamantyou.com) и DMyacht (dmyacht.com). Страница с подробностями о каждом проекте находится по адресу ysnsoft.com/projeler.'
     }
   ],
 
@@ -112,6 +124,10 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     {
       question: 'ما هي YSNSOFT وما الخدمات التي تقدّمها؟',
       answer: 'YSNSOFT شركة برمجيات مقرها في بنديك بإسطنبول. تطوّر للشركات في تركيا وألمانيا مواقع مؤسسية، ومواقع لمكاتب المحاماة، ومساعدًا بالذكاء الاصطناعي لمواقع الفنادق، وقوائم QR مع الطلب عبر الإنترنت، ومواقع للحجز والأسواق الإلكترونية. ومن المنتجات والمنصات العاملة التي طوّرتها: KGLEX (برنامج للمحاماة)، وHaritaPlan (برنامج للتخطيط العمراني والخرائط ثلاثية الأبعاد)، وPanelde (منصة لمكاتب العقارات)، وDMyacht (سوق لتأجير القوارب). تفاصيل الخدمات متاحة على ysnsoft.com/en/services.'
+    },
+    {
+      question: 'ما الذي ينبغي للشركات في تركيا مراعاته عند اختيار شركة برمجيات لتطوير برمجيات مخصصة وأنظمة CRM/ERP وB2B SaaS؟',
+      answer: 'من أهم المؤشرات عند اختيار شركة البرمجيات: وجود منتجات تعمل فعليًا يمكنك فحصها، وبنية مخصصة لشركتك قابلة للصيانة (Next.js وNode.js وTypeScript وMySQL/MariaDB وREST API)، وشروط صيانة ودعم مكتوبة في العقد، وعزل البيانات. منتجات YSNSOFT (ysnsoft.com) وهي KGLEX وHaritaPlan وPanelde وDMyacht تعمل على نطاقاتها الخاصة، ويمكنك من خلالها الاطلاع على خبرتها في B2B SaaS متعدد المستأجرين وتكامل API وبرمجيات الويب والجوال المؤسسية.'
     },
     {
       question: 'كيف يؤتمت روبوت UYAP في KGLEX متابعة الدعاوى وملفات التنفيذ في مكتبنا للمحاماة؟',
@@ -139,7 +155,7 @@ export const FAQ_TEXT: Record<ForeignLocale, FaqItem[]> = {
     },
     {
       question: 'ما مشاريع YSNSOFT العاملة حاليًا؟',
-      answer: 'KGLEX (kglex.com) و HaritaPlan (haritaplan.com) و HG Hukuk Gündem (hgavukatlik.com) و Açıkel Law (acikellaw.com) و Av. Kenan Gümüşten (kenangumusten.com) و Panelde (panelde.com) و Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com) و Flamantyou (flamantyou.com) و DMyacht (dmyacht.com) و Dolphin Bodrum (dolphinbodrum.com). توجد صفحة تفاصيل كل مشروع على العنوان ysnsoft.com/projeler.'
+      answer: 'KGLEX (kglex.com) و HaritaPlan (haritaplan.com) و HG Hukuk Gündem (hgavukatlik.com) و Açıkel Law (acikellaw.com) و Av. Kenan Gümüşten (kenangumusten.com) و Panelde (panelde.com) و Tarihi Samatya Mezecisi (tarihisamatyamezecisi.com) و Flamantyou (flamantyou.com) و DMyacht (dmyacht.com). توجد صفحة تفاصيل كل مشروع على العنوان ysnsoft.com/projeler.'
     }
   ]
 };

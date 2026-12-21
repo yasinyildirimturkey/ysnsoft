@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Product } from '@/data/products';
+import { isListed, Product } from '@/data/products';
 import { useT, useLocale, useProducts } from '@/i18n/I18nProvider';
 import { fmt } from '@/i18n/format';
 import { 
@@ -33,8 +33,8 @@ export default function LiveSiteShowcase() {
   const t = useT('liveSiteShowcase');
   const locale = useLocale();
   const products = useProducts();
-  // Örnek kurulumlar (isDemo) gerçek müşteri sitesi olmadığı için bu bölümde gösterilmez.
-  const [allProducts, setAllProducts] = useState<Product[]>(() => products.filter(p => !p.isDemo));
+  // Örnek kurulumlar (isDemo) ve şu an erişilemeyen siteler (offlineSince) bu bölümde gösterilmez.
+  const [allProducts, setAllProducts] = useState<Product[]>(() => products.filter(isListed));
   const [selectedProduct, setSelectedProduct] = useState<Product>(products[0]);
   const [deviceView, setDeviceView] = useState<'desktop' | 'mobile'>('desktop');
   const [viewMode, setViewMode] = useState<'interactive' | 'proxy'>('interactive');
@@ -45,7 +45,10 @@ export default function LiveSiteShowcase() {
       .then(res => res.json())
       .then(json => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          const mapped: Product[] = json.data.map((s: any) => {
+          const mapped: Product[] = json.data.filter((s: { id?: string; domain?: string }) => {
+            const known = products.find(p => p.displayDomain === s.domain || p.id === s.id);
+            return !known || isListed(known);
+          }).map((s: any) => {
             const existing = products.find(p => p.displayDomain === s.domain || p.id === s.id);
             if (existing) {
               const merged = { ...existing, ...s, displayDomain: s.domain };
@@ -71,7 +74,7 @@ export default function LiveSiteShowcase() {
             };
           });
           // Panelde kayıtlı olmayan portföy projeleri de vitrinde kalsın
-          const missing = products.filter(p => !p.isDemo && !mapped.some(m => m.id === p.id || m.displayDomain === p.displayDomain));
+          const missing = products.filter(p => isListed(p) && !mapped.some(m => m.id === p.id || m.displayDomain === p.displayDomain));
           setAllProducts([...mapped, ...missing]);
         }
       })

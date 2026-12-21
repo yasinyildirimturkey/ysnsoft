@@ -46,12 +46,12 @@ const tr = {
     {
       tab: 'E-Ticaret',
       title: 'Özel e-ticaret, restoran ve turizm çözümleri',
-      desc: 'Fotoğraf ve kısa anketle cilt analizi, QR menü ve online sipariş, Bodrum villa/transfer rezervasyon sitesi.',
+      desc: 'Fotoğraf ve kısa anketle cilt analizi, QR menü ve online sipariş ve altı dilli tekne kiralama pazaryeri.',
       cta: 'Flamantyou & Samatya detayları',
       stats: [
         { label: 'Cilt analizi · Flamantyou', value: 'Fotoğraf & anket', note: 'ürün önerisi' },
         { label: 'QR menü · Samatya', value: 'Online sipariş', note: 'B2B + B2C' },
-        { label: 'Rezervasyon · Dolphin Bodrum', value: 'Villa & transfer', note: 'çok dilli' },
+        { label: 'Pazaryeri · DMyacht', value: 'Tekne kiralama', note: '6 dil' },
       ],
     },
   ],
@@ -111,12 +111,12 @@ const en: Messages = {
     {
       tab: 'E-Commerce',
       title: 'Custom e-commerce, restaurant and tourism solutions',
-      desc: 'Skin analysis from a photo and a short quiz, QR menus and online ordering, and a booking website for villas and transfers in Bodrum.',
+      desc: 'Skin analysis from a photo and a short quiz, QR menus and online ordering, and a boat rental marketplace in six languages.',
       cta: 'Flamantyou & Samatya details',
       stats: [
         { label: 'Skin analysis · Flamantyou', value: 'Photo & quiz', note: 'product recommendations' },
         { label: 'QR menu · Samatya', value: 'Online ordering', note: 'B2B + B2C' },
-        { label: 'Bookings · Dolphin Bodrum', value: 'Villas & transfers', note: 'multilingual' },
+        { label: 'Marketplace · DMyacht', value: 'Boat rental', note: '6 languages' },
       ],
     },
   ],
@@ -174,12 +174,12 @@ const de: Messages = {
     {
       tab: 'E-Commerce',
       title: 'Individuelle Lösungen für E-Commerce, Gastronomie und Tourismus',
-      desc: 'Hautanalyse per Foto und kurzem Fragebogen, QR-Speisekarte und Online-Bestellung sowie eine Buchungswebsite für Villen und Transfers in Bodrum.',
+      desc: 'Hautanalyse per Foto und kurzem Fragebogen, QR-Speisekarte und Online-Bestellung sowie ein Marktplatz für Bootsvermietung in sechs Sprachen.',
       cta: 'Details zu Flamantyou & Samatya',
       stats: [
         { label: 'Hautanalyse · Flamantyou', value: 'Foto & Fragebogen', note: 'Produktempfehlung' },
         { label: 'QR-Speisekarte · Samatya', value: 'Online-Bestellung', note: 'B2B + B2C' },
-        { label: 'Buchung · Dolphin Bodrum', value: 'Villa & Transfer', note: 'mehrsprachig' },
+        { label: 'Marktplatz · DMyacht', value: 'Bootsvermietung', note: '6 Sprachen' },
       ],
     },
   ],
@@ -237,12 +237,12 @@ const ru: Messages = {
     {
       tab: 'E-commerce',
       title: 'Индивидуальные решения для e-commerce, ресторанов и туризма',
-      desc: 'Анализ кожи по фотографии и короткой анкете, QR-меню и онлайн-заказ, а также сайт бронирования вилл и трансферов в Бодруме.',
+      desc: 'Анализ кожи по фотографии и короткой анкете, QR-меню и онлайн-заказ, а также маркетплейс аренды лодок на шести языках.',
       cta: 'Подробнее о Flamantyou и Samatya',
       stats: [
         { label: 'Анализ кожи · Flamantyou', value: 'Фото и анкета', note: 'подбор продуктов' },
         { label: 'QR-меню · Samatya', value: 'Онлайн-заказ', note: 'B2B + B2C' },
-        { label: 'Бронирование · Dolphin Bodrum', value: 'Виллы и трансферы', note: 'на нескольких языках' },
+        { label: 'Маркетплейс · DMyacht', value: 'Аренда лодок', note: '6 языков' },
       ],
     },
   ],
@@ -300,12 +300,12 @@ const ar: Messages = {
     {
       tab: 'التجارة الإلكترونية',
       title: 'حلول مخصصة للتجارة الإلكترونية والمطاعم والسياحة',
-      desc: 'تحليل البشرة عبر صورة واستبيان قصير، وقائمة QR والطلب عبر الإنترنت، وموقع لحجز الفلل وخدمات النقل في بودروم.',
+      desc: 'تحليل البشرة عبر صورة واستبيان قصير، وقائمة QR والطلب عبر الإنترنت، وسوق لتأجير القوارب بست لغات.',
       cta: 'تفاصيل Flamantyou و Samatya',
       stats: [
         { label: 'تحليل البشرة · Flamantyou', value: 'صورة واستبيان', note: 'اقتراح المنتجات' },
         { label: 'قائمة QR · Samatya', value: 'الطلب عبر الإنترنت', note: 'B2B + B2C' },
-        { label: 'الحجز · Dolphin Bodrum', value: 'فلل ونقل', note: 'متعدد اللغات' },
+        { label: 'سوق إلكتروني · DMyacht', value: 'تأجير القوارب', note: '6 لغات' },
       ],
     },
   ],

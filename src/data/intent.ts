@@ -169,7 +169,7 @@ export const INTENT_PAGES: IntentPage[] = [
   },
   {
     key: 'hotel-ai-assistant',
-    projects: ['bodrum-luxury', 'dmyacht'],
+    projects: ['dmyacht'],
     extraLink: { href: HOTEL_DEMO, label: { tr: 'Örnek otelde asistanı deneyin', en: 'Try the assistant on the sample hotel', de: 'Assistent am Beispielhotel testen' } },
     content: {
       tr: {
@@ -184,7 +184,7 @@ export const INTENT_PAGES: IntentPage[] = [
           { h: 'Nasıl kurulur?', p: 'Kurulum üç adımdır. Önce odalar, hizmetler ve kurallar için bilgi bankası otelle birlikte hazırlanır. Ardından asistan rezervasyon sistemine bağlanır: ilk bağlantı Elektra Web’in resmi API dokümanına göre geliştirildi; başka bir sistem kullanan otel için bağlantı o sistemin sunduğu erişime göre hazırlanır. Son olarak asistan mevcut siteye tek satır kodla eklenir; sitenin yeniden yapılması gerekmez. Yayından önce her otel için bir soru listesiyle test edilir.' },
           { h: 'Misafir verisi ve KVKK', p: 'Sohbetin başında aydınlatma metni gösterilir. Ad ve iletişim bilgisi yalnız misafir bir yetkiliyle görüşmek istediğinde, açık rızasıyla alınır. Kayıtlar otelin belirlediği süre sonunda silinir; misafir kendi sohbetini dilediği an silebilir. Sohbet metinleri cevap üretmek için yapay zekâ sağlayıcısına gönderilir; otel bunu kendi aydınlatma metninde belirtir.' },
           { h: 'Otel ne görür?', p: 'Yönetim panelinde sohbetler, verilen rezervasyon bağlantıları ve asistanın cevaplayamadığı sorular yer alır; her hafta e-postayla özet rapor gelir. Bilgi bankasını otel panelden günceller.' },
-          { h: 'Turizm tarafında başka neler yaptık?', p: 'YSNSOFT, Bodrum’da villa, yat kiralama ve transfer için çok dilli rezervasyon sitesi Dolphin Bodrum’u ve Bodrum, Göcek, Fethiye ve Marmaris’te tekne kiralama pazaryeri DMyacht’ı da geliştirdi; ikisi de kendi alan adında yayında.' },
+          { h: 'Turizm tarafında başka neler yaptık?', p: 'YSNSOFT, Bodrum, Göcek, Fethiye ve Marmaris’te tekne kiralama pazaryeri DMyacht’ı da geliştirdi; DMyacht altı dilde, kendi alan adında (dmyacht.com) yayındadır.' },
         ],
         points: ['Beş dilde arayüz ve cevap (Arapça sağdan sola)', 'Web sitesi ve WhatsApp Business hattında aynı asistan', 'Fiyat ve müsaitlik rezervasyon sisteminden; ilk bağlantı Elektra Web', 'Yalnız otelin onayladığı bilgilerle cevap', 'Rezervasyonu otelin kendi sayfasına yönlendirir', 'Cevaplanamayan soruları rızayla ekibe devreder', 'Mevcut siteye tek satır kodla eklenir'],
         faqs: [
@@ -210,7 +210,7 @@ export const INTENT_PAGES: IntentPage[] = [
           { h: 'How is it set up?', p: 'Setup takes three steps. First, the knowledge base for rooms, services and rules is prepared together with the hotel. Next, the assistant is connected to the booking system: the first connector was built to Elektra Web’s official API documentation, and for other systems the connection is prepared according to the access that system offers. Finally, it is added to the existing website with one line of code, so the site does not need to be rebuilt. Before launch it is tested with a list of questions for each hotel.' },
           { h: 'Guest data and privacy', p: 'A privacy notice is shown at the start of the chat. Name and contact details are collected only when the guest asks to speak to a person, and only with explicit consent. Records are deleted after a period the hotel sets, and guests can delete their own chat at any time. Chat texts are sent to an AI provider to generate answers; the hotel states this in its privacy notice.' },
           { h: 'What does the hotel see?', p: 'An admin panel with conversations, booking links sent and the questions the assistant could not answer, plus a weekly summary by email. The hotel updates the knowledge base from the panel.' },
-          { h: 'Other tourism projects', p: 'YSNSOFT also built Dolphin Bodrum, a multilingual booking site for villas, yacht rental and transfers in Bodrum, and DMyacht, a boat rental marketplace for Bodrum, Göcek, Fethiye and Marmaris; both are live on their own domains.' },
+          { h: 'Other tourism projects', p: 'YSNSOFT also built DMyacht, a boat rental marketplace for Bodrum, Göcek, Fethiye and Marmaris; it runs in six languages and is live on its own domain (dmyacht.com).' },
         ],
         points: ['Interface and answers in five languages (Arabic right-to-left)', 'The same assistant on the website and on WhatsApp Business', 'Prices and availability from the booking system; first connector: Elektra Web', 'Answers only from hotel-approved information', 'Sends bookings to the hotel’s own page', 'Hands unanswered questions to the team with consent', 'Added to an existing site with one line of code'],
         faqs: [
@@ -300,18 +300,18 @@ export const INTENT_PAGES: IntentPage[] = [
   },
   {
     key: 'booking-marketplace',
-    projects: ['dmyacht', 'bodrum-luxury', 'panelde-saas'],
+    projects: ['dmyacht', 'panelde-saas'],
     content: {
       tr: {
         slug: 'rezervasyon-pazaryeri-yazilimi',
         title: 'Rezervasyon ve Pazaryeri Sitesi Geliştirme',
-        description: 'YSNSOFT yat kiralama, turizm ve emlak gibi sektörlere özel rezervasyon ve pazaryeri siteleri geliştirir: DMyacht, Dolphin Bodrum ve Panelde. Örnekler ve sık sorulan sorular.',
+        description: 'YSNSOFT yat kiralama, turizm ve emlak gibi sektörlere özel rezervasyon ve pazaryeri siteleri geliştirir: DMyacht ve Panelde. Örnekler ve sık sorulan sorular.',
         h1: 'Sektöre özel rezervasyon ve pazaryeri sitesi',
         answer: 'YSNSOFT, yat kiralama, turizm ve emlak gibi sektörlere özel rezervasyon ve pazaryeri siteleri geliştiren İstanbul merkezli bir yazılım firmasıdır; tekne kiralama pazaryeri DMyacht ve emlak ofisleri platformu Panelde YSNSOFT’un işidir.',
         sections: [
           { h: 'Pazaryerinde neler olur?', p: 'Firmaların kendi ilanlarını yönettiği panel, müsaitlik takvimi, çevrim içi rezervasyon ve ödeme, misafirin talebini yazıp firmalardan teklif aldığı ters pazaryeri akışı, harita üzerinden arama ve çok dilli arayüz.' },
           { h: 'Örnek: DMyacht', p: 'DMyacht; Bodrum, Göcek, Fethiye ve Marmaris’te saatlik, günlük ve haftalık yat kiralama, gulet ile mavi tur ve günlük tekne turu ilanlarını bir araya getiren pazaryeridir. Altı dilde çalışır, denizde hava durumu ve harita katmanları içerir; dmyacht.com adresinde yayındadır.' },
-          { h: 'Örnek: Panelde ve Dolphin Bodrum', p: 'Panelde, emlak ofisleri için çok kiracılı (multi-tenant) ilan ve ofis yönetimi platformudur. Dolphin Bodrum, Bodrum’da villa ve yat kiralama ile transfer için çok dilli bir rezervasyon sitesidir.' },
+          { h: 'Örnek: Panelde', p: 'Panelde, emlak ofisleri için çok kiracılı (multi-tenant) ilan ve ofis yönetimi platformudur; her ofis kendi ilanlarını, müşterilerini ve ekibini ayrı bir alanda yönetir. panelde.com adresinde yayındadır.' },
         ],
         points: ['Firma paneli ve ilan yönetimi', 'Müsaitlik takvimi ve çevrim içi rezervasyon', 'Ters pazaryeri: talep yaz, teklif al', 'Harita ve hava durumu katmanları', 'Çok dilli, sağdan sola dil desteği dahil'],
         faqs: [
@@ -323,13 +323,13 @@ export const INTENT_PAGES: IntentPage[] = [
       en: {
         slug: 'booking-marketplace-development',
         title: 'Booking and Marketplace Website Development in Turkey',
-        description: 'YSNSOFT builds booking and marketplace websites for niches such as yacht charter, tourism and real estate: DMyacht, Dolphin Bodrum and Panelde. Examples and FAQ.',
+        description: 'YSNSOFT builds booking and marketplace websites for niches such as yacht charter, tourism and real estate: DMyacht and Panelde. Examples and FAQ.',
         h1: 'Booking and marketplace websites for niche industries',
         answer: 'YSNSOFT is an Istanbul-based software company that builds booking and marketplace websites for niches such as yacht charter, tourism and real estate; the boat rental marketplace DMyacht and the real estate platform Panelde are its work.',
         sections: [
           { h: 'What does a marketplace include?', p: 'A panel where companies manage their listings, an availability calendar, online booking and payment, a reverse marketplace where guests post a request and receive offers, map search and a multilingual interface.' },
           { h: 'Example: DMyacht', p: 'DMyacht brings together hourly, daily and weekly yacht charters, gulet blue cruises and day boat trips in Bodrum, Göcek, Fethiye and Marmaris. It runs in six languages, includes marine weather and map layers, and is live at dmyacht.com.' },
-          { h: 'Examples: Panelde and Dolphin Bodrum', p: 'Panelde is a multi-tenant listing and office management platform for real estate agencies. Dolphin Bodrum is a multilingual booking site for villa and yacht rental and transfers in Bodrum.' },
+          { h: 'Example: Panelde', p: 'Panelde is a multi-tenant listing and office management platform for real estate agencies; each agency manages its own listings, clients and team in a separate area. It is live at panelde.com.' },
         ],
         points: ['Company panel and listing management', 'Availability calendar and online booking', 'Reverse marketplace: post a request, get offers', 'Map and weather layers', 'Multilingual, including right-to-left'],
         faqs: [

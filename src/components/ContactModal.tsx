@@ -22,7 +22,7 @@ const PRODUCT_VALUES = [
   'Panelde Multi-Tenant SaaS',
   'Flamantyou Kozmetik AI',
   'Tarihi Samatya Mezecisi',
-  'Dolphin Bodrum Luxury',
+  'DMyacht',
   'Şirketimize Özel Yazılım',
 ];
 const BUDGET_VALUES = ['₺50.000 - ₺100.000', '₺100.000 - ₺300.000', '₺300.000 - ₺750.000', '₺750.000+'];
