@@ -1,5 +1,6 @@
 import { clientKey } from '@/lib/admin-auth';
-import { CITIES, cityBySlug, landingIndexable, SECTORS, sectorBySlug, type Sector } from '@/lib/landing';
+import { intentPath, intentsIn } from '@/data/intent';
+import { BUILDER_VS_CUSTOM, CITIES, cityBySlug, landingIndexable, localFaq, SECTORS, sectorBySlug, type Sector } from '@/lib/landing';
 import { notify } from '@/lib/notifications';
 import { contact, esc, formBody, notFound, page } from '@/lib/public-pages';
 import { rateLimit } from '@/lib/rate-limit';
@@ -66,6 +67,23 @@ function packagesHtml(pr: Pricing | null, sector: Sector | null) {
   <p class="mut" style="margin-top:10px">${esc(pr.vatNote)}</p></div>`;
 }
 
+/** Baukasten mı, yaptırmak mı: dürüst karşılaştırma kartı */
+function builderHtml() {
+  const b = BUILDER_VS_CUSTOM;
+  const list = (items: readonly string[]) => `<ul style="margin:4px 0 12px;padding-left:18px">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  return `<div class="card"><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p>
+  <p style="margin-bottom:0"><b>${esc(b.builder.h)}</b></p>${list(b.builder.items)}
+  <p style="margin-bottom:0"><b>${esc(b.custom.h)}</b></p>${list(b.custom.items)}
+  <p class="mut">${esc(b.note)}</p></div>`;
+}
+
+/** Ayrıntılı Almanca hizmet sayfalarına iç bağlantılar (src/data/intent.ts → de) */
+function moreHtml() {
+  const de = intentsIn('de').map((p) => p.content.de).filter((x) => x !== undefined);
+  if (!de.length) return '';
+  return `<div class="card"><h2>Mehr erfahren</h2><p class="mut">${de.map((x) => `<a href="${intentPath('de', x.slug)}">${esc(x.h1)}</a>`).join(' · ')}</p></div>`;
+}
+
 async function render(slug: string[], done = false, error = '') {
   const index = landingIndexable();
   const opts = (title: string, desc: string, path: string, extra = '') => ({
@@ -78,9 +96,12 @@ async function render(slug: string[], done = false, error = '') {
 
   // Dizin
   if (slug.length === 0) {
-    const body = `<div class="card"><h1>Websites für lokale Betriebe</h1><p>Wir gestalten Websites für kleine Betriebe in ${CITIES.map((x) => esc(x.name)).join(', ')} – mit Entwurf vorab und persönlichem Termin vor Ort.</p></div>
-<div class="card"><h2>Branchen</h2><ul class="f">${SECTORS.map((s) => `<li><span><a href="${BASE}/${s.slug}"><b>${esc(s.title)}</b></a><br><span class="mut">${CITIES.map((x) => `<a href="${BASE}/${s.slug}/${x.slug}">${esc(x.name)}</a>`).join(' · ')}</span></span></li>`).join('')}</ul></div>`;
-    return page('Websites für lokale Betriebe', body, 200, null, opts('Websites für lokale Betriebe', 'Websites für Restaurants, Friseure, Handwerk und weitere lokale Betriebe – mit kostenlosem Entwurf vorab.', BASE));
+    const body = `<div class="card"><h1>Websites für lokale Betriebe</h1><p>Wir gestalten Websites für kleine Betriebe in ${CITIES.map((x) => esc(x.name)).join(', ')} – mit Entwurf vorab und persönlichem Termin vor Ort.</p>
+<p>YSNSOFT ist ein Softwareunternehmen aus Istanbul. Ihre Website wird individuell gebaut, auf einem Server in Deutschland gehostet und nach dem Start von uns gepflegt – als Alternative zum Baukasten, wenn Sie sich nicht selbst um Aufbau und Technik kümmern möchten.</p></div>
+<div class="card"><h2>Branchen</h2><ul class="f">${SECTORS.map((s) => `<li><span><a href="${BASE}/${s.slug}"><b>${esc(s.title)}</b></a><br><span class="mut">${CITIES.map((x) => `<a href="${BASE}/${s.slug}/${x.slug}">${esc(x.name)}</a>`).join(' · ')}</span></span></li>`).join('')}</ul></div>
+${builderHtml()}
+${moreHtml()}`;
+    return page('Websites für lokale Betriebe', body, 200, null, opts('Websites für lokale Betriebe', 'Websites für Restaurants, Friseure, Handwerk und weitere lokale Betriebe: individuell gebaut, in Deutschland gehostet, mit kostenlosem Entwurf vorab. Wann ein Baukasten genügt.', BASE));
   }
 
   const sector = sectorBySlug(slug[0]);
@@ -95,6 +116,12 @@ async function render(slug: string[], done = false, error = '') {
     '@context': 'https://schema.org', '@type': 'Service', name: title, serviceType: 'Webdesign',
     provider: { '@type': 'Organization', name: 'YSNSOFT', url: SITE },
     areaServed: city ? { '@type': 'City', name: city.name } : CITIES.map((x) => ({ '@type': 'City', name: x.name })),
+  }).replace(/</g, '\\u003c')}</script>`;
+  // Görünen SSS ile FAQPage JSON-LD aynı listeden üretilir
+  const faqs: [string, string][] = [localFaq(sector, city?.name ?? null), ...sector.faq];
+  const faqLd = `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   }).replace(/</g, '\\u003c')}</script>`;
 
   const body = `
@@ -114,12 +141,14 @@ async function render(slug: string[], done = false, error = '') {
   <li><b>Online</b> – wir kümmern uns um Hosting, Domain und Wartung.</li>
 </ol></div>
 ${packagesHtml(pr, sector)}
-<div class="card"><h2>Häufige Fragen</h2>${sector.faq.map(([q, a]) => `<details style="border-top:1px solid #eee;padding:10px 0"><summary><b>${esc(q)}</b></summary><p style="margin-top:6px">${esc(a)}</p></details>`).join('')}</div>
+${builderHtml()}
+<div class="card"><h2>Häufige Fragen</h2>${faqs.map(([q, a]) => `<details style="border-top:1px solid #eee;padding:10px 0"><summary><b>${esc(q)}</b></summary><p style="margin-top:6px">${esc(a)}</p></details>`).join('')}</div>
 ${form(sector, city?.name ?? null, done, error)}
 <div class="card"><h2>${city ? `Weitere Branchen in ${esc(city.name)}` : 'Städte'}</h2><p class="mut">${city
     ? SECTORS.filter((s) => s.key !== sector.key).map((s) => `<a href="${BASE}/${s.slug}/${city.slug}">${esc(s.title)}</a>`).join(' · ')
-    : CITIES.map((x) => `<a href="${BASE}/${sector.slug}/${x.slug}">${esc(sector.title)} in ${esc(x.name)}</a>`).join(' · ')}</p></div>`;
-  return page(title, body, 200, null, opts(title, desc, path, ld));
+    : CITIES.map((x) => `<a href="${BASE}/${sector.slug}/${x.slug}">${esc(sector.title)} in ${esc(x.name)}</a>`).join(' · ')}</p></div>
+${moreHtml()}`;
+  return page(title, body, 200, null, opts(title, desc, path, ld + faqLd));
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
