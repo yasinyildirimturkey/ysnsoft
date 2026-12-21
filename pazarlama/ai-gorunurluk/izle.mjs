@@ -55,9 +55,42 @@ if (!sorular.length) { console.error(`"${KUME}" kümesinde soru yok (${dosyaAdi}
 async function postJson(url, govde, basliklar) {
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...basliklar }, body: JSON.stringify(govde), signal: AbortSignal.timeout(180_000) });
   const metin = await r.text();
-  if (!r.ok) throw new Error(`HTTP ${r.status}: ${metin.slice(0, 300)}`);
+  if (!r.ok) {
+    // durum/govde/bekle: hataSinifla() kesik mesaj yerine tam gövdeye bakar; bekle = Retry-After (sn)
+    const bekle = r.headers.get('retry-after');
+    throw Object.assign(new Error(`HTTP ${r.status}: ${metin.slice(0, 300)}`), { durum: r.status, govde: metin, bekle: bekle === null ? NaN : Number(bekle) });
+  }
   return JSON.parse(metin);
 }
+
+// (21.12.2026) Hata sınıflandırma. KALICI türlerde (kota | model | yetki) aynı çalıştırmada kalan sorular da aynı hatayı
+// alır: sağlayıcı ilk hatada atlanır, günlüğe TEK satır yazılır, raporda "ölçülemedi" görünür. GEÇİCİ türler (hiz | gecici)
+// kısa beklemeyle yeniden denenir. Yalnız mesajla da çalışır ({ message: 'HTTP 402: …' }): eski raporların satırları için.
+//   kota   → kredi/bakiye/harcama limiti bitti (HTTP 402; 429 + insufficient_quota; "credit balance is too low" …)
+//   model  → model kullanımdan kalkmış / bulunamıyor (404 model_not_found)
+//   yetki  → API anahtarı geçersiz (401)
+//   hiz    → sıradan hız sınırı (429, kota değil)      gecici → sunucu yoğun (503/529)
+const KOTA_DESENI = /insufficient_quota|billing_hard_limit|billing_not_active|spending[-_ ]limit|\b(?:no|out of|insufficient) credits?\b|credits? (?:are |is |have been |has been )?(?:depleted|exhausted)|credit balance is too low|prepayment|payment required|insufficient (?:funds|balance)|\b(?:usage|spend|spending|monthly) limits?\b/;
+function hataSinifla(e) {
+  const mesaj = String(e?.message || '');
+  const durum = e?.durum ?? Number((/^HTTP (\d{3})/.exec(mesaj) || [])[1] || 0);
+  const govde = String(e?.govde ?? mesaj.replace(/^HTTP \d{3}:\s*/, ''));
+  const g = govde.toLowerCase();
+  let kod = '';
+  try { const j = JSON.parse(govde); kod = [j.error?.code, j.code, j.error?.type, j.error?.status, j.type].find((k) => typeof k === 'string' && k) || ''; } catch { /* JSON değil ya da kesik */ }
+  if (!kod) kod = (/"(?:code|type|status)"\s*:\s*"([^"]+)"/.exec(govde) || [])[1] || '';
+  const sonuc = (tur, neden) => ({ tur, neden, kalici: ['kota', 'model', 'yetki'].includes(tur), etiket: `HTTP ${durum}${kod ? ` ${kod}` : ''}` });
+  if (!durum) return { tur: 'diger', neden: 'hata', kalici: false, etiket: mesaj.slice(0, 80) };
+  if (durum === 402 || (durum < 500 && KOTA_DESENI.test(g))) return sonuc('kota', /spending[-_ ]limit/.test(g) ? 'harcama limiti' : 'kredi/kota bitti');
+  // Gemini 429: hız sınırı da "exceeded your current quota" der; yalnız günlük kota ya da limit 0 kalıcı sayılır.
+  if (durum === 429 && /perday|per day|limit: 0\b/.test(g)) return sonuc('kota', 'günlük kota doldu');
+  if (durum === 429) return sonuc('hiz', 'hız sınırı');
+  if (durum === 404 && /model_not_found|deprecated|decommissioned|model.{0,80}(?:not found|does not exist)|not_found_error/.test(g)) return sonuc('model', 'model kullanımdan kalkmış/bulunamadı');
+  if (durum === 401 || /invalid_api_key|incorrect api key|api key not valid/.test(g)) return sonuc('yetki', 'API anahtarı geçersiz');
+  if (durum === 503 || durum === 529) return sonuc('gecici', 'sunucu yoğun');
+  return sonuc('diger', 'hata');
+}
+const bekleMs = (ms) => new Promise((c) => setTimeout(c, ms));
 
 // OpenAI Responses biçimi (OpenAI + xAI ortak): output[].content[].text + url_citation açıklamaları
 function responsesAyikla(d) {
@@ -122,6 +155,8 @@ const SAGLAYICILAR = {
       try {
         return responsesAyikla(await postJson('https://api.x.ai/v1/responses', { model, input: soru, tools: [{ type: 'web_search' }, { type: 'x_search' }] }, basliklar));
       } catch (e) { // aramalı uç desteklenmiyorsa aramasız sohbete düş (raporda işaretlenir)
+        // Kredi/anahtar/hız sınırı hatasında aramasız uç da aynı hatayı verir: boşuna ikinci istek atma.
+        if (['kota', 'yetki', 'hiz', 'gecici'].includes(hataSinifla(e).tur)) throw e;
         const d = await postJson('https://api.x.ai/v1/chat/completions', { model, messages: [{ role: 'user', content: soru }] }, basliklar);
         return { metin: d.choices?.[0]?.message?.content || '', kaynaklar: d.citations || [], not: `aramasız: ${e.message.slice(0, 80)}` };
       }
@@ -193,11 +228,27 @@ const tarih = new Date().toISOString().slice(0, 10);
 const sonuclar = [];
 for (const [ad, s] of aktif) {
   const model = s.model();
+  let kalici = null; // { hata, sinif }: kredi/model/anahtar hatası → kalan sorular sorulmaz
   for (let i = 0; i < sorular.length; i++) {
     const soru = sorular[i];
+    if (kalici) { // sorulmadı; geçmişte/karşılaştırmada sıradan hata satırı gibi durur (yanlış "düştü" üretmez)
+      sonuclar.push({ saglayici: ad, model, soruNo: i + 1, soru, hata: kalici.hata, hataTuru: kalici.sinif.tur, atlandi: true });
+      continue;
+    }
     process.stdout.write(`${ad} #${i + 1} … `);
     try {
-      const { metin, kaynaklar, not } = await s.sor(soru, model);
+      // Sıradan hız sınırı (429) / sunucu yoğun (503, 529): en çok 2 kez, Retry-After ya da 15 sn → 45 sn bekleyip yeniden sor.
+      let yanit;
+      for (let deneme = 0; ; deneme++) {
+        try { yanit = await s.sor(soru, model); break; } catch (e) {
+          const sinif = hataSinifla(e);
+          if (deneme >= 2 || !['hiz', 'gecici'].includes(sinif.tur)) throw e;
+          const sn = Number.isFinite(e.bekle) ? Math.min(Math.max(e.bekle, 1), 90) : [15, 45][deneme];
+          process.stdout.write(`${sinif.neden}, ${sn} sn bekleniyor … `);
+          await bekleMs(sn * 1000);
+        }
+      }
+      const { metin, kaynaklar, not } = yanit;
       const c = cozumle(metin, kaynaklar);
       // Marka sorunun içinde geçiyorsa ("KGLEX nedir?") cevapta adın geçmesi bir şey kanıtlamaz (model "bulamadım" da
       // diyebilir): bu sorularda yalnız kglex.com kaynak gösterildiyse "anıldı" sayılır.
@@ -205,8 +256,13 @@ for (const [ad, s] of aktif) {
       sonuclar.push({ saglayici: ad, model, soruNo: i + 1, soru, ...c, not, metin, kaynaklar });
       console.log(c.kglexGeciyor ? `${marka.ad} ✓ (${c.sira}. sırada${c.kglexKaynak ? ', kaynak' : ''})` : `${marka.ad} yok [${c.anilanlar.join(', ') || '-'}]`);
     } catch (e) {
-      sonuclar.push({ saglayici: ad, model, soruNo: i + 1, soru, hata: e.message });
-      console.log(`HATA ${e.message.slice(0, 120)}`);
+      const sinif = hataSinifla(e);
+      sonuclar.push({ saglayici: ad, model, soruNo: i + 1, soru, hata: e.message, hataTuru: sinif.tur });
+      if (sinif.kalici) {
+        kalici = { hata: e.message, sinif };
+        const kalan = sorular.length - i - 1;
+        console.log(`ölçülemedi\n${ad}: ${sinif.neden} (${sinif.etiket}) — bu sağlayıcı atlandı${kalan ? ` (kalan ${kalan} soru sorulmadı)` : ''}`);
+      } else console.log(`HATA ${e.message.slice(0, 120)}`);
     }
   }
 }
@@ -237,21 +293,42 @@ const gecerli = sonuclar.filter((s) => !s.hata);
 const oran = (liste) => (liste.length ? `${liste.filter((s) => s.kglexGeciyor).length}/${liste.length}` : '-');
 const anilmaSayimi = {};
 for (const s of gecerli) for (const a of s.anilanlar) anilmaSayimi[a] = (anilmaSayimi[a] || 0) + 1;
+// (21.12.2026) Sağlayıcı durumu: hiç geçerli yanıtı olmayan sağlayıcı "ölçülemedi" sayılır (neden: ilk hatanın sınıfı).
+// Satırdaki hata metninden türetilir; böylece aynı gün birleştirilen eski satırlar için de doğru çıkar.
+const durumlar = aktif.map(([ad]) => {
+  const hepsi = sonuclar.filter((s) => s.saglayici === ad);
+  const iyi = hepsi.filter((s) => !s.hata);
+  const hatali = hepsi.filter((s) => s.hata);
+  const kaliciSatir = hatali.map((s) => hataSinifla({ message: s.hata })).find((x) => x.kalici);
+  const neden = kaliciSatir ? `${kaliciSatir.neden}, ${kaliciSatir.etiket}` : hatali.length ? hataSinifla({ message: hatali[0].hata }).etiket : '';
+  return { ad, model: hepsi[0]?.model || '-', iyi, hataSayisi: hatali.length, neden, olculemedi: hepsi.length > 0 && !iyi.length };
+});
+const olculemeyen = durumlar.filter((d) => d.olculemedi);
+const kismi = durumlar.filter((d) => !d.olculemedi && d.hataSayisi);
+const olculemeyenAdlar = new Set(olculemeyen.map((d) => d.ad));
 const md = [
   `# Yapay zekâ görünürlük raporu — ${marka.ad} — ${tarih}${KUME === 'genel' ? '' : ` (${KUME} soruları)`}`, '',
   `${marka.ad} anılma: **${oran(gecerli)}** yanıt${onceki ? ` (önceki ${onceki.tarih}: ${oran(onceki.sonuclar.filter((s) => !s.hata))})` : ''}`,
-  atlanan.length ? `Atlanan: ${atlanan.join(', ')}` : '', '',
+  atlanan.length ? `Atlanan: ${atlanan.join(', ')}` : '',
+  ...(olculemeyen.length ? ['', `⚠ Ölçülemeyen sağlayıcılar: ${olculemeyen.map((d) => `${d.ad} (${d.neden})`).join('; ')}. Bu sağlayıcılar anılma oranına dahil değildir; önceki raporla karşılaştırırken paydaya dikkat edin.`] : []),
+  ...(kismi.length ? ['', `⚠ Kısmen ölçülen: ${kismi.map((d) => `${d.ad} (${d.hataSayisi} soru yanıtsız: ${d.neden})`).join('; ')}`] : []),
+  '',
   '## Sağlayıcı bazında', '', `| Sağlayıcı | Model | ${marka.ad} anıldı | ${marka.alanAdi} kaynak |`, '|---|---|---|---|',
-  ...aktif.map(([ad]) => { const l = gecerli.filter((s) => s.saglayici === ad); return `| ${ad} | ${l[0]?.model || '-'} | ${oran(l)} | ${l.filter((s) => s.kglexKaynak).length} |`; }),
+  ...durumlar.map((d) => (d.olculemedi
+    ? `| ${d.ad} | ${d.model} | ölçülemedi: ${d.neden} | - |`
+    : `| ${d.ad} | ${d.model} | ${oran(d.iyi)}${d.hataSayisi ? ` (${d.hataSayisi} soru yanıtsız)` : ''} | ${d.iyi.filter((s) => s.kglexKaynak).length} |`)),
   '', '## Kim anılıyor (yanıt sayısı)', '', ...Object.entries(anilmaSayimi).sort((a, b) => b[1] - a[1]).map(([a, n]) => `- ${a}: ${n}`),
-  '', '## Soru bazında', '', `| # | Soru | Sağlayıcı | ${marka.ad} | Değişim | Anılanlar |`, '|---|---|---|---|---|---|',
-  ...sonuclar.map((s) => {
+  '', '## Soru bazında', '',
+  ...(olculemeyen.length ? [`Ölçülemeyen sağlayıcıların (${olculemeyen.map((d) => d.ad).join(', ')}) satırları gösterilmedi.`, ''] : []),
+  `| # | Soru | Sağlayıcı | ${marka.ad} | Değişim | Anılanlar |`, '|---|---|---|---|---|---|',
+  ...sonuclar.filter((s) => !olculemeyenAdlar.has(s.saglayici)).map((s) => {
     const o = oncekiBul(s);
-    const simdi = s.hata ? 'HATA' : s.kglexGeciyor ? `✓ ${s.sira}.` : '—';
+    const simdi = s.hata ? (s.atlandi ? 'sorulmadı' : 'HATA') : s.kglexGeciyor ? `✓ ${s.sira}.` : '—';
     const fark = !o || o.hata || s.hata || o.kglexGeciyor === s.kglexGeciyor ? '' : s.kglexGeciyor ? '🟢 yeni' : '🔴 düştü';
     return `| ${s.soruNo} | ${s.soru.slice(0, 60)} | ${s.saglayici} | ${simdi} | ${fark} | ${(s.anilanlar || []).join(', ')}${s.not ? ` (${s.not})` : ''} |`;
   }),
   '', `Ham yanıtlar: raporlar/${tarih}${EK}.json`,
 ].join('\n');
 writeFileSync(join(RAPOR, `${tarih}${EK}.md`), md);
-console.log(`\n${marka.ad} anılma: ${oran(gecerli)} — rapor: ${join(RAPOR, `${tarih}${EK}.md`)}`);
+if (olculemeyen.length) console.log(`\nÖlçülemeyen sağlayıcılar: ${olculemeyen.map((d) => `${d.ad} (${d.neden})`).join('; ')}`);
+console.log(`${olculemeyen.length ? '' : '\n'}${marka.ad} anılma: ${oran(gecerli)} — rapor: ${join(RAPOR, `${tarih}${EK}.md`)}`);
