@@ -1,4 +1,71 @@
 import { NextResponse } from 'next/server';
+import { publicHttpsUrl } from '@/lib/public-host';
+
+/**
+ * Vitrindeki "canlı önizleme" için izinli sitelerin HTML'ini aktarır.
+ *
+ * Güvenlik: içerik ysnsoft.com adresinden sunulur ama ysnsoft.com'a ait DEĞİLDİR. CSP "sandbox" (allow-same-origin YOK)
+ * belgeyi kökensiz çalıştırır; aktarılan bir site ele geçirilse bile betiği yönetici oturumuyla istek atamaz.
+ * Bu başlığı kaldırmayın, allow-same-origin eklemeyin. Yönlendirmeler tek tek izin listesinden geçirilir.
+ */
+const SANDBOX_HEADERS = {
+  'Content-Type': 'text/html; charset=utf-8',
+  'Content-Security-Policy': "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox; frame-ancestors 'self'",
+  'X-Content-Type-Options': 'nosniff',
+  'X-Robots-Tag': 'noindex, nofollow',
+};
+
+const ALLOWED_DOMAINS = [
+  'kglex.com',
+  'haritaplan.com',
+  'hgavukatlik.com',
+  'acikellaw.com',
+  'panelde.com',
+  'flamantyou.com',
+  'tarihisamatyamezecisi.com',
+  'samatya-mezecisi.com',
+  'dolphinbodrum.com',
+  'dmyacht.com',
+  'kenangumusten.com',
+];
+
+/** İzinli bir sitenin (veya alt alan adının) http(s) adresi; değilse null */
+function allowedUrl(raw: string): URL | null {
+  const url = publicHttpsUrl(raw);
+  if (!url) return null;
+  const host = url.hostname.toLowerCase();
+  return ALLOWED_DOMAINS.some((d) => host === d || host.endsWith('.' + d)) ? url : null;
+}
+
+const MAX_REDIRECTS = 5;
+
+/** Yönlendirmeleri elle izler: izin listesi dışına çıkan yönlendirme reddedilir (null) */
+async function fetchAllowed(start: URL): Promise<{ response: Response; url: URL } | null> {
+  let url = start;
+  const signal = AbortSignal.timeout(10_000);
+  for (let i = 0; i <= MAX_REDIRECTS; i++) {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 YSNSOFT-Showcase/2.6',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        'Accept-Language': 'tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7',
+        'Cache-Control': 'no-cache'
+      },
+      redirect: 'manual',
+      signal,
+      next: { revalidate: 60 }
+    });
+    const location = response.status >= 300 && response.status < 400 ? response.headers.get('location') : null;
+    if (!location) return { response, url };
+    const next = allowedUrl(new URL(location, url).href);
+    if (!next) return null;
+    url = next;
+  }
+  return null;
+}
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -8,55 +75,18 @@ export async function GET(request: Request) {
     return new NextResponse('URL parametresi eksik', { status: 400 });
   }
 
+  const target = allowedUrl(targetUrl);
+  if (!target) {
+    return new NextResponse('Yetkisiz alan adı', { status: 403 });
+  }
+
   try {
-    const parsedUrl = new URL(targetUrl);
-    const host = parsedUrl.hostname.toLowerCase();
-    const origin = parsedUrl.origin;
-
-    const allowedDomains = [
-      'kglex.com',
-      'www.kglex.com',
-      'haritaplan.com',
-      'www.haritaplan.com',
-      'hgavukatlik.com',
-      'www.hgavukatlik.com',
-      'acikellaw.com',
-      'www.acikellaw.com',
-      'panelde.com',
-      'www.panelde.com',
-      'flamantyou.com',
-      'www.flamantyou.com',
-      'tarihisamatyamezecisi.com',
-      'www.tarihisamatyamezecisi.com',
-      'samatya-mezecisi.com',
-      'www.samatya-mezecisi.com',
-      'dolphinbodrum.com',
-      'www.dolphinbodrum.com',
-      'dmyacht.com',
-      'www.dmyacht.com',
-      'kenangumusten.com',
-      'www.kenangumusten.com'
-    ];
-
-    const isAllowed = allowedDomains.some(d => host === d || host.endsWith('.' + d));
-
-    if (!isAllowed) {
-      return new NextResponse('Yetkisiz alan adı', { status: 403 });
+    const result = await fetchAllowed(target);
+    if (!result?.response.ok || !/html/i.test(result.response.headers.get('content-type') ?? '')) {
+      return renderFallbackHtml(target);
     }
-
-    const response = await fetch(targetUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 YSNSOFT-Showcase/2.6',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-        'Accept-Language': 'tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7',
-        'Cache-Control': 'no-cache'
-      },
-      next: { revalidate: 60 }
-    });
-
-    if (!response.ok) {
-      return renderFallbackHtml(targetUrl, host);
-    }
+    const { response, url } = result;
+    const origin = url.origin;
 
     let html = await response.text();
 
@@ -120,8 +150,6 @@ export async function GET(request: Request) {
               return el;
             };
           } catch(e) {}
-            }
-          } catch(e) {}
 
           // Safely catch pushState / replaceState errors
           try {
@@ -170,24 +198,24 @@ export async function GET(request: Request) {
     return new NextResponse(html, {
       status: 200,
       headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, max-age=120, s-maxage=300',
-        'X-Frame-Options': 'ALLOWALL',
-        'Access-Control-Allow-Origin': '*'
+        ...SANDBOX_HEADERS,
+        'Cache-Control': 'public, max-age=120, s-maxage=300'
       }
     });
-  } catch (err: any) {
-    return renderFallbackHtml(targetUrl, 'YSNSOFT');
+  } catch {
+    return renderFallbackHtml(target);
   }
 }
 
-function renderFallbackHtml(targetUrl: string, host: string) {
+/** Site yanıt vermediğinde ya da önizlemeye kapalı olduğunda. Durum bilinmediğinden "canlı" denmez. */
+function renderFallbackHtml(target: URL) {
+  const host = escapeHtml(target.hostname);
   return new NextResponse(
     `<!DOCTYPE html>
     <html lang="tr">
       <head>
         <meta charset="utf-8">
-        <title>${host} Canlı Görünümü</title>
+        <title>${host} önizlemesi</title>
         <style>
           body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -227,19 +255,19 @@ function renderFallbackHtml(targetUrl: string, host: string) {
       </head>
       <body>
         <div class="card">
-          <h3>${host} Canlıda Aktif</h3>
+          <h3>${host} önizlemesi açılamadı</h3>
           <p>
-            Bu proje yüksek güvenlik ve kullanıcı oturumu korumasıyla canlıda hizmet vermektedir.
+            Site şu anda bu pencerede gösterilemiyor. Doğrudan kendi adresinden açabilirsiniz.
           </p>
-          <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="btn">
-            Siteyi Canlı İncele (Yeni Sekme) ↗
+          <a href="${escapeHtml(target.href)}" target="_blank" rel="noopener noreferrer" class="btn">
+            Siteyi yeni sekmede aç ↗
           </a>
         </div>
       </body>
     </html>`,
     {
       status: 200,
-      headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      headers: SANDBOX_HEADERS
     }
   );
 }

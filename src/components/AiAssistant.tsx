@@ -15,6 +15,10 @@ interface Message {
   error?: boolean;
 }
 
+let messageSeq = 0;
+const newMessageId = (prefix: string) => `${prefix}-${++messageSeq}`;
+const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
 export default function AiAssistant() {
   const t = useT('aiAssistant');
   const locale = useLocale();
@@ -61,10 +65,10 @@ export default function AiAssistant() {
     if (!query.trim() || isTyping) return;
 
     const userMsg: Message = {
-      id: 'usr-' + Date.now(),
+      id: newMessageId('usr'),
       sender: 'user',
       text: query,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      time: clock()
     };
 
     const nextMessages = [...messages, userMsg];
@@ -87,12 +91,12 @@ export default function AiAssistant() {
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.success || typeof data.reply !== 'string') {
         setMessages(prev => [...prev, {
-          id: 'ai-err-' + Date.now(),
+          id: newMessageId('ai-err'),
           sender: 'ai',
           error: true,
           // Sunucu hata metinleri Türkçedir; diğer dillerde çevrilmiş genel mesaj gösterilir
           text: (locale === 'tr' ? data?.error : null) || t.errorUnavailable,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          time: clock(),
           actions: [
             { label: t.actions.quote, action: 'quote_modal' },
             { label: t.actions.appointment, action: 'schedule_demo' }
@@ -103,7 +107,7 @@ export default function AiAssistant() {
       const replyText: string = data.reply;
 
       const q = (query + ' ' + replyText).toLowerCase();
-      let actions: { label: string; action: string; url?: string }[] = [];
+      const actions: { label: string; action: string; url?: string }[] = [];
       const has = (words: string[]) => words.some((w) => q.includes(w));
 
       if (has(t.keywords.legal)) {
@@ -124,24 +128,24 @@ export default function AiAssistant() {
       }
 
       const aiMsg: Message = {
-        id: 'ai-' + Date.now(),
+        id: newMessageId('ai'),
         sender: 'ai',
         text: replyText,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        time: clock(),
         provider: 'YSNSOFT AI',
         actions
       };
 
       setMessages(prev => [...prev, aiMsg]);
-    } catch (err) {
+    } catch {
       setMessages(prev => [
         ...prev,
         {
-          id: 'ai-err-' + Date.now(),
+          id: newMessageId('ai-err'),
           sender: 'ai',
           error: true,
           text: t.errorConnection,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          time: clock()
         }
       ]);
     } finally {

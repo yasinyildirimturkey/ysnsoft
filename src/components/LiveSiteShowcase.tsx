@@ -29,6 +29,19 @@ import {
   UserCheck
 } from 'lucide-react';
 
+/** /api/sites kaydı (panelde tutulan site listesi) */
+interface SiteRow {
+  id: string;
+  name: string;
+  tagline?: string;
+  category?: string;
+  domain: string;
+  liveUrl?: string;
+  status?: string;
+  features?: string[];
+  description?: string;
+}
+
 export default function LiveSiteShowcase() {
   const t = useT('liveSiteShowcase');
   const locale = useLocale();
@@ -45,13 +58,14 @@ export default function LiveSiteShowcase() {
       .then(res => res.json())
       .then(json => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          const mapped: Product[] = json.data.filter((s: { id?: string; domain?: string }) => {
+          const mapped: Product[] = (json.data as SiteRow[]).filter((s) => {
             const known = products.find(p => p.displayDomain === s.domain || p.id === s.id);
             return !known || isListed(known);
-          }).map((s: any) => {
+          }).map((s): Product => {
             const existing = products.find(p => p.displayDomain === s.domain || p.id === s.id);
             if (existing) {
-              const merged = { ...existing, ...s, displayDomain: s.domain };
+              // Paneldeki "category" serbest metindir; ürünün tipli kategorisinin üstüne yazılmaz
+              const merged = { ...existing, ...s, category: existing.category, liveUrl: s.liveUrl || existing.liveUrl, tagline: s.tagline || existing.tagline, features: s.features?.length ? s.features : existing.features, displayDomain: s.domain };
               // Panel kaydındaki metinler Türkçedir; diğer dillerde çevrilmiş ürün metinleri korunur
               return locale === 'tr' ? merged : { ...merged, name: existing.name, tagline: existing.tagline, features: existing.features };
             }
@@ -59,16 +73,16 @@ export default function LiveSiteShowcase() {
               id: s.id,
               name: s.name,
               tagline: s.tagline || s.name,
-              category: 'saas' as any,
+              category: 'saas',
               categoryLabel: s.category || 'Web & SaaS',
               badge: s.status === 'active' ? t.badgeLive : t.badgeDev,
-              shortDesc: s.description || s.tagline,
-              longDesc: s.description || s.tagline,
+              shortDesc: s.description || s.tagline || '',
+              longDesc: s.description || s.tagline || '',
               metrics: [],
               features: s.features || [],
               techStack: ['Next.js 16', 'TypeScript', 'Tailwind CSS'],
               accentColor: '#0071E3',
-              previewType: 'portal' as any,
+              previewType: 'portal',
               liveUrl: s.liveUrl || `https://${s.domain}`,
               displayDomain: s.domain
             };

@@ -20,7 +20,7 @@
   },
   "priceBasis": "total_stay",
   "bookingLink": {
-    "template": "https://rezervasyon.patikoy.example/?checkin={checkin}&checkout={checkout}&adult={adults}&childages={childAges}&roomtype={roomTypeId}&lang={language}&utm_source=sohbet-asistani",
+    "template": "https://patiotel.ysnsoft.com/rezervasyon?checkin={checkin}&checkout={checkout}&adult={adults}&childages={childAges}&roomtype={roomTypeId}&lang={language}&utm_source=sohbet-asistani",
     "dateFormat": "YYYY-MM-DD"
   },
   "handoff": {

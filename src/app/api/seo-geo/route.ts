@@ -3,7 +3,7 @@ import { requireRole } from '@/lib/admin-auth';
 import { getStoredSites } from '@/lib/server-db';
 import { publicHttpsUrl } from '@/lib/public-host';
 
-interface SeoAuditResult {
+export interface SeoAuditResult {
   domain: string;
   url: string;
   status: 'ok' | 'warning' | 'error';
@@ -172,7 +172,7 @@ export async function GET(request: Request) {
         score,
         recommendations
       };
-    } catch (err: any) {
+    } catch (err) {
       return {
         domain: t.domain,
         url: t.url,
@@ -339,9 +339,9 @@ ${schemaJsonLd}
         geoMetaHtml
       }
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { success: false, error: 'SEO & GEO üretiminde hata oluştu: ' + error.message },
+      { success: false, error: 'SEO & GEO üretiminde hata oluştu: ' + (error instanceof Error ? error.message : String(error)) },
       { status: 500 }
     );
   }

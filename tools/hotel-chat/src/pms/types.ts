@@ -30,6 +30,8 @@ export interface Offer {
 export interface PmsClient {
   /** Yalnızca satılabilir teklifleri döner. Müsaitlik yoksa boş dizi. Hata durumunda PmsError fırlatır. */
   searchOffers(query: OfferQuery): Promise<Offer[]>;
+  /** Bu giriş günü için asgari gece sayısı. PMS bildirmiyorsa tanımlanmaz. */
+  minStayFor?(checkIn: string): number;
 }
 
 export type PmsErrorKind = "auth" | "network" | "timeout" | "bad_response" | "config";

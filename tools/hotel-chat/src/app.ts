@@ -37,6 +37,11 @@ export function buildApp({ deps, publicDir, trustProxy, admin, whatsapp }: AppOp
   // Ana sayfa: örnek otelin tanıtım sitesi (asistan içine gömülü).
   serveFile("/", "pati-koy.html", "text/html; charset=utf-8", { "Cache-Control": "no-cache" });
 
+  // Arama sonucu ve rezervasyon sayfasının ortak metinleri ve biçimleyicileri.
+  serveFile("/stay.js", "stay.js", "application/javascript; charset=utf-8", { "Cache-Control": "no-cache" });
+  // Örnek rezervasyon sayfası: gerçek kurulumda bunun yerinde otelin kendi rezervasyon motoru vardır.
+  serveFile("/rezervasyon", "rezervasyon.html", "text/html; charset=utf-8", { "Cache-Control": "no-cache" });
+
   // Otellere yönelik satış sayfası (komisyon hesaplayıcı ve teklif formu).
   serveFile("/oteller-icin", "oteller-icin.html", "text/html; charset=utf-8", { "Cache-Control": "no-cache" });
 

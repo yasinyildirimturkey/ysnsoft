@@ -5,6 +5,9 @@ import { localized, type Hotel } from "../../config/hotel.js";
 import { clientIp, DAY, MINUTE, type RateLimiter } from "../../guard/rate-limit.js";
 import type { Mailer } from "../../handoff/mailer.js";
 import { completeHandoff } from "../../handoff/service.js";
+import { PmsError } from "../../pms/types.js";
+import { nightsBetween, todayInZone, validateStay } from "../../tools/dates.js";
+import { buildBookingLink, groupOffers, searchStay } from "../../tools/index.js";
 
 const CHANNEL = "web";
 
@@ -21,6 +24,14 @@ const ChatBody = z.object({
   hotelId: z.string().max(64),
   sessionId: z.string().uuid().optional(),
   message: z.string(),
+  language: Lang,
+});
+const AvailabilityBody = z.object({
+  hotelId: z.string().max(64),
+  checkIn: z.string().max(10),
+  checkOut: z.string().max(10),
+  adults: z.number().int().min(1).max(10),
+  childAges: z.array(z.number().int().min(0).max(17)).max(6).default([]),
   language: Lang,
 });
 const HandoffBody = z.object({
@@ -177,6 +188,49 @@ export function registerWebChannel(app: FastifyInstance, deps: WebDeps): void {
     });
     send("done", {});
     res.end();
+  });
+
+  // Sitedeki arama formu: sohbet açmadan ve dil modeline gitmeden müsaitlik ve fiyat döner.
+  app.post("/api/availability", async (req, reply) => {
+    const parsed = AvailabilityBody.safeParse(req.body);
+    if (!parsed.success) return reply.code(400).send({ error: "bad_request" });
+    const body = parsed.data;
+    const hotel = resolveHotel(req, reply, body.hotelId);
+    if (!hotel) return;
+    if (!ipAllowed(req.ip)) return reply.code(429).send({ error: "rate_limited" });
+
+    const c = hotel.config;
+    const today = todayInZone(c.timezone, deps.now?.() ?? new Date());
+    if (validateStay(body.checkIn, body.checkOut, today)) return reply.code(400).send({ error: "invalid_dates" });
+
+    const requested = body.language?.slice(0, 2).toLowerCase() ?? c.defaultLanguage;
+    const language = c.languages.includes(requested) ? requested : c.defaultLanguage;
+    const { checkIn, checkOut, adults, childAges } = body;
+    try {
+      const result = await searchStay(deps.pmsFor(c.id), { checkIn, checkOut, adults, childAges, currency: c.currency, language }, today);
+      const available = result.offers.length > 0;
+      store.recordEvent(c.id, null, "availability_query", { checkIn, checkOut, adults, children: childAges.length, available, source: "site" });
+      const stay = { giris_tarihi: checkIn, cikis_tarihi: checkOut, yetiskin_sayisi: adults, cocuk_yaslari: childAges };
+      return {
+        available,
+        checkIn,
+        checkOut,
+        nights: nightsBetween(checkIn, checkOut),
+        priceBasis: c.priceBasis,
+        minStayNights: result.minStayNights,
+        rooms: groupOffers(result.offers).map((room) => ({
+          ...room,
+          bookingUrl: buildBookingLink(c, { ...stay, oda_tipi_id: room.roomTypeId }, language),
+        })),
+        alternatives: result.alternatives,
+      };
+    } catch (err) {
+      const kind = err instanceof PmsError ? err.kind : "unknown";
+      const message = err instanceof Error ? err.message : String(err);
+      deps.log("pms_error", { kind, hotelId: c.id, message });
+      deps.alert?.("pms_error", c.id, `${kind}: ${message}`);
+      return reply.code(502).send({ error: "pms_unavailable" });
+    }
   });
 
   app.post("/api/handoff", async (req, reply) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   X, 
   Send, 
@@ -50,11 +50,18 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (prefilledProduct) {
-      setFormData(prev => ({ ...prev, product: prefilledProduct }));
+  // Pencere her açıldığında istenen konu seçilir (aynı ürünle yeniden açılsa da); yazılmış diğer alanlar korunur
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setFormData(prev => ({
+        ...prev,
+        // Konusuz açılışta önceki hesaplayıcı özeti taşınmaz; listeden seçilmiş ürün korunur
+        product: prefilledProduct || (PRODUCT_VALUES.includes(prev.product) ? prev.product : PRODUCT_VALUES[0]),
+      }));
     }
-  }, [prefilledProduct]);
+  }
 
   if (!isOpen) return null;
 
@@ -213,6 +220,10 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
                     onChange={e => setFormData({ ...formData, product: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition-all"
                   >
+                    {/* Hesaplayıcı özeti gibi listede olmayan konu: gönderilecek değer ziyaretçiye de görünsün */}
+                    {!PRODUCT_VALUES.includes(formData.product) && (
+                      <option value={formData.product}>{formData.product}</option>
+                    )}
                     {PRODUCT_VALUES.map((value, i) => (
                       <option key={value} value={value}>{t.products[i]}</option>
                     ))}

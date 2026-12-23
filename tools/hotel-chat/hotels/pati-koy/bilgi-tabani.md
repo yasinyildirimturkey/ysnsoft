@@ -75,7 +75,7 @@ Bebek yatağı ücretsizdir, önceden talep edilmelidir (otelde 2 adet vardır).
 - Çocuk havuzu, oyun alanı ya da çocuk kulübü yoktur.
 
 ## Asgari konaklama
-- 15 Haziran – 15 Eylül arasında en az 3 gece konaklama şartı vardır. Diğer dönemlerde asgari konaklama süresi yoktur.
+- 15 Haziran – 15 Eylül arasında en az 3 gece, yılbaşı haftasında (28 Aralık – 2 Ocak arası girişlerde) en az 2 gece konaklama şartı vardır. Diğer dönemlerde asgari konaklama süresi yoktur.
 
 ## İptal ve ödeme
 - İade edilebilir fiyatta: girişten 7 gün öncesine kadar ücretsiz iptal. Son 7 gün içindeki iptallerde ilk gecenin ücreti alınır.

@@ -31,7 +31,8 @@ export async function POST(request: Request) {
 
   const name = clip(body.name, 120);
   const email = clip(body.email, 200);
-  const projectType = clip(body.projectType, 120);
+  // Hesaplayıcı özeti tüm eklerle 120 karakteri aşar; kısa sınır süre bilgisini kesiyordu
+  const projectType = clip(body.projectType, 500);
   if (!name || !email || !projectType) return NextResponse.json({ success: false, error: 'İsim, e-posta ve proje tipi zorunludur.' }, { status: 400 });
   if (!EMAIL_RE.test(email)) return NextResponse.json({ success: false, error: 'Geçerli bir e-posta adresi girin.' }, { status: 400 });
 

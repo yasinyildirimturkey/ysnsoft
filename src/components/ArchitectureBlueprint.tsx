@@ -16,8 +16,10 @@ import {
 } from 'lucide-react';
 import { useT } from '@/i18n/I18nProvider';
 
+type LayerId = 'client' | 'gateway' | 'intelligence' | 'data' | 'security';
+
 // Metinler (title, badge, tech, description) çeviri sözlüğünden aynı sırayla gelir
-const LAYERS = [
+const LAYERS: { id: LayerId; icon: typeof Layers; color: string }[] = [
   { id: 'client', icon: Layers, color: '#0071E3' },
   { id: 'gateway', icon: Network, color: '#10B981' },
   { id: 'intelligence', icon: Bot, color: '#8B5CF6' },
@@ -27,7 +29,7 @@ const LAYERS = [
 
 export default function ArchitectureBlueprint() {
   const t = useT('architectureBlueprint');
-  const [activeLayer, setActiveLayer] = useState<'client' | 'gateway' | 'intelligence' | 'data' | 'security'>('client');
+  const [activeLayer, setActiveLayer] = useState<LayerId>('client');
 
   const layers = LAYERS.map((l, i) => ({ ...l, ...t.layers[i] }));
 
@@ -63,7 +65,7 @@ export default function ArchitectureBlueprint() {
               return (
                 <div
                   key={layer.id}
-                  onClick={() => setActiveLayer(layer.id as any)}
+                  onClick={() => setActiveLayer(layer.id)}
                   className={`p-4 rounded-2xl cursor-pointer border transition-all flex items-center justify-between ${
                     isActive
                       ? 'bg-white border-[#0071E3] shadow-md ring-2 ring-[#0071E3]/20 translate-x-1'

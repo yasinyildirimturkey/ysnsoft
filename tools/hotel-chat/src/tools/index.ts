@@ -16,7 +16,7 @@ export interface OffersPayload {
     boardType: string | null;
     availableRooms: number | null;
     imagePath: string | null;
-    plans: Array<{ rateType: string | null; price: number; discountedPrice: number | null; currency: string; refundable: boolean | null }>;
+    plans: Array<{ rateType: string | null; price: number; discountedPrice: number | null; currency: string; refundable: boolean | null; cancellationNote: string | null }>;
   }>;
 }
 
@@ -166,7 +166,7 @@ const DAY_MS = 86_400_000;
 const shiftDate = (iso: string, days: number) =>
   new Date(Date.parse(`${iso}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 
-function groupOffers(offers: Offer[]): OffersPayload["rooms"] {
+export function groupOffers(offers: Offer[]): OffersPayload["rooms"] {
   const rooms = new Map<string, OffersPayload["rooms"][number]>();
   for (const o of offers) {
     let room = rooms.get(o.roomTypeId);
@@ -174,25 +174,43 @@ function groupOffers(offers: Offer[]): OffersPayload["rooms"] {
       room = { roomTypeId: o.roomTypeId, roomTypeName: o.roomTypeName, boardType: o.boardType, availableRooms: o.availableRooms, imagePath: o.imagePath ?? null, plans: [] };
       rooms.set(o.roomTypeId, room);
     }
-    room.plans.push({ rateType: o.rateType, price: o.price, discountedPrice: o.discountedPrice, currency: o.currency, refundable: o.refundable });
+    room.plans.push({ rateType: o.rateType, price: o.price, discountedPrice: o.discountedPrice, currency: o.currency, refundable: o.refundable, cancellationNote: o.cancellationNote });
   }
   return [...rooms.values()];
 }
 
-/** Aynı gece sayısıyla 1-2 gün öncesi ve sonrasını dener; en fazla iki müsait alternatif döner. */
-async function findAlternatives(query: OfferQuery, ctx: ToolContext) {
-  const nights = nightsBetween(query.checkIn, query.checkOut);
-  const found: Array<{ checkIn: string; checkOut: string; fromPrice: number; currency: string; roomTypes: string[] }> = [];
-  for (const shift of [1, -1, 2, -2]) {
+export interface Alternative {
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  fromPrice: number;
+  currency: string;
+  roomTypes: string[];
+}
+
+const cheapestOf = (offers: Offer[]): Offer =>
+  offers.reduce((a, b) => ((b.discountedPrice ?? b.price) < (a.discountedPrice ?? a.price) ? b : a));
+
+/**
+ * 1-2 gün öncesini ve sonrasını dener; en fazla iki müsait alternatif döner. Gece sayısı korunur,
+ * yalnızca asgari konaklamanın altındaysa ona tamamlanır (bu durumda istenen giriş günü de denenir).
+ */
+async function findAlternatives(query: OfferQuery, pms: PmsClient, today: string): Promise<Alternative[]> {
+  const requested = nightsBetween(query.checkIn, query.checkOut);
+  const found: Alternative[] = [];
+  for (const shift of [0, 1, -1, 2, -2]) {
     const checkIn = shiftDate(query.checkIn, shift);
+    const nights = Math.max(requested, pms.minStayFor?.(checkIn) ?? 1);
+    if (shift === 0 && nights === requested) continue; // zaten sorgulandı
     const checkOut = shiftDate(checkIn, nights);
-    if (validateStay(checkIn, checkOut, ctx.today)) continue;
-    const offers = await ctx.pms.searchOffers({ ...query, checkIn, checkOut });
+    if (validateStay(checkIn, checkOut, today)) continue;
+    const offers = await pms.searchOffers({ ...query, checkIn, checkOut });
     if (offers.length === 0) continue;
-    const cheapest = offers.reduce((a, b) => ((b.discountedPrice ?? b.price) < (a.discountedPrice ?? a.price) ? b : a));
+    const cheapest = cheapestOf(offers);
     found.push({
       checkIn,
       checkOut,
+      nights,
       fromPrice: cheapest.discountedPrice ?? cheapest.price,
       currency: cheapest.currency,
       roomTypes: [...new Set(offers.map((o) => o.roomTypeName))],
@@ -200,6 +218,24 @@ async function findAlternatives(query: OfferQuery, ctx: ToolContext) {
     if (found.length === 2) break;
   }
   return found;
+}
+
+export interface StayResult {
+  offers: Offer[];
+  /** Yalnızca teklif yoksa doldurulur. */
+  alternatives: Alternative[];
+  /** İstenen süre asgari konaklamanın altındaysa gereken gece sayısı; değilse null. */
+  minStayNights: number | null;
+}
+
+/** Sohbet aracının ve sitedeki arama formunun ortak müsaitlik sorgusu. PMS hatasını yukarı fırlatır. */
+export async function searchStay(pms: PmsClient, query: OfferQuery, today: string): Promise<StayResult> {
+  const offers = await pms.searchOffers(query);
+  if (offers.length > 0) return { offers, alternatives: [], minStayNights: null };
+  const minStay = pms.minStayFor?.(query.checkIn) ?? 1;
+  // Alternatif arama başarısız olursa asıl sonuç ("müsait değil") yine de geçerlidir.
+  const alternatives = await findAlternatives(query, pms, today).catch(() => []);
+  return { offers, alternatives, minStayNights: minStay > nightsBetween(query.checkIn, query.checkOut) ? minStay : null };
 }
 
 async function musaitlikSorgula(raw: unknown, ctx: ToolContext): Promise<ToolResult> {
@@ -219,18 +255,19 @@ async function musaitlikSorgula(raw: unknown, ctx: ToolContext): Promise<ToolRes
   };
   const nights = nightsBetween(query.checkIn, query.checkOut);
   try {
-    const offers = await ctx.pms.searchOffers(query);
+    const { offers, alternatives, minStayNights } = await searchStay(ctx.pms, query, ctx.today);
     ctx.record("availability_query", { checkIn: query.checkIn, checkOut: query.checkOut, adults: query.adults, children: query.childAges.length, available: offers.length > 0 });
     const base = { checkIn: query.checkIn, checkOut: query.checkOut, nights, adults: query.adults, childAges: query.childAges };
 
     if (offers.length === 0) {
-      // Alternatif arama başarısız olursa asıl sonuç ("müsait değil") yine de geçerlidir.
-      const alternatives = await findAlternatives(query, ctx).catch(() => []);
       return ok({
         ...base,
         available: false,
         offers: [],
         alternatives,
+        ...(minStayNights
+          ? { minStayNights, minStayNote: `The requested stay is too short: arrivals on this date require at least ${minStayNights} nights. Tell the guest this is the reason.` }
+          : {}),
         note: alternatives.length
           ? "Nothing is available for the requested dates. `alternatives` lists nearby dates that ARE available, with the lowest price for each (" +
             PRICE_BASIS_NOTE[ctx.hotel.priceBasis] +
@@ -241,7 +278,7 @@ async function musaitlikSorgula(raw: unknown, ctx: ToolContext): Promise<ToolRes
 
     if (ctx.showsOfferCards) ctx.showOffers({ checkIn: query.checkIn, checkOut: query.checkOut, nights, rooms: groupOffers(offers) });
     // "En düşük fiyat" kodda hesaplanır; modelin listeden kendisi seçmesi hataya açıktır.
-    const cheapest = offers.reduce((a, b) => ((b.discountedPrice ?? b.price) < (a.discountedPrice ?? a.price) ? b : a));
+    const cheapest = cheapestOf(offers);
     return ok({
       ...base,
       available: true,

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -82,27 +82,31 @@ const GUVEN_MADDELERI = ['httpOnly oturum', 'Denetim kaydı', 'Hız sınırı ko
 
 const REMEMBER_EMAIL_KEY = 'ysn_login_email';
 
+// Adres ve depolama yalnız tarayıcıda okunur; sunucu çıktısında boştur (hidrasyon uyumu)
+const degismez = () => () => {};
+const adresSorgusu = () => window.location.search;
+const kayitliEposta = () => {
+  try {
+    return window.localStorage.getItem(REMEMBER_EMAIL_KEY) ?? '';
+  } catch {
+    return ''; // gizli pencere veya depolama kısıtı
+  }
+};
+const sunucudaBos = () => '';
+
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
+  const hatirlanan = useSyncExternalStore(degismez, kayitliEposta, sunucudaBos);
+  const [yazilanEposta, setEmail] = useState<string | null>(null);
+  const email = yazilanEposta ?? hatirlanan;
   const [password, setPassword] = useState('');
   const [rememberEmail, setRememberEmail] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [capsLockOn, setCapsLockOn] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [sonraHedef, setSonraHedef] = useState<string | null>(null);
-
-  useEffect(() => {
-    const raw = new URLSearchParams(window.location.search).get('sonra');
-    setSonraHedef(guvenliSonra(raw));
-    try {
-      const saved = window.localStorage.getItem(REMEMBER_EMAIL_KEY);
-      if (saved) setEmail(saved);
-    } catch {
-      // gizli pencere veya depolama kısıtı
-    }
-  }, []);
+  const sorgu = useSyncExternalStore(degismez, adresSorgusu, sunucudaBos);
+  const sonraHedef = guvenliSonra(new URLSearchParams(sorgu).get('sonra'));
 
   const aktifHedef = hedefBelirle(sonraHedef);
   const hedefBilgi = MODULLER.find((m) => m.id === aktifHedef)!;

@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import type { SeoAuditResult } from '@/app/api/seo-geo/route';
 import { 
   getStoredGeoSettings,
   saveGeoSettings,
@@ -138,10 +140,10 @@ export default function AdminDashboardPage() {
     companyName: 'YSNSOFT'
   });
   const [seoAuditLoading, setSeoAuditLoading] = useState(false);
-  const [seoAuditResults, setSeoAuditResults] = useState<any[]>([]);
+  const [seoAuditResults, setSeoAuditResults] = useState<SeoAuditResult[]>([]);
   const [seoAuditOverallScore, setSeoAuditOverallScore] = useState<number | null>(null);
   const [seoSelectedTarget, setSeoSelectedTarget] = useState('ysnsoft.com');
-  const [seoGeneratedCode, setSeoGeneratedCode] = useState<any>(null);
+  const [seoGeneratedCode, setSeoGeneratedCode] = useState<Record<'nextJsMetadata' | 'schemaJsonLd' | 'sitemapXml' | 'robotsTxt' | 'geoMetaHtml', string> | null>(null);
   const [seoActiveSnippetTab, setSeoActiveSnippetTab] = useState<'metadata' | 'schema' | 'sitemap' | 'robots' | 'html'>('metadata');
   const [seoGenerating, setSeoGenerating] = useState(false);
 
@@ -798,13 +800,13 @@ export default function AdminDashboardPage() {
 
         {/* Alt bölüm: oturum ve kısayollar (yalnızca masaüstü) */}
         <div className="hidden md:block p-3 border-t border-black/[0.06] space-y-1">
-          <a
+          <Link
             href="/"
             className="flex items-center justify-between gap-2 px-3 py-2 text-[13px] font-medium text-[#515154] hover:text-[#1D1D1F] hover:bg-black/[0.04] rounded-xl transition-colors"
           >
             <span>Canlı Site</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          </Link>
 
           <div className="mt-2 flex items-center gap-2.5 p-2 rounded-2xl bg-[#F5F5F7]">
             <span className="w-9 h-9 shrink-0 rounded-full bg-white border border-black/[0.08] flex items-center justify-center text-[13px] font-semibold text-[#1D1D1F]" aria-hidden="true">
@@ -1106,7 +1108,7 @@ export default function AdminDashboardPage() {
                         <td className="p-4">
                           <select
                             value={lead.status}
-                            onChange={e => handleStatusChange(lead.id, e.target.value as any)}
+                            onChange={e => handleStatusChange(lead.id, e.target.value as Lead['status'])}
                             className={`px-2.5 py-1 rounded-lg text-xs font-bold border-0 cursor-pointer ${
                               lead.status === 'Yeni' ? 'bg-blue-100 text-blue-700' :
                               lead.status === 'İnceleniyor' ? 'bg-amber-100 text-amber-700' :
@@ -1196,10 +1198,10 @@ export default function AdminDashboardPage() {
                     <div>
                       <span className="text-[#6E6E73] block mb-1">Talep Durumu Değiştir:</span>
                       <div className="flex gap-2">
-                        {['Yeni', 'İnceleniyor', 'Teklif Gönderildi', 'Tamamlandı'].map(st => (
+                        {(['Yeni', 'İnceleniyor', 'Teklif Gönderildi', 'Tamamlandı'] as const).map(st => (
                           <button
                             key={st}
-                            onClick={() => handleStatusChange(selectedLead.id, st as any)}
+                            onClick={() => handleStatusChange(selectedLead.id, st)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                               selectedLead.status === st 
                                 ? 'bg-[#0071E3] text-white shadow-xs' 
@@ -1725,7 +1727,7 @@ export default function AdminDashboardPage() {
                     Sitelerin .env Erişim Tokenı & Frame İzin Yapılandırması
                   </h3>
                   <p className="text-xs text-[#6E6E73] mt-0.5">
-                    Sitelerin YSNSOFT vitrininde ve panelinde gömülebilmesi ("bağlanmayı reddetti" hatasını çözmek) ve uzaktan kontrolü için gereken ayarlar
+                    Sitelerin YSNSOFT vitrininde ve panelinde gömülebilmesi (&quot;bağlanmayı reddetti&quot; hatasını çözmek) ve uzaktan kontrolü için gereken ayarlar
                   </p>
                 </div>
                 <span className="text-xs font-semibold px-3 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-200">
@@ -1902,7 +1904,7 @@ YSN_ALLOWED_ORIGINS=http://localhost:3000,https://ysnsoft.com`}
                         <select
                           value={newSiteData.category}
                           onChange={e => {
-                            const cat = e.target.value as any;
+                            const cat = e.target.value as Product['category'];
                             const lbl = cat === 'legal' ? 'Hukuk Teknolojileri' : cat === 'cad' ? 'Harita & CBS' : cat === 'ecommerce' ? 'E-Ticaret & POS' : 'Bulut SaaS';
                             setNewSiteData({ ...newSiteData, category: cat, categoryLabel: lbl });
                           }}
@@ -2199,16 +2201,16 @@ YSN_ALLOWED_ORIGINS=http://localhost:3000,https://ysnsoft.com`}
                 <div className="space-y-3 pt-2">
                   {/* Tab Selector */}
                   <div className="flex items-center gap-1.5 border-b border-black/[0.06] pb-2 text-xs font-semibold overflow-x-auto">
-                    {[
+                    {([
                       { key: 'metadata', label: '1. Next.js Metadata (layout.tsx)' },
                       { key: 'schema', label: '2. Schema.org Multi-Graph (JSON-LD)' },
                       { key: 'sitemap', label: '3. sitemap.xml' },
                       { key: 'robots', label: '4. robots.txt' },
                       { key: 'html', label: '5. HTML Head GEO Etiketleri' }
-                    ].map(tab => (
+                    ] as const).map(tab => (
                       <button
                         key={tab.key}
-                        onClick={() => setSeoActiveSnippetTab(tab.key as any)}
+                        onClick={() => setSeoActiveSnippetTab(tab.key)}
                         className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
                           seoActiveSnippetTab === tab.key
                             ? 'bg-[#0071E3] text-white shadow-xs'
@@ -2789,13 +2791,13 @@ YSN_ALLOWED_ORIGINS=http://localhost:3000,https://ysnsoft.com`}
                       <span>Şifreli Kasa</span>
                     </a>
                   )}
-                  <a
+                  <Link
                     href="/"
                     className="flex items-center gap-2.5 px-3 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.05] text-[13px] font-medium text-[#1D1D1F]"
                   >
                     <ExternalLink className="w-4 h-4 text-[#515154]" aria-hidden="true" />
                     <span>Canlı Site</span>
-                  </a>
+                  </Link>
                   <button
                     type="button"
                     onClick={handleLogout}

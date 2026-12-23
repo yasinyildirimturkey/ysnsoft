@@ -52,9 +52,9 @@ export async function POST(request: Request) {
       site,
       allSites: updated
     });
-  } catch (err: any) {
+  } catch (err) {
     return NextResponse.json(
-      { success: false, error: err.message || 'Sunucu hatası' },
+      { success: false, error: (err instanceof Error && err.message) || 'Sunucu hatası' },
       { status: 500 }
     );
   }

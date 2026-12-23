@@ -112,13 +112,17 @@ export class SamplePmsClient implements PmsClient {
     return this.data.defaultSeason;
   }
 
+  minStayFor(checkIn: string): number {
+    return this.data.minStay[this.seasonOf(checkIn)] ?? 1;
+  }
+
   async searchOffers(q: OfferQuery): Promise<Offer[]> {
     const d = this.data;
     if (d.outageDates.includes(q.checkIn)) throw new PmsError("network", "Sanal PMS: simüle edilmiş arıza");
 
     const nights = stayNights(q.checkIn, q.checkOut);
     if (nights.length === 0) return [];
-    const minStay = d.minStay[this.seasonOf(q.checkIn)] ?? 1;
+    const minStay = this.minStayFor(q.checkIn);
     if (nights.length < minStay) return [];
 
     // Çocuk yaş sınırını aşanlar yetişkin sayılır.
