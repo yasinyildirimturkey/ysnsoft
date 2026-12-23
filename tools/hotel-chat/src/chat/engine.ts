@@ -4,7 +4,7 @@ import type { ChatMessage, Llm, ToolResultBlock, ToolUseBlock } from "../llm/typ
 import type { PmsClient } from "../pms/types.js";
 import type { Session, Store } from "../store/store.js";
 import { todayInZone } from "../tools/dates.js";
-import { executeTool, FREE_TOOLS, TOOL_DEFINITIONS, type OffersPayload, type ToolContext } from "../tools/index.js";
+import { executeTool, FREE_TOOLS, teamAvailable, TOOL_DEFINITIONS, type OffersPayload, type ToolContext } from "../tools/index.js";
 import { buildSystemPrompt } from "./prompt.js";
 
 /** Kanal adaptörüne (web SSE, WhatsApp) giden olaylar. */
@@ -13,6 +13,8 @@ export type ChatEvent =
   | { type: "tool"; name: string }
   | { type: "offers"; payload: OffersPayload }
   | { type: "handoff_form"; summary: string }
+  | { type: "choices"; options: string[] }
+  | { type: "stay_form" }
   | { type: "notice"; code: NoticeCode; message: string };
 
 export type NoticeCode = "error" | "refused" | "session_full" | "budget";
@@ -55,6 +57,8 @@ export function noticeText(code: NoticeCode, language: string): string {
 
 export interface ChatDeps {
   llm: Llm;
+  /** Aylık token sınırı dolunca kullanılan ücretsiz asistan; verilmezse "budget" bildirimi gösterilir. */
+  freeLlm?: Llm;
   store: Store;
   limits: Limits;
   pmsFor: (hotelId: string) => PmsClient;
@@ -86,13 +90,15 @@ export async function runChatTurn(deps: ChatDeps, input: TurnInput): Promise<voi
 
   if (session.turns >= limits.maxTurnsPerSession) return notify("session_full");
 
+  let llm = deps.llm;
   const budget = hotel.config.monthlyTokenLimit;
   if (budget !== undefined) {
     const used = store.getMonthUsage(hotelId);
     const total = used.inputTokens + used.outputTokens + used.cacheReadTokens + used.cacheWriteTokens;
     if (total >= budget) {
-      deps.alert?.("budget_exceeded", hotelId, `Aylık token sınırı (${budget}) aşıldı; asistan yeni mesaj almıyor.`);
-      return notify("budget");
+      deps.alert?.("budget_exceeded", hotelId, `Aylık token sınırı (${budget}) aşıldı; ${deps.freeLlm ? "ücretsiz asistan yanıtlıyor" : "asistan yeni mesaj almıyor"}.`);
+      if (!deps.freeLlm) return notify("budget");
+      llm = deps.freeLlm;
     }
   }
 
@@ -128,12 +134,20 @@ export async function runChatTurn(deps: ChatDeps, input: TurnInput): Promise<voi
   try {
     // Her tur en fazla maxToolRoundsPerTurn araç turu + son cevap için bir çağrı yapar.
     for (let step = 0; step <= limits.maxToolRoundsPerTurn + 1; step++) {
-      const reply = await deps.llm.streamTurn(
-        { system, messages: [...history, ...turn], tools: TOOL_DEFINITIONS },
+      const reply = await llm.streamTurn(
+        {
+          system,
+          messages: [...history, ...turn],
+          tools: TOOL_DEFINITIONS,
+          guest: { hotel, today, language, rich: input.showsOfferCards ?? false, teamAway: !teamAvailable(hotel.config, now) },
+        },
         (delta) => emit({ type: "text", delta }),
       );
       // Tur sonradan başarısız olsa bile harcanan token sayılır.
       if (reply.usage) store.addUsage(hotelId, reply.usage);
+
+      if (reply.ui?.stayForm) emit({ type: "stay_form" });
+      if (reply.ui?.choices?.length) emit({ type: "choices", options: reply.ui.choices });
 
       if (reply.stopReason === "refusal") return notify("refused");
 

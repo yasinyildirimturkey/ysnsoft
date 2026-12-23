@@ -4,11 +4,13 @@ import { limitsFromEnv, loadEnv } from "./config/env.js";
 import { loadHotels } from "./config/hotel.js";
 import { RateLimiter } from "./guard/rate-limit.js";
 import { createMailer } from "./handoff/mailer.js";
+import type { LlmRequest } from "./llm/types.js";
 import { AnthropicLlm } from "./llm/anthropic.js";
-import { DemoLlm } from "./llm/demo.js";
+import { FallbackLlm } from "./llm/fallback.js";
 import { Alerter } from "./ops/alerter.js";
 import { sendDueWeeklyReports } from "./ops/weekly-report.js";
 import { createPmsClient, type PmsClient } from "./pms/index.js";
+import { RuleLlm } from "./rules/assistant.js";
 import { Store } from "./store/store.js";
 
 const env = loadEnv();
@@ -24,7 +26,15 @@ const limiter = new RateLimiter();
 const mailer = createMailer(env, log);
 const alerter = new Alerter(mailer, env.OPS_ALERT_EMAIL, log);
 
-if (env.LLM_MODE === "demo") log("warning_demo_llm", { note: "Gerçek model bağlı değil; yalnızca geliştirme içindir." });
+const rules = new RuleLlm();
+const paid = env.LLM_MODE === "anthropic";
+const withFallback = paid && env.LLM_FALLBACK === "ucretsiz";
+if (!paid) log("info_free_assistant", { note: "Kural tabanlı ücretsiz asistan çalışıyor; dil modeli kullanılmıyor." });
+const onFallback = (error: string, request: LlmRequest) => {
+  const hotelId = request.guest?.hotel.config.id ?? "";
+  log("llm_fallback", { hotelId, error });
+  alerter.alert("llm_fallback", hotelId, error);
+};
 if (!env.SMTP_HOST) log("warning_smtp_unconfigured", { note: "Devir ve uyarı e-postaları gönderilmeyecek, loga yazılacak." });
 if (!env.ADMIN_TOKEN) log("info_admin_disabled", { note: "ADMIN_TOKEN tanımlı değil; yönetim paneli kapalı." });
 
@@ -46,7 +56,8 @@ const app = buildApp({
     store,
     limiter,
     limits: limitsFromEnv(env),
-    llm: env.LLM_MODE === "demo" ? new DemoLlm() : new AnthropicLlm(env),
+    llm: !paid ? rules : withFallback ? new FallbackLlm(new AnthropicLlm(env), rules, onFallback) : new AnthropicLlm(env),
+    freeLlm: withFallback ? rules : undefined,
     mailer,
     salesLeadEmail: env.SALES_LEAD_EMAIL,
     pmsFor: (hotelId) => pmsClients.get(hotelId)!,
@@ -96,6 +107,7 @@ log("listening", {
   port: env.PORT,
   hotels: [...hotels.keys()],
   llm: env.LLM_MODE,
+  fallback: withFallback,
   model: env.ANTHROPIC_MODEL,
   admin: Boolean(env.ADMIN_TOKEN),
   whatsapp: waHotels.length > 0 && Boolean(waReady) ? waHotels : [],

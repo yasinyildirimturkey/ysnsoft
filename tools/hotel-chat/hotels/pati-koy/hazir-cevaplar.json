@@ -1,0 +1,185 @@
+{
+  "topics": [
+    {
+      "id": "giris-cikis",
+      "keywords": { "tr": ["giris", "cikis", "check in", "check out", "resepsiyon", "erken giris", "gec cikis"], "en": ["check in", "check out", "checkin", "checkout", "arrival", "arrive", "late arrival", "reception"], "de": ["check in", "check out", "anreise", "abreise", "rezeption", "ankunft"], "ru": ["заезд", "выезд", "ресепшен", "приезд"], "ar": ["الوصول", "المغادرة", "الاستقبال"] },
+      "label": { "tr": "Giriş ve çıkış saatleri", "en": "Check-in and check-out", "de": "Check-in und Check-out", "ru": "Заезд и выезд", "ar": "مواعيد الوصول والمغادرة" },
+      "answer": {
+        "tr": "Giriş 14:00'ten itibaren, çıkış 11:00'e kadardır. Resepsiyon 08:00–23:00 arası açıktır; 23:00'ten sonra gelecekseniz lütfen önceden haber verin. Erken giriş ve geç çıkış o günkü doluluğa bağlıdır, garanti edilmez.",
+        "en": "Check-in is from 14:00 and check-out is by 11:00. Reception is open 08:00–23:00; please let us know in advance if you arrive after 23:00. Early check-in and late check-out depend on occupancy and are not guaranteed.",
+        "de": "Check-in ist ab 14:00 Uhr, Check-out bis 11:00 Uhr. Die Rezeption ist von 08:00 bis 23:00 Uhr besetzt; bei Ankunft nach 23:00 Uhr bitte vorab Bescheid geben. Früher Check-in und später Check-out hängen von der Belegung ab und sind nicht garantiert.",
+        "ru": "Заезд с 14:00, выезд до 11:00. Ресепшен работает с 08:00 до 23:00; если вы приезжаете после 23:00, сообщите заранее. Ранний заезд и поздний выезд зависят от загрузки и не гарантируются.",
+        "ar": "الوصول من الساعة 14:00 والمغادرة حتى 11:00. الاستقبال مفتوح من 08:00 إلى 23:00؛ يُرجى إبلاغنا مسبقًا إن كان وصولكم بعد 23:00. الوصول المبكر والمغادرة المتأخرة يعتمدان على الإشغال وغير مضمونين."
+      }
+    },
+    {
+      "id": "evcil-hayvan",
+      "keywords": { "tr": ["evcil", "kedi", "kopek", "kopeg", "hayvan", "pati dostu", "tasma", "veteriner", "=mama"], "en": ["=pet", "pets", "dog", "=cat", "cats", "animal", "=vet"], "de": ["haustier", "=hund", "katze", "=tier", "tierarzt", "hunde"], "ru": ["питом", "собак", "кошк", "=кот", "животн", "ветеринар", "коты", "котом", "котик", "кота"], "ar": ["حيوان", "الحيوانات", "كلب", "قطة", "قطط", "بيطري", "قطت"] },
+      "label": { "tr": "Evcil hayvan politikası", "en": "Pet policy", "de": "Haustiere", "ru": "Проживание с питомцами", "ar": "الحيوانات الأليفة" },
+      "answer": {
+        "tr": "Kediniz ve köpeğiniz bizimle kalabilir; ırk ve kilo sınırı yok.\n- Oda başına en fazla 2 evcil hayvan\n- Ücret hayvan başına gecelik 400 TL; oda fiyatına dahil değildir, otelde ödenir\n- Girişte güncel aşı karnesi (kuduz dahil) gösterilir\n- Mama-su kabı ve yatak ücretsizdir, mama verilmez\nKöpekler ortak alanlarda tasmalı olmalı; kapalı kahvaltı salonuna ve şezlong alanına giremezler. Köpekliler için en uygun oda, özel bahçeli Bahçe Katı Pati Odası'dır.",
+        "en": "Your cat or dog is welcome, with no breed or weight limit.\n- Up to 2 pets per room\n- The fee is 400 TL per pet per night, not included in the room price and paid at the hotel\n- Please show an up-to-date vaccination record (including rabies) at check-in\n- Bowls and a pet bed are free; food is not provided\nDogs must be on a lead in shared areas and may not enter the indoor breakfast room or the sun lounger area. The Garden Floor Paws Room, with its private garden, suits dogs best.",
+        "de": "Ihre Katze oder Ihr Hund ist willkommen, ohne Rasse- oder Gewichtsgrenze.\n- Höchstens 2 Haustiere pro Zimmer\n- Die Gebühr beträgt 400 TL pro Tier und Nacht, ist nicht im Zimmerpreis enthalten und wird im Hotel bezahlt\n- Beim Check-in bitte den aktuellen Impfpass (mit Tollwut) vorzeigen\n- Näpfe und Tierbett sind kostenlos, Futter gibt es nicht\nHunde müssen in Gemeinschaftsbereichen angeleint sein und dürfen nicht in den Frühstücksraum oder den Liegenbereich. Für Hunde eignet sich das Gartenzimmer mit eigenem Garten am besten.",
+        "ru": "Кошки и собаки приветствуются, ограничений по породе и весу нет.\n- Не более 2 питомцев в номере\n- Плата 400 TL за питомца за ночь, не входит в стоимость номера и вносится в отеле\n- При заезде нужен действующий прививочный паспорт (включая бешенство)\n- Миски и лежанка бесплатно, корм не предоставляется\nВ общих зонах собаки должны быть на поводке; им нельзя в закрытый зал для завтраков и в зону шезлонгов. Для собак лучше всего подходит номер с собственным садом.",
+        "ar": "نرحب بالقطط والكلاب دون حد للسلالة أو الوزن.\n- حيوانان كحد أقصى في الغرفة (2)\n- الرسوم 400 TL لكل حيوان في الليلة، غير مشمولة في سعر الغرفة وتُدفع في الفندق\n- يُرجى إبراز سجل تطعيم حديث (يشمل داء الكلب) عند الوصول\n- الأوعية والسرير مجانية، ولا نوفر الطعام\nيجب ربط الكلاب في الأماكن المشتركة، ولا يُسمح بدخولها قاعة الفطور المغلقة ومنطقة كراسي الاستلقاء. غرفة الحديقة ذات الحديقة الخاصة هي الأنسب للكلاب."
+      }
+    },
+    {
+      "id": "kahvalti-yemek",
+      "keywords": { "tr": ["kahvalti", "yemek", "yemeg", "aksam yeme", "ogle yeme", "restoran", "vejetaryen", "vegan", "glutensiz", "icecek", "bira", "sarap", "alkol"], "en": ["breakfast", "dinner", "lunch", "meal", "food", "restaurant", "=eat", "vegetarian", "vegan", "gluten", "drink", "beer", "wine", "alcohol"], "de": ["fruhstuck", "abendessen", "mittagessen", "=essen", "restaurant", "vegetarisch", "vegan", "gluten", "getrank", "bier", "wein"], "ru": ["завтрак", "ужин", "обед", "ресторан", "вегетариан", "глютен", "напит", "пиво", "вино"], "ar": ["فطور", "افطار", "عشاء", "غداء", "مطعم", "طعام", "نباتي", "غلوتين", "مشروب"] },
+      "label": { "tr": "Kahvaltı ve yemek", "en": "Breakfast and food", "de": "Frühstück und Essen", "ru": "Завтрак и ресторан", "ar": "الفطور والطعام" },
+      "answer": {
+        "tr": "Serpme köy kahvaltısı oda fiyatına dahildir ve 08:30–11:00 arası terasta verilir. Vejetaryen ve glütensiz seçenek için bir gün önceden haber verin. Öğle ve akşam yemeği servisimiz yok; 11:00–22:00 arası terasta ücretli içecek ve atıştırmalık vardır. Restoranlar 1,5 km uzaktaki Turgutreis merkezdedir.",
+        "en": "A Turkish village breakfast is included in the room price and served on the terrace 08:30–11:00. Vegetarian and gluten-free options need one day's notice. We do not serve lunch or dinner; paid drinks and snacks are available on the terrace 11:00–22:00. Restaurants are 1.5 km away in Turgutreis centre.",
+        "de": "Ein türkisches Dorffrühstück ist im Zimmerpreis enthalten und wird von 08:30 bis 11:00 Uhr auf der Terrasse serviert. Vegetarisch und glutenfrei bitte einen Tag vorher anmelden. Mittag- und Abendessen bieten wir nicht an; Getränke und Snacks gibt es gegen Bezahlung von 11:00 bis 22:00 Uhr auf der Terrasse. Restaurants finden Sie 1,5 km entfernt im Zentrum von Turgutreis.",
+        "ru": "Турецкий деревенский завтрак входит в стоимость номера и подаётся на террасе с 08:30 до 11:00. О вегетарианском и безглютеновом варианте сообщите за день. Обедов и ужинов нет; с 11:00 до 22:00 на террасе есть платные напитки и закуски. Рестораны находятся в 1,5 км, в центре Тургутрейса.",
+        "ar": "فطور القرية التركي مشمول في سعر الغرفة ويُقدَّم على الشرفة من 08:30 إلى 11:00. الخيارات النباتية والخالية من الغلوتين تُطلب قبل يوم. لا نقدم الغداء أو العشاء؛ تتوفر مشروبات ووجبات خفيفة مدفوعة على الشرفة من 11:00 إلى 22:00. المطاعم في مركز تورغوتريس على بُعد 1.5 كم."
+      }
+    },
+    {
+      "id": "olmayan-olanaklar",
+      "keywords": { "tr": ["havuz", "=spa", "hamam", "sauna", "spor salonu", "fitness"], "en": ["pool", "=spa", "sauna", "hammam", "gym", "fitness"], "de": ["pool", "schwimmbad", "=spa", "sauna", "hamam", "fitness"], "ru": ["бассейн", "=спа", "сауна", "хамам", "фитнес", "спортзал"], "ar": ["مسبح", "سبا", "ساونا", "حمام تركي", "صالة رياضية"] },
+      "label": { "tr": "Havuz ve spa", "en": "Pool and spa", "de": "Pool und Spa", "ru": "Бассейн и спа", "ar": "المسبح والسبا" },
+      "answer": {
+        "tr": "Otelimizde yüzme havuzu, spa, hamam, sauna ve spor salonu yoktur. Denize otelin önündeki ahşap platformdan girebilirsiniz.",
+        "en": "We have no swimming pool, spa, hammam, sauna or gym. You can swim in the sea from the wooden platform in front of the hotel.",
+        "de": "Wir haben leider keinen Pool, kein Spa, keinen Hamam, keine Sauna und keinen Fitnessraum. Im Meer baden Sie von der Holzplattform vor dem Hotel.",
+        "ru": "Бассейна, спа, хамама, сауны и спортзала у нас нет. Купаться в море можно с деревянной платформы перед отелем.",
+        "ar": "لا يوجد لدينا مسبح أو سبا أو حمام تركي أو ساونا أو صالة رياضية. يمكنكم السباحة في البحر من المنصة الخشبية أمام الفندق."
+      }
+    },
+    {
+      "id": "deniz",
+      "keywords": { "tr": ["deniz", "plaj", "kumsal", "yuzme platform", "sezlong", "semsiye", "havlu", "kano", "=sup", "kurek"], "en": ["beach", "=sea", "swim", "platform", "sunbed", "lounger", "umbrella", "towel", "kayak", "canoe", "=sup", "paddle"], "de": ["strand", "sandstrand", "meer", "=baden", "plattform", "=liege", "sonnenschirm", "handtuch", "kajak", "kanu", "=sup", "liegen", "liegestuhl"], "ru": ["пляж", "=море", "купа", "платформ", "шезлонг", "зонт", "полотен", "каяк", "каноэ", "=сап", "моря", "морю"], "ar": ["شاطئ", "البحر", "سباحة", "منصة", "كراسي", "مظلة", "منشفة", "كاياك"] },
+      "label": { "tr": "Deniz ve plaj", "en": "Sea and beach", "de": "Meer und Strand", "ru": "Море и пляж", "ar": "البحر والشاطئ" },
+      "answer": {
+        "tr": "Kumsalımız yok; denize otelin önündeki ahşap platformdan merdivenle girilir. Deniz hemen derinleşir, yüzme bilmeyenler ve küçük çocuklar için uygun değildir. Şezlong, şemsiye, plaj havlusu, 2 kano ve 2 SUP misafirlerimize ücretsizdir.",
+        "en": "We have no sandy beach; you enter the sea by ladder from the wooden platform in front of the hotel. It gets deep immediately and is not suitable for non-swimmers or small children. Sun loungers, umbrellas, beach towels, 2 kayaks and 2 SUP boards are free for guests.",
+        "de": "Wir haben keinen Sandstrand; ins Meer geht es über eine Leiter von der Holzplattform vor dem Hotel. Das Wasser wird sofort tief und ist für Nichtschwimmer und kleine Kinder nicht geeignet. Liegen, Sonnenschirme, Strandtücher, 2 Kajaks und 2 SUP-Boards sind für Gäste kostenlos.",
+        "ru": "Песчаного пляжа нет; в море спускаются по лестнице с деревянной платформы перед отелем. Сразу глубоко, поэтому место не подходит тем, кто не умеет плавать, и маленьким детям. Шезлонги, зонты, полотенца, 2 каяка и 2 доски SUP для гостей бесплатны.",
+        "ar": "لا يوجد شاطئ رملي؛ يُنزل إلى البحر بسلّم من المنصة الخشبية أمام الفندق. المياه عميقة مباشرة ولا تناسب من لا يجيدون السباحة أو الأطفال الصغار. كراسي الاستلقاء والمظلات والمناشف و2 كاياك و2 لوح SUP مجانية للضيوف."
+      }
+    },
+    {
+      "id": "odalar",
+      "weak": true,
+      "keywords": { "tr": ["oda", "suit", "balkon", "manzara", "yatak", "metrekare", "bahce kati", "deniz manzara"], "en": ["room", "suite", "balcony", "view", "=bed", "sea view"], "de": ["zimmer", "suite", "balkon", "aussicht", "=bett", "meerblick"], "ru": ["номер", "люкс", "балкон", "кроват", "вид на море", "видом на море"], "ar": ["غرفة", "غرف", "جناح", "شرفة", "سرير", "اطلالة بحرية"] },
+      "label": { "tr": "Odalar", "en": "Rooms", "de": "Zimmer", "ru": "Номера", "ar": "الغرف" },
+      "answer": {
+        "tr": "Toplam 5 odamız var, hepsi deniz manzaralı:\n- Deniz Manzaralı Standart Oda: 22 m², Fransız balkon, 2 yetişkin\n- Balkonlu Deluxe Oda: 28 m², özel balkon, 2 yetişkin + 1 çocuk\n- Bahçe Katı Pati Odası: 30 m², 20 m² özel bahçe, 2 yetişkin + 1 çocuk\n- Teras Süit: 45 m², 25 m² özel teras, en fazla 4 kişi (en çok 3 yetişkin)\nFiyat için tarihlerinizi yazabilirsiniz.",
+        "en": "We have 5 rooms, all with a sea view:\n- Sea View Standard Room: 22 m², French balcony, 2 adults\n- Deluxe Room with Balcony: 28 m², private balcony, 2 adults + 1 child\n- Garden Floor Paws Room: 30 m², 20 m² private garden, 2 adults + 1 child\n- Terrace Suite: 45 m², 25 m² private terrace, up to 4 guests (at most 3 adults)\nSend me your dates for prices.",
+        "de": "Wir haben 5 Zimmer, alle mit Meerblick:\n- Standardzimmer mit Meerblick: 22 m², französischer Balkon, 2 Erwachsene\n- Deluxe-Zimmer mit Balkon: 28 m², eigener Balkon, 2 Erwachsene + 1 Kind\n- Gartenzimmer „Pati“: 30 m², 20 m² eigener Garten, 2 Erwachsene + 1 Kind\n- Terrassen-Suite: 45 m², 25 m² eigene Terrasse, bis zu 4 Personen (höchstens 3 Erwachsene)\nFür Preise nennen Sie mir bitte Ihre Daten.",
+        "ru": "У нас 5 номеров, все с видом на море:\n- Стандартный номер с видом на море: 22 м², французский балкон, 2 взрослых\n- Делюкс с балконом: 28 м², собственный балкон, 2 взрослых + 1 ребёнок\n- Номер с садом «Пати»: 30 м², сад 20 м², 2 взрослых + 1 ребёнок\n- Люкс с террасой: 45 м², терраса 25 м², до 4 гостей (не более 3 взрослых)\nЧтобы узнать цену, напишите даты.",
+        "ar": "لدينا 5 غرف، جميعها بإطلالة بحرية:\n- غرفة قياسية بإطلالة بحرية: 22 م²، شرفة فرنسية، 2 بالغين\n- غرفة ديلوكس مع شرفة: 28 م²، شرفة خاصة، 2 بالغين + 1 طفل\n- غرفة الحديقة «باتي»: 30 م²، حديقة خاصة 20 م²، 2 بالغين + 1 طفل\n- جناح الشرفة: 45 م²، شرفة خاصة 25 م²، حتى 4 أشخاص (3 بالغين كحد أقصى)\nللأسعار، اكتبوا تواريخ إقامتكم."
+      }
+    },
+    {
+      "id": "oda-donanimi",
+      "keywords": { "tr": ["wifi", "wi fi", "internet", "klima", "televizyon", "=tv", "buzdolab", "sac kurutma", "=kasa", "kettle", "cay kahve"], "en": ["wifi", "wi fi", "internet", "air condition", "television", "=tv", "fridge", "hair dryer", "hairdryer", "=safe", "kettle"], "de": ["wlan", "wifi", "wi fi", "internet", "klimaanlage", "fernseher", "=tv", "kuhlschrank", "haartrockner", "fohn", "=safe"], "ru": ["wifi", "wi fi", "вай фай", "интернет", "кондиционер", "телевизор", "холодильник", "=фен", "сейф"], "ar": ["واي فاي", "wifi", "wi fi", "انترنت", "مكيف", "تلفاز", "تلفزيون", "ثلاجة", "مجفف", "خزنة"] },
+      "label": { "tr": "Wi-Fi ve oda donanımı", "en": "Wi-Fi and amenities", "de": "WLAN und Ausstattung", "ru": "Wi-Fi и оснащение", "ar": "واي فاي وتجهيزات الغرف" },
+      "answer": {
+        "tr": "Tüm odalarda klima, mini buzdolabı, su ısıtıcı ile çay-kahve seti, kasa, saç kurutma makinesi ve duşlu banyo var. Wi-Fi tüm alanlarda ücretsizdir. Odalarda televizyon yoktur.",
+        "en": "Every room has air conditioning, a mini fridge, a kettle with tea and coffee, a safe, a hair dryer and a shower bathroom. Wi-Fi is free throughout the hotel. There are no TVs in the rooms.",
+        "de": "Alle Zimmer haben Klimaanlage, Minikühlschrank, Wasserkocher mit Tee und Kaffee, Safe, Haartrockner und Duschbad. WLAN ist überall kostenlos. Fernseher gibt es in den Zimmern nicht.",
+        "ru": "Во всех номерах есть кондиционер, мини-холодильник, чайник с чаем и кофе, сейф, фен и ванная с душем. Wi-Fi бесплатный на всей территории. Телевизоров в номерах нет.",
+        "ar": "في جميع الغرف مكيف وثلاجة صغيرة وغلاية مع الشاي والقهوة وخزنة ومجفف شعر وحمام بدُش. الواي فاي مجاني في كل المناطق. لا يوجد تلفاز في الغرف."
+      }
+    },
+    {
+      "id": "ulasim",
+      "keywords": { "tr": ["ulasim", "ulasir", "nasil gel", "nasil gid", "nerede", "konum", "adres", "havaliman", "havaalan", "transfer", "otopark", "park yeri", "arac sarj", "sarj istasyon", "merkeze", "mesafe", "uzaklik"], "en": ["getting there", "how to get", "get to the hotel", "where are you", "where is", "location", "address", "airport", "transfer", "shuttle", "parking", "car park", "ev charg", "electric car", "how far", "distance"], "de": ["anfahrt", "anreise parken", "wo liegt", "wo ist", "=lage", "adresse", "flughafen", "transfer", "parken", "parkplatz", "ladestation", "elektroauto", "entfernung", "wie weit"], "ru": ["добраться", "где находит", "адрес", "расположен", "аэропорт", "трансфер", "парковк", "зарядк", "далеко"], "ar": ["كيف اصل", "الوصول الى", "الوصول ومواقف", "الوصول من المطار", "اين يقع", "موقع", "عنوان", "مطار", "نقل", "موقف", "مواقف", "شحن السيارات"] },
+      "label": { "tr": "Ulaşım ve otopark", "en": "Getting there & parking", "de": "Anfahrt & Parken", "ru": "Как добраться и парковка", "ar": "الوصول ومواقف السيارات" },
+      "answer": {
+        "tr": "Turgutreis'te, merkeze 1,5 km uzaklıkta deniz kenarındayız. Bodrum merkez yaklaşık 20 km (30 dakika), Milas–Bodrum Havalimanı yaklaşık 55 km (1 saat). Havalimanı transferi ücretlidir ve en az 48 saat önce istenmelidir; fiyatını resepsiyon bildirir. 5 araçlık açık otoparkımız ücretsizdir. Elektrikli araç şarjı yoktur.",
+        "en": "We are by the sea in Turgutreis, 1.5 km from its centre. Bodrum centre is about 20 km (30 minutes) and Milas–Bodrum Airport about 55 km (1 hour) away. Airport transfer is available for a fee and must be requested at least 48 hours ahead; reception will quote the price. Our open car park for 5 cars is free. There is no EV charging.",
+        "de": "Wir liegen am Meer in Turgutreis, 1,5 km vom Zentrum. Bodrum-Zentrum ist etwa 20 km (30 Minuten), der Flughafen Milas–Bodrum etwa 55 km (1 Stunde) entfernt. Ein Flughafentransfer ist gegen Gebühr möglich und mindestens 48 Stunden vorher anzufragen; den Preis nennt die Rezeption. Unser Parkplatz für 5 Autos ist kostenlos. Eine Ladestation für E-Autos gibt es nicht.",
+        "ru": "Мы у моря в Тургутрейсе, в 1,5 км от центра. До центра Бодрума около 20 км (30 минут), до аэропорта Милас–Бодрум около 55 км (1 час). Трансфер платный, заказывается минимум за 48 часов; цену сообщит ресепшен. Открытая парковка на 5 машин бесплатна. Зарядки для электромобилей нет.",
+        "ar": "نقع على البحر في تورغوتريس، على بُعد 1.5 كم من مركزها. يبعد مركز بودروم نحو 20 كم (30 دقيقة) ومطار ميلاس–بودروم نحو 55 كم (1 ساعة). النقل من المطار برسوم ويُطلب قبل 48 ساعة على الأقل، ويحدد الاستقبال السعر. موقفنا المفتوح يتسع لـ5 سيارات وهو مجاني. لا تتوفر محطة شحن للسيارات الكهربائية."
+      }
+    },
+    {
+      "id": "iptal",
+      "keywords": { "tr": ["iptal", "iade", "degisiklik", "vazgec"], "en": ["cancel", "refund", "change my booking", "change my reservation"], "de": ["storn", "erstatt", "umbuch"], "ru": ["отмен", "возврат", "изменить брон"], "ar": ["الغاء", "استرداد", "تعديل الحجز"] },
+      "label": { "tr": "İptal koşulları", "en": "Cancellation policy", "de": "Stornobedingungen", "ru": "Условия отмены", "ar": "شروط الإلغاء" },
+      "answer": {
+        "tr": "İade edilebilir fiyatta girişten 7 gün öncesine kadar iptal ücretsizdir; sonrasında ilk gecenin ücreti alınır. İade edilemez fiyat %10 daha uygundur, ama iptal ve tarih değişikliği yapılamaz. Mevcut bir rezervasyonu iptal etmek ya da değiştirmek için sizi otel ekibimize yönlendirebilirim; “yetkili” yazmanız yeterli.",
+        "en": "On the refundable rate you can cancel free of charge up to 7 days before arrival; after that the first night is charged. The non-refundable rate is 10% cheaper but cannot be cancelled or changed. To cancel or change an existing booking, type “human” and I will connect you with our team.",
+        "de": "Im erstattbaren Tarif ist die Stornierung bis 7 Tage vor Anreise kostenlos; danach wird die erste Nacht berechnet. Der nicht erstattbare Tarif ist 10 % günstiger, kann aber weder storniert noch geändert werden. Für eine bestehende Buchung schreiben Sie bitte „Mitarbeiter“, dann verbinde ich Sie mit unserem Team.",
+        "ru": "По возвратному тарифу отмена бесплатна за 7 дней до заезда; позже удерживается стоимость первой ночи. Невозвратный тариф на 10% дешевле, но его нельзя отменить или изменить. Чтобы отменить или изменить существующую бронь, напишите «оператор», и я передам запрос нашей команде.",
+        "ar": "في السعر القابل للاسترداد يكون الإلغاء مجانيًا حتى 7 أيام قبل الوصول، وبعدها تُحتسب الليلة الأولى. السعر غير القابل للاسترداد أقل بنسبة 10% لكن لا يمكن إلغاؤه أو تعديله. لإلغاء حجز قائم أو تعديله اكتبوا «موظف» لأحوّلكم إلى فريقنا."
+      }
+    },
+    {
+      "id": "cocuk",
+      "keywords": { "tr": ["cocuk", "bebek"], "en": ["child", "children", "kids", "baby", "=cot", "crib", "infant"], "de": ["=kind", "kinder", "baby", "babybett"], "ru": ["ребен", "дети", "детей", "детск", "младен", "малыш"], "ar": ["طفل", "اطفال", "رضيع"] },
+      "label": { "tr": "Çocuklar", "en": "Children", "de": "Kinder", "ru": "Дети", "ar": "الأطفال" },
+      "answer": {
+        "tr": "Her yaştan çocuk kabul ediyoruz. 0–6 yaş ücretsizdir, 7–12 yaş için çocuk fiyatı uygulanır, 13 yaş ve üzeri yetişkin sayılır. Bebek yatağı ücretsizdir; önceden isteyin (2 adet var). Çocuk havuzu, oyun alanı ya da çocuk kulübü yoktur.",
+        "en": "Children of all ages are welcome. Ages 0–6 stay free, a child rate applies for ages 7–12, and ages 13 and over count as adults. Baby cots are free but please request one in advance (we have 2). There is no children's pool, playground or kids' club.",
+        "de": "Kinder jeden Alters sind willkommen. 0–6 Jahre sind kostenlos, für 7–12 Jahre gilt ein Kinderpreis, ab 13 Jahren der Erwachsenenpreis. Babybetten sind kostenlos, bitte vorab anfragen (2 vorhanden). Kinderbecken, Spielplatz und Kinderclub gibt es nicht.",
+        "ru": "Принимаем детей любого возраста. 0–6 лет бесплатно, для 7–12 лет действует детский тариф, с 13 лет — как взрослые. Детские кроватки бесплатны, закажите заранее (их 2). Детского бассейна, площадки и клуба нет.",
+        "ar": "نرحب بالأطفال من جميع الأعمار. من 0 إلى 6 سنوات مجانًا، ويُطبّق سعر الطفل من 7 إلى 12 سنة، ومن 13 سنة فأكثر يُعدّون بالغين. أسرّة الرضّع مجانية وتُطلب مسبقًا (لدينا 2). لا يوجد مسبح أو ملعب أو نادٍ للأطفال."
+      }
+    },
+    {
+      "id": "asgari-konaklama",
+      "keywords": { "tr": ["asgari", "en az kac", "minimum", "kac gece kal"], "en": ["minimum stay", "minimum night", "at least how many", "min stay"], "de": ["mindestaufenthalt", "mindestens", "minimum"], "ru": ["минимальн", "минимум"], "ar": ["الحد الادنى", "حد ادنى", "اقل عدد"] },
+      "label": { "tr": "Asgari konaklama", "en": "Minimum stay", "de": "Mindestaufenthalt", "ru": "Минимальный срок", "ar": "الحد الأدنى للإقامة" },
+      "answer": {
+        "tr": "15 Haziran – 15 Eylül arasında en az 3 gece, 28 Aralık – 2 Ocak arası girişlerde en az 2 gece kalınır. Diğer dönemlerde asgari konaklama şartı yoktur.",
+        "en": "The minimum stay is 3 nights between 15 June and 15 September, and 2 nights for arrivals from 28 December to 2 January. There is no minimum at other times.",
+        "de": "Vom 15. Juni bis 15. September gilt ein Mindestaufenthalt von 3 Nächten, bei Anreise vom 28. Dezember bis 2. Januar von 2 Nächten. Sonst gibt es keinen Mindestaufenthalt.",
+        "ru": "С 15 июня по 15 сентября минимум 3 ночи, при заезде с 28 декабря по 2 января — минимум 2 ночи. В остальное время ограничений нет.",
+        "ar": "الحد الأدنى 3 ليالٍ بين 15 يونيو و15 سبتمبر، و2 ليلة للوصول بين 28 ديسمبر و2 يناير. لا حد أدنى في باقي الفترات."
+      }
+    },
+    {
+      "id": "erisilebilirlik",
+      "keywords": { "tr": ["tekerlekli", "engelli", "asansor", "merdiven", "erisilebilir"], "en": ["wheelchair", "accessib", "disabled", "elevator", "=lift", "stairs", "step free"], "de": ["rollstuhl", "barrierefrei", "aufzug", "=lift", "treppe", "behindert"], "ru": ["коляск", "инвалид", "лифт", "лестниц"], "ar": ["كرسي متحرك", "الكراسي المتحركة", "مصعد", "درج", "الاحتياجات الخاصة"] },
+      "label": { "tr": "Asansör ve erişilebilirlik", "en": "Lift and accessibility", "de": "Aufzug und Barrierefreiheit", "ru": "Лифт и доступность", "ar": "المصعد والكراسي المتحركة" },
+      "answer": {
+        "tr": "Otelde asansör yoktur; üst kat odalarına merdivenle çıkılır. Yalnızca Bahçe Katı Pati Odası'na merdivensiz girilir, ancak banyosu engelli kullanımına göre düzenlenmemiştir.",
+        "en": "We have no lift; upper-floor rooms are reached by stairs. Only the Garden Floor Paws Room has step-free access, but its bathroom is not adapted.",
+        "de": "Wir haben keinen Aufzug; die oberen Zimmer erreichen Sie über Treppen. Nur das Gartenzimmer ist stufenlos zugänglich, sein Bad ist jedoch nicht barrierefrei ausgestattet.",
+        "ru": "Лифта нет, в номера на верхних этажах ведёт лестница. Без ступеней доступен только номер с садом, но его ванная не оборудована для маломобильных гостей.",
+        "ar": "لا يوجد مصعد؛ يُصعد إلى غرف الطوابق العليا بالدرج. غرفة الحديقة فقط يمكن دخولها بلا درج، لكن حمّامها غير مجهّز لذوي الاحتياجات الخاصة."
+      }
+    },
+    {
+      "id": "odeme",
+      "keywords": { "tr": ["odeme", "nakit", "kredi kart", "pesin", "kapora"], "en": ["payment", "=pay", "cash", "credit card", "deposit"], "de": ["bezahl", "zahlung", "bargeld", "kreditkarte", "anzahlung"], "ru": ["оплат", "наличн", "кредитн", "предоплат"], "ar": ["الدفع", "نقد", "بطاقة ائتمان"] },
+      "label": { "tr": "Ödeme", "en": "Payment", "de": "Zahlung", "ru": "Оплата", "ar": "الدفع" },
+      "answer": {
+        "tr": "Rezervasyon ve ödeme online rezervasyon sayfamızdan yapılır. Otelde yaptığınız harcamaları (evcil hayvan ücreti, içecekler vb.) nakit ya da kredi kartıyla ödeyebilirsiniz. Lütfen sohbette kart bilgisi paylaşmayın.",
+        "en": "Booking and payment are made on our online booking page. Extras at the hotel (pet fee, drinks and so on) can be paid in cash or by credit card. Please do not share card details in this chat.",
+        "de": "Buchung und Zahlung erfolgen auf unserer Online-Buchungsseite. Ausgaben im Hotel (Haustiergebühr, Getränke usw.) zahlen Sie bar oder mit Kreditkarte. Bitte teilen Sie im Chat keine Kartendaten.",
+        "ru": "Бронирование и оплата проходят на нашей странице онлайн-бронирования. Расходы в отеле (плата за питомцев, напитки и т. д.) можно оплатить наличными или картой. Не сообщайте данные карты в чате.",
+        "ar": "يتم الحجز والدفع عبر صفحة الحجز الإلكترونية. يمكن دفع مصروفاتكم في الفندق (رسوم الحيوانات، المشروبات وغيرها) نقدًا أو ببطاقة ائتمان. يُرجى عدم مشاركة بيانات البطاقة في المحادثة."
+      }
+    },
+    {
+      "id": "kurallar",
+      "keywords": { "tr": ["otel kural", "sigara", "sessiz", "gurultu", "muzik", "ziyaretci", "=parti", "dugun", "nisan toreni", "organizasyon"], "en": ["smok", "quiet", "noise", "music", "visitor", "=party", "wedding", "event"], "de": ["rauch", "ruhezeit", "larm", "musik", "besucher", "=party", "hochzeit", "veranstaltung"], "ru": ["курить", "курен", "тишин", "шум", "музык", "посетител", "вечеринк", "свадьб"], "ar": ["تدخين", "هدوء", "ضوضاء", "موسيقى", "زوار", "حفلة", "زفاف"] },
+      "label": { "tr": "Otel kuralları", "en": "Smoking and quiet hours", "de": "Rauchen und Ruhezeiten", "ru": "Курение и тишина", "ar": "التدخين وأوقات الهدوء" },
+      "answer": {
+        "tr": "Kapalı alanlarda sigara içilmez; balkon, teras ve bahçede içilebilir. 23:00 sonrası sessizlik saatidir. Dışarıdan ziyaretçi kabul edilmez; düğün, nişan ve toplu organizasyon yapılmaz.",
+        "en": "Smoking is not allowed indoors but is fine on balconies, the terrace and in the garden. Quiet hours start at 23:00. Outside visitors are not admitted, and we do not host weddings or group events.",
+        "de": "In Innenräumen ist Rauchen nicht erlaubt, auf Balkonen, Terrasse und im Garten schon. Ab 23:00 Uhr gilt Nachtruhe. Externe Besucher sind nicht gestattet; Hochzeiten und Gruppenveranstaltungen richten wir nicht aus.",
+        "ru": "В помещениях курить нельзя; можно на балконах, террасе и в саду. После 23:00 соблюдается тишина. Посторонние посетители не допускаются, свадьбы и групповые мероприятия не проводятся.",
+        "ar": "التدخين ممنوع في الأماكن المغلقة ومسموح في الشرفات والتراس والحديقة. يبدأ وقت الهدوء بعد 23:00. لا يُسمح بالزوار من الخارج، ولا ننظم حفلات زفاف أو فعاليات جماعية."
+      }
+    },
+    {
+      "id": "cevre",
+      "keywords": { "tr": ["yakinda", "cevrede", "gezilecek", "feribot", "=kos", "istankoy", "gumusluk", "=kale", "marina", "carsi", "=tur", "kalesi"], "en": ["nearby", "around the hotel", "sightseeing", "things to do", "ferry", "=kos", "castle", "marina", "=tour", "tours"], "de": ["umgebung", "in der nahe", "sehenswurdig", "fahre", "=kos", "=burg", "marina", "ausflug"], "ru": ["рядом", "поблизости", "достопримечательн", "паром", "=кос", "крепост", "экскурс"], "ar": ["بالقرب", "معالم", "عبارة", "كوس", "قلعة", "مارينا", "جولات"] },
+      "label": { "tr": "Yakında ne var?", "en": "What's nearby?", "de": "Was ist in der Nähe?", "ru": "Что рядом?", "ar": "ماذا يوجد بالقرب؟" },
+      "answer": {
+        "tr": "Turgutreis marina, çarşı ve Kos (İstanköy) feribot iskelesi 1,5 km uzaklıkta; Gümüşlük yaklaşık 6 km, Bodrum Kalesi yaklaşık 20 km. Kos seferleri sezonluktur; saat ve bilet için feribot işletmesine danışın. Otelimiz tur düzenlemez, feribot bileti satmaz.",
+        "en": "Turgutreis marina, the shops and the Kos ferry pier are 1.5 km away; Gümüşlük is about 6 km and Bodrum Castle about 20 km. Kos ferries are seasonal; please check times and tickets with the ferry operator. We do not run tours or sell ferry tickets.",
+        "de": "Der Jachthafen von Turgutreis, die Geschäfte und der Fähranleger nach Kos sind 1,5 km entfernt, Gümüşlük etwa 6 km und die Burg von Bodrum etwa 20 km. Die Fähren nach Kos fahren saisonal; Zeiten und Tickets bitte beim Betreiber erfragen. Wir bieten keine Touren und verkaufen keine Fährtickets.",
+        "ru": "Марина Тургутрейса, магазины и причал парома на Кос в 1,5 км; Гюмюшлюк примерно в 6 км, Бодрумская крепость примерно в 20 км. Паромы на Кос сезонные; расписание и билеты уточняйте у перевозчика. Экскурсий мы не проводим и билеты не продаём.",
+        "ar": "مارينا تورغوتريس والمتاجر ورصيف عبّارة كوس على بُعد 1.5 كم، وغوموشلوك نحو 6 كم، وقلعة بودروم نحو 20 كم. رحلات كوس موسمية؛ يُرجى التأكد من المواعيد والتذاكر لدى الشركة المشغّلة. لا ننظم جولات ولا نبيع تذاكر العبّارة."
+      }
+    }
+  ]
+}

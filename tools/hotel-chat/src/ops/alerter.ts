@@ -4,6 +4,7 @@ const TITLES: Record<string, string> = {
   pms_error: "Rezervasyon sistemine ulaşılamıyor",
   chat_turn_failed: "Asistan bir mesaja yanıt veremedi",
   budget_exceeded: "Aylık token sınırı aşıldı",
+  llm_fallback: "Claude yanıt vermiyor, ücretsiz asistan devrede (API kredisini ve anahtarı kontrol edin)",
 };
 
 /**

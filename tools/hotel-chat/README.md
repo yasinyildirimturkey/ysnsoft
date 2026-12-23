@@ -20,7 +20,7 @@ npm install
 npm run demo        # API anahtarı gerektirmez; http://localhost:8787/demo?hotel=demo-otel
 ```
 
-`npm run demo` gerçek bir dil modeli yerine kural tabanlı sahte bir model (`LLM_MODE=demo`) ve sahte PMS kullanır.
+`npm run demo` dil modeli yerine ücretsiz, kural tabanlı asistanı (`LLM_MODE=ucretsiz`) ve sahte PMS kullanır.
 Yalnızca widget'ı ve araç akışını görmek içindir. Denemek için: `2027-03-10 2027-03-13 2 yetişkin` ya da `insan` yazın.
 
 Gerçek modelle çalıştırmak için:
@@ -32,6 +32,15 @@ npm run build && npm start   # üretim
 ```
 
 Diğer komutlar: `npm test` (Vitest), `npm run typecheck`.
+
+## Ücretsiz asistan
+
+`src/rules/` dil modeli kullanmadan yanıt verir (tr, en, de, ru, ar). Claude ile aynı araçları çağırır; fiyat ve müsaitlik yine yalnızca PMS'ten gelir.
+
+- Bilgi soruları `hotels/<id>/hazir-cevaplar.json` içindeki elle yazılmış cevaplarla yanıtlanır. Yeni otelde bu dosya hazırlanmalıdır; dosya yoksa asistan yalnızca fiyat sorar, rezervasyon linki verir ve ekibe yönlendirir.
+- Cevaptaki bir sayı bilgi tabanında geçmiyorsa o cevap verilmez. Bu denetim yalnızca sayılara bakar: bilgi tabanında sayı içermeyen bir kural değişirse hazır cevabı da elle güncelleyin.
+- Claude hata verirse aynı mesaj ücretsiz asistanla yanıtlanır, Claude 60 saniye sonra yeniden denenir ve `llm_fallback` uyarısı gönderilir.
+- Bilinmeyen soru tahmin edilmez; "yanıtlanamayan sorular" listesine kaydedilir.
 
 ## Örnek otel ve sanal PMS
 
@@ -72,7 +81,8 @@ Tam liste ve açıklamalar `.env.example` dosyasındadır. Gizli anahtarlar yaln
 | `TRUST_PROXY` | `false` | Ters vekil arkasında `true` yapın; yoksa IP hız sınırı vekilin adresini görür |
 | `DATA_DIR` | `./data` | SQLite dosyasının klasörü |
 | `HOTELS_DIR` | `./hotels` | Otel klasörlerinin kökü |
-| `LLM_MODE` | `anthropic` | `demo` = anahtarsız sahte model (yalnızca geliştirme) |
+| `LLM_MODE` | `anthropic` | `ucretsiz` = anahtarsız, kural tabanlı asistan (`demo` eski adıdır) |
+| `LLM_FALLBACK` | `ucretsiz` | Claude hata verince ya da aylık sınır dolunca ücretsiz asistan yanıtlar; `off` = hata mesajı gösterilir |
 | `ANTHROPIC_API_KEY` | — | Claude API anahtarı |
 | `ANTHROPIC_MODEL` | `claude-opus-5-5` | Model adı. Maliyeti düşürmek için ör. `claude-sonnet-5-5` ya da `claude-haiku-5-5` |
 | `ANTHROPIC_EFFORT` | (modelin varsayılanı) | `low` / `medium` / `high`. Sohbet için `low` önerilir |

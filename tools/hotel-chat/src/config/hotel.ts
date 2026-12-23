@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { loadQuickAnswers, type QuickAnswers } from "../rules/quick-answers.js";
 
 const Localized = z.record(z.string(), z.string());
 
@@ -117,6 +118,8 @@ export interface Hotel {
   dir: string;
   config: HotelConfig;
   knowledgeBase: string;
+  /** Ücretsiz asistanın hazır cevapları (hazir-cevaplar.json); dosya yoksa boş. */
+  quickAnswers: QuickAnswers;
 }
 
 export function loadHotel(dir: string): Hotel {
@@ -134,7 +137,7 @@ export function loadHotel(dir: string): Hotel {
   }
   const knowledgeBase = fs.readFileSync(path.join(dir, config.knowledgeBaseFile), "utf8").trim();
   if (!knowledgeBase) throw new Error(`${config.id}: bilgi tabanı dosyası boş`);
-  return { dir, config, knowledgeBase };
+  return { dir, config, knowledgeBase, quickAnswers: loadQuickAnswers(path.join(dir, "hazir-cevaplar.json")) };
 }
 
 /** hotels/ altındaki her klasörü bir otel olarak yükler. Yeni otel = yeni klasör. */

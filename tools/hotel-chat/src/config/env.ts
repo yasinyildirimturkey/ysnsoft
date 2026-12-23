@@ -12,7 +12,10 @@ const EnvSchema = z.object({
   DATA_DIR: z.string().default("./data"),
   HOTELS_DIR: z.string().default("./hotels"),
 
-  LLM_MODE: z.enum(["anthropic", "demo"]).default("anthropic"),
+  /** "anthropic" = Claude; "ucretsiz" = kural tabanlı asistan, anahtar gerekmez ("demo" eski adıdır). */
+  LLM_MODE: z.enum(["anthropic", "ucretsiz", "demo"]).default("anthropic"),
+  /** Claude hata verince ya da aylık sınır dolunca ücretsiz asistana geçilsin mi? */
+  LLM_FALLBACK: z.enum(["ucretsiz", "off"]).default("ucretsiz"),
   ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),
   ANTHROPIC_EFFORT: z.string().optional(),
   ANTHROPIC_MAX_TOKENS: z.coerce.number().int().positive().default(4000),

@@ -54,7 +54,7 @@ const UI = {
     tooLong: "Mesajınız çok uzun.",
     network: "Bağlantı kurulamadı. Lütfen tekrar deneyin.",
     unavailable: "Sohbet şu anda kullanılamıyor.",
-    book: "Rezerve et",
+    book: "Rezerve et", sIn: "Giriş", sOut: "Çıkış", sAdults: "Yetişkin", sChildren: "Çocuk", sAge: "{n}. çocuğun yaşı", sGo: "Fiyatları göster", sBad: "Çıkış tarihi girişten sonra olmalı.", sMsg: "{in} – {out}, {a} yetişkin", sAges: ", çocuk yaşları: {ages}",
     bookMsg: "{room} ({plan}) için rezervasyon yapmak istiyorum.",
     nights: "{n} gece",
     roomsLeft: "Son {n} oda",
@@ -81,7 +81,7 @@ const UI = {
     tooLong: "Your message is too long.",
     network: "Could not connect. Please try again.",
     unavailable: "Chat is currently unavailable.",
-    book: "Book",
+    book: "Book", sIn: "Check-in", sOut: "Check-out", sAdults: "Adults", sChildren: "Children", sAge: "Age of child {n}", sGo: "Show prices", sBad: "Check-out must be after check-in.", sMsg: "{in} – {out}, {a} adults", sAges: ", children, ages: {ages}",
     bookMsg: "I would like to book {room} ({plan}).",
     nights: "{n} nights",
     roomsLeft: "{n} left",
@@ -108,7 +108,7 @@ const UI = {
     tooLong: "Ihre Nachricht ist zu lang.",
     network: "Keine Verbindung. Bitte versuchen Sie es erneut.",
     unavailable: "Der Chat ist derzeit nicht verfügbar.",
-    book: "Buchen",
+    book: "Buchen", sIn: "Anreise", sOut: "Abreise", sAdults: "Erwachsene", sChildren: "Kinder", sAge: "Alter von Kind {n}", sGo: "Preise anzeigen", sBad: "Die Abreise muss nach der Anreise liegen.", sMsg: "{in} – {out}, {a} Erwachsene", sAges: ", Kinder, Alter: {ages}",
     bookMsg: "Ich möchte {room} ({plan}) buchen.",
     nights: "{n} Nächte",
     roomsLeft: "Noch {n} frei",
@@ -135,7 +135,7 @@ const UI = {
     tooLong: "Сообщение слишком длинное.",
     network: "Нет соединения. Пожалуйста, попробуйте ещё раз.",
     unavailable: "Чат сейчас недоступен.",
-    book: "Забронировать",
+    book: "Забронировать", sIn: "Заезд", sOut: "Выезд", sAdults: "Взрослые", sChildren: "Дети", sAge: "Возраст ребёнка {n}", sGo: "Показать цены", sBad: "Выезд должен быть позже заезда.", sMsg: "{in} – {out}, взрослых: {a}", sAges: ", возраст детей: {ages}",
     bookMsg: "Хочу забронировать {room} ({plan}).",
     nights: "Ночей: {n}",
     roomsLeft: "Осталось: {n}",
@@ -163,7 +163,7 @@ const UI = {
   tooLong: "رسالتكم طويلة جدًا.",
   network: "تعذّر الاتصال. يُرجى المحاولة مرة أخرى.",
   unavailable: "المحادثة غير متاحة حاليًا.",
-  book: "احجز",
+  book: "احجز", sIn: "الوصول", sOut: "المغادرة", sAdults: "البالغون", sChildren: "الأطفال", sAge: "عمر الطفل {n}", sGo: "عرض الأسعار", sBad: "يجب أن تكون المغادرة بعد الوصول.", sMsg: "{in} – {out}، عدد البالغين: {a}", sAges: "، أعمار الأطفال: {ages}",
   bookMsg: "أرغب في حجز {room} ({plan}).",
   nights: "{n} ليالٍ",
   roomsLeft: "متبقٍ {n}",
@@ -206,6 +206,8 @@ textarea{flex:1;resize:none;border:1px solid #c9ccd1;border-radius:10px;padding:
 .card .consent{flex-direction:row;align-items:flex-start;gap:8px;font-size:12px}
 .card .row{display:flex;gap:8px;justify-content:flex-end}
 .err{color:#b00020;font-size:12px}
+.stayform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stayform input,.stayform select{border:1px solid #c9ccd1;border-radius:8px;padding:7px 9px;font:inherit;font-size:14px;color:#1a1a1a;background:#fff;width:100%;min-height:38px}
 .quick{display:flex;flex-wrap:wrap;gap:6px}
 .quick button{background:#fff;color:var(--c);border:1px solid var(--c);border-radius:16px;padding:5px 11px;font-size:13px;cursor:pointer}
 .quick button:hover{background:#f0f4f8}
@@ -227,7 +229,7 @@ textarea{flex:1;resize:none;border:1px solid #c9ccd1;border-radius:10px;padding:
 .panel{left:0;right:0;top:0;bottom:auto;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
 .launcher{right:14px;bottom:14px}
 /* iOS, 16px'ten küçük yazılı alana odaklanınca sayfayı yakınlaştırır; bunu önlemek için 16px. */
-textarea,.card input[type=text]{font-size:16px}
+textarea,.card input[type=text],.stayform input,.stayform select{font-size:16px}
 .head{padding-top:calc(12px + env(safe-area-inset-top))}
 .head button{font-size:14px;padding:8px 10px}
 form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -412,6 +414,78 @@ form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
     scroll();
   };
 
+  /** Asistanın önerdiği hazır cevaplar; basılan düğme misafir mesajı olarak gönderilir. */
+  const showChoices = (options: string[]) => {
+    const wrap = el("div", "quick");
+    for (const option of options) {
+      const b = el("button", undefined, option);
+      b.type = "button";
+      b.addEventListener("click", () => void send(option));
+      wrap.append(b);
+    }
+    log.append(wrap);
+    scroll();
+  };
+
+  /** Tarih ve kişi formu; seçim, elle yazılmış gibi bir sohbet mesajına çevrilir. */
+  const showStayForm = () => {
+    const card = el("form", "card stayform");
+    const row = () => {
+      const r = el("div", "two");
+      card.append(r);
+      return r;
+    };
+    const labelled = <T extends HTMLElement>(parent: HTMLElement, label: string, control: T): T => {
+      const wrap = el("label", undefined, label);
+      wrap.append(control);
+      parent.append(wrap);
+      return control;
+    };
+    const select = (from: number, to: number, value: string) => {
+      const s = el("select");
+      for (let i = from; i <= to; i++) s.append(el("option", undefined, String(i)));
+      s.value = value;
+      return s;
+    };
+    const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const dateInput = (min: Date) => {
+      const i = el("input");
+      i.type = "date";
+      i.required = true;
+      i.min = iso(min);
+      return i;
+    };
+    const dates = row();
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const checkIn = labelled(dates, t.sIn, dateInput(new Date()));
+    const checkOut = labelled(dates, t.sOut, dateInput(tomorrow));
+    const party = row();
+    const adults = labelled(party, t.sAdults, select(1, 6, "2"));
+    const children = labelled(party, t.sChildren, select(0, 4, "0"));
+    const ages = row();
+    children.addEventListener("change", () => {
+      ages.textContent = "";
+      for (let i = 1; i <= Number(children.value); i++) labelled(ages, t.sAge.replace("{n}", String(i)), select(0, 17, "0"));
+    });
+    const error = el("div", "err");
+    const go = el("button", "btn", t.sGo);
+    go.type = "submit";
+    card.append(error, go);
+    card.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      if (checkOut.value <= checkIn.value) {
+        error.textContent = t.sBad;
+        return;
+      }
+      const list = [...ages.querySelectorAll("select")].map((s) => s.value);
+      const text = t.sMsg.replace("{in}", checkIn.value).replace("{out}", checkOut.value).replace("{a}", adults.value);
+      void send(text + (list.length ? t.sAges.replace("{ages}", list.join(", ")) : ""));
+    });
+    log.append(card);
+    scroll();
+  };
+
   const applyStrings = () => {
     launcher.setAttribute("aria-label", t.open);
     closeBtn.textContent = "✕";
@@ -471,7 +545,7 @@ form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   };
 
   const showHandoffForm = () => {
-    if (!config || log.querySelector(".card")) return;
+    if (!config || log.querySelector(".card:not(.stayform)")) return;
     const card = el("form", "card");
     card.append(el("h3", undefined, t.formTitle));
     const field = (label: string, required: boolean, max: number) => {
@@ -537,7 +611,7 @@ form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   const send = async (text: string) => {
     if (busy || !config) return;
     setBusy(true);
-    log.querySelector(".quick")?.remove();
+    log.querySelectorAll(".quick,.stayform").forEach((n) => n.remove());
     addMsg("user", text);
     let bubble: HTMLElement | null = null;
     let answer = "";
@@ -550,6 +624,8 @@ form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
     };
     let wantForm = false;
     let offers: OffersPayload | null = null;
+    let choices: string[] = [];
+    let wantStay = false;
 
     const onEvent = (event: string, data: Record<string, unknown>) => {
       if (event === "session" && typeof data.sessionId === "string") {
@@ -571,6 +647,10 @@ form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
         scroll();
       } else if (event === "offers") {
         offers = data.payload as OffersPayload;
+      } else if (event === "choices" && Array.isArray(data.options)) {
+        choices = data.options.filter((o): o is string => typeof o === "string");
+      } else if (event === "stay_form") {
+        wantStay = true;
       } else if (event === "handoff_form") {
         wantForm = true;
       } else if (event === "notice" && typeof data.message === "string") {
@@ -616,6 +696,8 @@ form.compose{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
     } finally {
       clearStatus();
       if (offers) showOffers(offers);
+      if (wantStay) showStayForm();
+      if (choices.length) showChoices(choices);
       if (wantForm) showHandoffForm();
       setBusy(false);
       if (!mobile()) input.focus();
