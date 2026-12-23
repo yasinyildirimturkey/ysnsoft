@@ -63,12 +63,37 @@
       .hero p { font-size: clamp(17px, 2vw, 21px); max-width: 46ch; margin-top: 20px; opacity: .96; }
 
       .bookbar { margin-top: -74px; position: relative; z-index: 5; padding: 0; }
-      .bookbar form { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr .8fr auto; gap: 0; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 10px; align-items: stretch; }
+      .bookbar form { display: grid; grid-template-columns: 1.2fr 1.2fr .75fr .75fr .95fr auto; gap: 0; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 10px; align-items: stretch; }
       .bookbar label { display: flex; flex-direction: column; gap: 2px; padding: 10px 18px; border-inline-end: 1px solid var(--line); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
       [lang="ar"] .bookbar label { letter-spacing: 0; font-size: 13px; }
       .bookbar input, .bookbar select { border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--ink); padding: 4px 0; width: 100%; min-height: 34px; text-transform: none; letter-spacing: 0; font-weight: 500; }
-      .bookbar .btn { margin-inline-start: 10px; align-self: center; min-height: 56px; }
-      .bookbar small { display: block; color: var(--mut); font-size: 13.5px; margin-top: 12px; text-align: center; }
+      .bookbar form > .btn { margin-inline-start: 10px; align-self: center; min-height: 56px; }
+      .bookbar .wrap > small { display: block; color: var(--mut); font-size: 13.5px; margin-top: 12px; text-align: center; }
+
+      .bookbar .ages { grid-column: 1 / -1; order: 1; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
+      .bookbar .ages[hidden] { display: none; }
+      .bookbar .ages label { flex: 0 1 240px; }
+      .stay { margin-top: 28px; scroll-margin-top: 100px; }
+      .stay:focus { outline: none; }
+      .stay .head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 18px; }
+      .stay h2 { font-size: 29px; }
+      .stay .head p, .stay .hint { color: var(--mut); font-size: 15.5px; }
+      .stay .hint { margin-top: 16px; }
+      .stay .list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .stay .opt { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: grid; grid-template-columns: 38% 1fr; }
+      .stay .opt > img { width: 100%; height: 100%; object-fit: cover; }
+      .stay .opt > div { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      .stay h3 { font-size: 21px; }
+      .stay .opt small { color: var(--mut); font-size: 13.5px; }
+      .stay .rate { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 9px; }
+      .stay .rate span:last-child { text-align: end; white-space: nowrap; }
+      .stay .rate s { color: var(--mut); font-size: 13.5px; margin-inline-end: 6px; }
+      .stay .opt .btn { margin-top: auto; }
+      .stay .msg { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; display: grid; gap: 14px; justify-items: start; }
+      .stay .alts { display: flex; flex-wrap: wrap; gap: 12px; }
+      .stay .alts button { font: inherit; text-align: start; background: var(--sand); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 18px; cursor: pointer; color: var(--ink); }
+      .stay .alts button:hover { border-color: var(--teal); }
+      .stay .alts small { display: block; color: var(--mut); font-size: 14px; }
 
       .facts { padding: 44px 0 0; }
       .facts .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
@@ -203,7 +228,10 @@
         nav { display: none; }
         .bookbar form { grid-template-columns: 1fr 1fr; gap: 0; }
         .bookbar label { border-inline-end: 0; border-bottom: 1px solid var(--line); }
-        .bookbar .btn { grid-column: 1 / -1; margin: 10px 0 0; }
+        .bookbar form > .btn { grid-column: 1 / -1; order: 2; margin: 10px 0 0; }
+        .bookbar form > label:nth-of-type(5) { grid-column: 1 / -1; }
+        .bookbar .ages { border-top: 0; margin-top: 0; padding-top: 0; } .bookbar .ages label { flex: 1 1 50%; }
+        .stay .list { grid-template-columns: 1fr; }
         .about .cols, .pets .cols, .faq .cols, .where .cols, .contact .cols { grid-template-columns: 1fr; }
         .rooms .grid { grid-template-columns: 1fr; }
         .offers .grid { grid-template-columns: 1fr; }
@@ -221,6 +249,7 @@
         .logo { font-size: 20px; }
         .hero { min-height: 640px; } .hero .wrap { padding: 90px 0 120px; }
         .bookbar { margin-top: -60px; }
+        .stay .opt { grid-template-columns: 1fr; } .stay .opt > img { aspect-ratio: 16 / 9; height: auto; }
         .bookbar label { padding: 10px 12px; }
         .exp .card { display: block; } .exp .card img { aspect-ratio: 16 / 10; height: auto; }
         .extras { grid-template-columns: 1fr; }
@@ -278,9 +307,12 @@
             <label><span data-i18n="bar_out"></span><input type="date" name="out" required /></label>
             <label><span data-i18n="bar_adults"></span><select name="adults"><option>1</option><option selected>2</option><option>3</option></select></label>
             <label><span data-i18n="bar_children"></span><select name="children"><option>0</option><option>1</option><option>2</option></select></label>
+            <label><span id="petLabel"></span><select name="pets"><option>0</option><option>1</option><option>2</option></select></label>
+            <div class="ages" id="ages" hidden></div>
             <button class="btn" type="submit" data-i18n="bar_btn"></button>
           </form>
           <small data-i18n="bar_note"></small>
+          <div class="stay" id="stay" tabindex="-1" aria-live="polite" hidden></div>
         </div>
       </section>
 
@@ -459,6 +491,7 @@
 
     <div class="mcta"><button class="btn" type="button" data-ask="askGeneral" data-i18n="cta_ask"></button></div>
 
+    <script src="/stay.js"></script>
     <script>
       (function () {
         "use strict";
@@ -469,7 +502,7 @@
             sample: "Bu, kurgusal bir otel için hazırlanmış <b>örnek tanıtım sitesidir</b>. Tasarım, yazılım ve yapay zekâ asistanı: " + YSN,
             nav_rooms: "Odalar", nav_pets: "Evcil hayvanlar", nav_exp: "Deneyim", nav_loc: "Konum", nav_contact: "İletişim", cta_ask: "Müsaitlik sor",
             hero_eyebrow: "Turgutreis · Bodrum", hero_h1: "Gün batımına karşı, patilerle birlikte.", hero_p: "Yalnızca 5 odalı, tüm odaları deniz manzaralı, kedinizi ve köpeğinizi de misafir eden sakin bir butik otel.",
-            bar_in: "Giriş", bar_out: "Çıkış", bar_adults: "Yetişkin", bar_children: "Çocuk", bar_btn: "Müsaitlik ve fiyat sor", bar_note: "Fiyatı asistanımız rezervasyon sistemimizden anında öğrenir; kart bilgisi istenmez.",
+            bar_in: "Giriş", bar_out: "Çıkış", bar_adults: "Yetişkin", bar_children: "Çocuk", bar_btn: "Fiyatları gör", bar_note: "Fiyat ve müsaitlik rezervasyon sistemimizden anında gelir; kart bilgisi istenmez.",
             f1b: "5 oda", f1s: "Hepsi deniz manzaralı", f2b: "Kedi & köpek", f2s: "Irk ve kilo sınırı yok", f3b: "Köy kahvaltısı", f3s: "Fiyata dahil", f4b: "Yıl boyu açık", f4s: "Turgutreis merkeze 1,5 km",
             about_eyebrow: "Otelimiz", about_h2: "Küçük, sakin ve gerçekten kişisel.", about_p1: "Pati Koy bir aile işletmesi. Beş odamız var; her misafirimizi adıyla tanırız. Otelimiz batıya bakar: gün batımını teras ve odalardan izlersiniz.", about_p2: "Yüksek sesli müzik ve organizasyon yok. Sabah serpme köy kahvaltısı, gündüz deniz, akşam terasta bir kadeh; gerisi dinlenmek.",
             rooms_eyebrow: "Odalar", rooms_h2: "Dört oda tipi, beş oda.", rooms_lead: "Fiyatlar tarihe göre değişir. Güncel fiyat ve müsaitliği asistanımız anında söyler.", rooms_incl: "Kahvaltı dahil", rooms_ask: "Fiyat sor",
@@ -509,7 +542,7 @@
             sample: "This is a <b>sample website</b> for a fictional hotel. Design, software and AI assistant by " + YSN,
             nav_rooms: "Rooms", nav_pets: "Pets", nav_exp: "Experience", nav_loc: "Location", nav_contact: "Contact", cta_ask: "Check availability",
             hero_eyebrow: "Turgutreis · Bodrum", hero_h1: "Sunsets by the sea, paws welcome.", hero_p: "A quiet boutique hotel with just 5 sea-view rooms, where your cat and dog are guests too.",
-            bar_in: "Check-in", bar_out: "Check-out", bar_adults: "Adults", bar_children: "Children", bar_btn: "Ask availability & price", bar_note: "Our assistant gets live prices from our reservation system. No card details needed.",
+            bar_in: "Check-in", bar_out: "Check-out", bar_adults: "Adults", bar_children: "Children", bar_btn: "See prices", bar_note: "Live prices and availability from our reservation system. No card details needed.",
             f1b: "5 rooms", f1s: "All with sea view", f2b: "Cats & dogs", f2s: "No breed or weight limit", f3b: "Village breakfast", f3s: "Included", f4b: "Open all year", f4s: "1.5 km to Turgutreis centre",
             about_eyebrow: "Our hotel", about_h2: "Small, calm and truly personal.", about_p1: "Pati Koy is family-run. We have five rooms and know every guest by name. The hotel faces west, so you watch the sunset from the terrace and from your room.", about_p2: "No loud music, no events. A village breakfast in the morning, the sea by day, a glass on the terrace at dusk; the rest is rest.",
             rooms_eyebrow: "Rooms", rooms_h2: "Four room types, five rooms.", rooms_lead: "Prices vary by date. Our assistant tells you the current price and availability instantly.", rooms_incl: "Breakfast included", rooms_ask: "Ask price",
@@ -549,7 +582,7 @@
             sample: "Dies ist eine <b>Beispiel-Website</b> für ein fiktives Hotel. Design, Software und KI-Assistent: " + YSN,
             nav_rooms: "Zimmer", nav_pets: "Haustiere", nav_exp: "Erlebnis", nav_loc: "Lage", nav_contact: "Kontakt", cta_ask: "Verfügbarkeit anfragen",
             hero_eyebrow: "Turgutreis · Bodrum", hero_h1: "Sonnenuntergang am Meer, Pfoten willkommen.", hero_p: "Ein ruhiges Boutique-Hotel mit nur 5 Zimmern mit Meerblick, in dem auch Ihre Katze und Ihr Hund zu Gast sind.",
-            bar_in: "Anreise", bar_out: "Abreise", bar_adults: "Erwachsene", bar_children: "Kinder", bar_btn: "Verfügbarkeit & Preis anfragen", bar_note: "Unser Assistent ruft die Preise live aus dem Reservierungssystem ab. Keine Kartendaten nötig.",
+            bar_in: "Anreise", bar_out: "Abreise", bar_adults: "Erwachsene", bar_children: "Kinder", bar_btn: "Preise ansehen", bar_note: "Preise und Verfügbarkeit live aus unserem Reservierungssystem. Keine Kartendaten nötig.",
             f1b: "5 Zimmer", f1s: "Alle mit Meerblick", f2b: "Katzen & Hunde", f2s: "Keine Rassen- oder Gewichtsgrenze", f3b: "Dorffrühstück", f3s: "Inklusive", f4b: "Ganzjährig geöffnet", f4s: "1,5 km bis Turgutreis Zentrum",
             about_eyebrow: "Unser Hotel", about_h2: "Klein, ruhig und wirklich persönlich.", about_p1: "Pati Koy ist ein Familienbetrieb. Wir haben fünf Zimmer und kennen jeden Gast beim Namen. Das Hotel liegt nach Westen: Den Sonnenuntergang sehen Sie von der Terrasse und vom Zimmer aus.", about_p2: "Keine laute Musik, keine Veranstaltungen. Morgens ein Dorffrühstück, tagsüber das Meer, abends ein Glas auf der Terrasse; der Rest ist Erholung.",
             rooms_eyebrow: "Zimmer", rooms_h2: "Vier Zimmertypen, fünf Zimmer.", rooms_lead: "Die Preise variieren je nach Datum. Unser Assistent nennt Ihnen sofort den aktuellen Preis und die Verfügbarkeit.", rooms_incl: "Frühstück inklusive", rooms_ask: "Preis anfragen",
@@ -589,7 +622,7 @@
             sample: "Это <b>демонстрационный сайт</b> вымышленного отеля. Дизайн, разработка и ИИ-ассистент: " + YSN,
             nav_rooms: "Номера", nav_pets: "Питомцы", nav_exp: "Отдых", nav_loc: "Расположение", nav_contact: "Контакты", cta_ask: "Узнать наличие",
             hero_eyebrow: "Тургутреис · Бодрум", hero_h1: "Закаты у моря. С питомцами — можно.", hero_p: "Тихий бутик-отель всего на 5 номеров с видом на море, где рады и вашей кошке, и вашей собаке.",
-            bar_in: "Заезд", bar_out: "Выезд", bar_adults: "Взрослые", bar_children: "Дети", bar_btn: "Узнать наличие и цену", bar_note: "Ассистент получает актуальные цены из системы бронирования. Данные карты не нужны.",
+            bar_in: "Заезд", bar_out: "Выезд", bar_adults: "Взрослые", bar_children: "Дети", bar_btn: "Показать цены", bar_note: "Актуальные цены и наличие из нашей системы бронирования. Данные карты не нужны.",
             f1b: "5 номеров", f1s: "Все с видом на море", f2b: "Кошки и собаки", f2s: "Без ограничений по породе и весу", f3b: "Деревенский завтрак", f3s: "Включён", f4b: "Открыто круглый год", f4s: "1,5 км до центра Тургутреиса",
             about_eyebrow: "Наш отель", about_h2: "Маленький, тихий и по-настоящему домашний.", about_p1: "Pati Koy — семейный отель. У нас пять номеров, и каждого гостя мы знаем по имени. Отель обращён на запад: закат виден с террасы и из номеров.", about_p2: "Никакой громкой музыки и мероприятий. Утром — деревенский завтрак, днём — море, вечером — бокал на террасе; остальное время для отдыха.",
             rooms_eyebrow: "Номера", rooms_h2: "Четыре типа номеров, пять номеров.", rooms_lead: "Цены зависят от дат. Ассистент сразу назовёт актуальную цену и наличие.", rooms_incl: "Завтрак включён", rooms_ask: "Узнать цену",
@@ -629,7 +662,7 @@
             sample: "هذا <b>موقع تجريبي</b> لفندق خيالي. التصميم والبرمجة ومساعد الذكاء الاصطناعي: " + YSN,
             nav_rooms: "الغرف", nav_pets: "الحيوانات الأليفة", nav_exp: "التجربة", nav_loc: "الموقع", nav_contact: "اتصل بنا", cta_ask: "اسأل عن التوفر",
             hero_eyebrow: "تورغوت رئيس · بودروم", hero_h1: "غروب على البحر، ومرحبًا بحيواناتكم الأليفة.", hero_p: "فندق بوتيك هادئ من 5 غرف فقط، جميعها مطلة على البحر، نستضيف فيه قطتكم وكلبكم أيضًا.",
-            bar_in: "الوصول", bar_out: "المغادرة", bar_adults: "البالغون", bar_children: "الأطفال", bar_btn: "اسأل عن التوفر والسعر", bar_note: "يحصل مساعدنا على الأسعار مباشرة من نظام الحجز. لا حاجة لبيانات البطاقة.",
+            bar_in: "الوصول", bar_out: "المغادرة", bar_adults: "البالغون", bar_children: "الأطفال", bar_btn: "عرض الأسعار", bar_note: "الأسعار والتوفر مباشرة من نظام الحجز لدينا. لا حاجة لبيانات البطاقة.",
             f1b: "5 غرف", f1s: "جميعها مطلة على البحر", f2b: "قطط وكلاب", f2s: "بلا قيود على السلالة أو الوزن", f3b: "فطور قروي", f3s: "مشمول في السعر", f4b: "مفتوح طوال العام", f4s: "1.5 كم عن مركز تورغوت رئيس",
             about_eyebrow: "فندقنا", about_h2: "صغير، هادئ وشخصي حقًا.", about_p1: "باتي كوي فندق عائلي. لدينا خمس غرف ونعرف كل ضيف باسمه. الفندق يواجه الغرب، فتشاهدون الغروب من الشرفة ومن الغرف.", about_p2: "لا موسيقى صاخبة ولا حفلات. فطور قروي في الصباح، والبحر نهارًا، وكأس على الشرفة عند الغروب؛ والباقي راحة.",
             rooms_eyebrow: "الغرف", rooms_h2: "أربعة أنواع، خمس غرف.", rooms_lead: "تختلف الأسعار حسب التاريخ. مساعدنا يخبركم بالسعر الحالي والتوفر فورًا.", rooms_incl: "الفطور مشمول", rooms_ask: "اسأل عن السعر",
@@ -759,19 +792,93 @@
           ask(b.getAttribute("data-ask-text") || (key === "open" ? "" : t[key]));
         });
 
-        // Rezervasyon çubuğu: tarihleri asistana sorar; fiyatı asistan rezervasyon sisteminden getirir.
+        // Rezervasyon çubuğu: fiyat ve müsaitliği rezervasyon sisteminden getirip sayfada gösterir.
         var book = $("#book"), inp = book.elements;
         function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
         var d1 = new Date(); d1.setDate(d1.getDate() + 14); var d2 = new Date(d1); d2.setDate(d2.getDate() + 3);
         inp["in"].min = iso(new Date()); inp["in"].value = iso(d1); inp.out.value = iso(d2);
+        var dMin = new Date(d1); dMin.setDate(dMin.getDate() + 1); inp.out.min = iso(dMin);
         inp["in"].addEventListener("change", function () {
           var n = new Date(inp["in"].value + "T00:00:00"); n.setDate(n.getDate() + 1); inp.out.min = iso(n);
           if (inp.out.value <= inp["in"].value) inp.out.value = iso(n);
         });
+        var S = PatiStay.create(lang), x = S.x, stay = $("#stay"), agesBox = $("#ages"), searchNo = 0;
+        $("#petLabel").textContent = x.pets;
+        // Çocuk fiyatı yaşa göre değişir; her çocuk için yaş sorulur.
+        function syncAges() {
+          var n = Number(inp.children.value);
+          while (agesBox.children.length > n) agesBox.lastChild.remove();
+          while (agesBox.children.length < n) {
+            var l = el("label"), sel = el("select"), first = el("option", null, x.pick);
+            first.value = ""; sel.required = true; sel.className = "age"; sel.append(first);
+            for (var y = 0; y <= 17; y++) sel.append(el("option", null, y));
+            l.append(el("span", null, PatiStay.fill(x.age, { n: agesBox.children.length + 1 })), sel); agesBox.append(l);
+          }
+          agesBox.hidden = n === 0;
+        }
+        inp.children.addEventListener("change", syncAges);
+        syncAges(); // tarayıcı geri dönüşte seçili değeri koruyabilir
+
+        function askButton(q) {
+          var b = el("button", "btn ghost small", x.askBot);
+          b.type = "button";
+          b.setAttribute("data-ask-text", t.askDates(q.checkIn, q.checkOut, q.adults, q.childAges.length) + (q.childAges.length ? " (" + x.ages + ": " + q.childAges.join(", ") + ")" : "") + (q.pets ? " " + x.pets + ": " + q.pets : ""));
+          return b;
+        }
+        function showRooms(d, q) {
+          var head = el("div", "head"), list = el("div", "list");
+          head.append(el("h2", null, x.found), el("p", null, S.date(d.checkIn) + " – " + S.date(d.checkOut) + " · " + S.nights(d.nights)));
+          d.rooms.forEach(function (o) {
+            var card = el("article", "opt"), img = el("img"), body = el("div"), go = el("a", "btn teal small", x.book);
+            img.src = o.imagePath || ""; img.alt = o.roomTypeName;
+            body.append(el("h3", null, o.roomTypeName));
+            body.append(el("small", null, t.rooms_incl + (o.availableRooms == null ? "" : " · " + PatiStay.fill(x.left, { n: o.availableRooms })) + " · " + PatiStay.fill(x.total, { n: S.nights(d.nights) })));
+            o.plans.forEach(function (p) {
+              var r = el("div", "rate"), v = el("span");
+              if (p.discountedPrice != null) v.append(el("s", null, S.money(p.price, p.currency)));
+              v.append(el("b", null, S.money(p.discountedPrice == null ? p.price : p.discountedPrice, p.currency)));
+              r.append(el("span", null, p.rateType || ""), v); body.append(r);
+            });
+            go.href = S.bookingHref(o.bookingUrl, q.pets); go.setAttribute("aria-label", x.book + ": " + o.roomTypeName);
+            body.append(go); card.append(img, body); list.append(card);
+          });
+          stay.replaceChildren(head, list);
+          if (q.pets) stay.append(el("p", "hint", PatiStay.fill(x.petNote, { p: S.money(S.petFee(q.pets, d.nights), d.rooms[0].plans[0].currency) })));
+          var more = el("p", "hint"); more.append(askButton(q)); stay.append(more);
+        }
+        function showNone(d, q) {
+          var m = el("div", "msg");
+          m.append(el("h3", null, d.minStayNights ? PatiStay.fill(x.minStay, { n: S.nights(d.minStayNights) }) : x.none));
+          if (d.alternatives.length) {
+            var alts = el("div", "alts");
+            d.alternatives.forEach(function (a) {
+              var b = el("button", null, S.date(a.checkIn) + " – " + S.date(a.checkOut)); b.type = "button";
+              b.append(el("small", null, S.nights(a.nights) + " · " + PatiStay.fill(x.from, { p: S.money(a.fromPrice, a.currency) })));
+              b.addEventListener("click", function () { inp["in"].value = a.checkIn; inp["in"].dispatchEvent(new Event("change")); inp.out.value = a.checkOut; search(); });
+              alts.append(b);
+            });
+            m.append(el("p", null, x.tryAlt), alts);
+          } else m.append(el("p", null, x.noAlt));
+          m.append(askButton(q)); stay.replaceChildren(m);
+        }
+        function search() {
+          var q = { checkIn: inp["in"].value, checkOut: inp.out.value, adults: Number(inp.adults.value), childAges: all("select.age", agesBox).map(function (n) { return Number(n.value); }), pets: Number(inp.pets.value) };
+          var no = ++searchNo, btn = $("button[type=submit]", book);
+          btn.disabled = true; stay.hidden = false; stay.replaceChildren(el("p", "hint", x.searching));
+          S.search(q).then(function (r) {
+            if (no !== searchNo) return; // daha yeni bir arama başladı
+            btn.disabled = false;
+            if (!r.ok) { var m = el("div", "msg"); m.append(el("p", null, r.message), askButton(q)); stay.replaceChildren(m); }
+            else if (r.data.available) showRooms(r.data, q);
+            else showNone(r.data, q);
+            stay.focus({ preventScroll: true });
+            stay.scrollIntoView({ block: "start" });
+          });
+        }
         book.addEventListener("submit", function (e) {
           e.preventDefault();
           if (!book.reportValidity() || inp.out.value <= inp["in"].value) return;
-          ask(t.askDates(inp["in"].value, inp.out.value, inp.adults.value, Number(inp.children.value)));
+          search();
         });
 
         // Harita: ziyaretçi isteyince yüklenir (istemeden üçüncü tarafa istek gitmez).
@@ -802,7 +909,7 @@
         // Telefondaki sabit "Müsaitlik sor" düğmesi, form alanları ekrandayken gizlenir.
         var mcta = $(".mcta");
         function inView(n) { var r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
-        function placeCta() { mcta.classList.toggle("off", inView(book) || inView(cf)); }
+        function placeCta() { mcta.classList.toggle("off", inView(book.closest("section")) || inView(cf)); }
         window.addEventListener("scroll", placeCta, { passive: true });
         window.addEventListener("resize", placeCta);
         placeCta();

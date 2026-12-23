@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pati Koy</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b3b40" />
+    <style>
+      :root { --teal: #0f6e6e; --deep: #0b3b40; --ink: #18272a; --mut: #5b696c; --sand: #f7f1e7; --cream: #fffdf9; --coral: #df6b52; --line: #e6ddce; --r: 20px; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif; color: var(--ink); background: var(--sand); }
+      [lang="ar"] { --serif: "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif; }
+      h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+      h1 { font-size: clamp(30px, 4.4vw, 42px); margin-bottom: 28px; } h2 { font-size: 23px; }
+      p { margin: 0; } img { display: block; max-width: 100%; }
+      .wrap { width: min(1040px, 100% - 36px); margin-inline: auto; }
+      .sample { background: #071f22; color: #c9dcdb; font-size: 14px; text-align: center; padding: 10px 16px; }
+      header { background: var(--cream); border-bottom: 1px solid var(--line); }
+      header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+      .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 21px; text-decoration: none; color: inherit; white-space: nowrap; }
+      .logo svg { width: 34px; height: 34px; }
+      header .back { color: var(--teal); font-size: 15px; font-weight: 600; text-align: end; }
+      main { padding: clamp(32px, 6vw, 60px) 0 90px; }
+      .cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: start; }
+      .card { background: #fff; border-radius: var(--r); padding: 24px; box-shadow: 0 6px 24px rgba(11, 59, 64, .07); display: grid; gap: 16px; }
+      .main { display: grid; gap: 22px; }
+      .plan { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: start; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer; }
+      .plan:has(input:checked) { border-color: var(--teal); background: #f1f8f7; }
+      .plan input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+      .plan small { display: block; color: var(--mut); font-size: 14.5px; }
+      .price { text-align: end; white-space: nowrap; } .price s { display: block; color: var(--mut); font-size: 14px; }
+      .room { display: grid; grid-template-columns: 130px 1fr auto; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; }
+      .room img { width: 130px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+      .room small { display: block; color: var(--mut); }
+      .sum { padding: 0; overflow: hidden; position: sticky; top: 20px; gap: 0; }
+      .sum > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .sum > div { padding: 22px 24px 24px; display: grid; gap: 14px; }
+      dl { margin: 0; display: grid; gap: 10px; } dl div { display: flex; justify-content: space-between; gap: 16px; }
+      dt { color: var(--mut); } dt small { display: block; font-size: 13px; } dd { margin: 0; font-weight: 600; text-align: end; }
+      .tot { border-top: 1px solid var(--line); padding-top: 14px; } .tot .big dd { font-size: 23px; color: var(--deep); }
+      select { font: inherit; min-height: 48px; padding: 0 12px; border: 1px solid #cfc6b6; border-radius: 12px; background: var(--cream); color: var(--ink); }
+      label.pets { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; color: #fff; background: #c9523a; text-align: center; }
+      .btn.teal { background: var(--teal); } .btn:hover { filter: brightness(.94); }
+      .link { color: var(--teal); font-weight: 600; }
+      .note { padding: 14px 18px; border-radius: 14px; background: #e6f4ee; color: #17553a; font-size: 15.5px; }
+      :focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; border-radius: 6px; }
+      @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } .sum { position: static; } }
+      @media (max-width: 520px) { .room { grid-template-columns: 92px 1fr; } .room img { width: 92px; } .room .btn { grid-column: 1 / -1; } .card { padding: 20px; } .plan { grid-template-columns: 22px 1fr; } .plan .price { grid-column: 2; text-align: start; } }
+    </style>
+  </head>
+  <body>
+    <div class="sample" id="sample"></div>
+    <header><div class="wrap">
+      <a class="logo" id="home" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f6e6e"/><g fill="#fff"><circle cx="12" cy="14" r="4"/><circle cx="20" cy="10" r="4"/><circle cx="28" cy="14" r="4"/><path d="M20 18c-6 0-10 5-10 10 0 3 2 5 5 5 2 0 3-1 5-1s3 1 5 1c3 0 5-2 5-5 0-5-4-10-10-10z"/></g></svg>Pati Koy</a>
+      <a class="back" id="back" href="/"></a>
+    </div></header>
+    <main><div class="wrap"><h1 id="h1"></h1><div id="app" aria-live="polite"></div></div></main>
+    <script src="/stay.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var qs = new URLSearchParams(location.search);
+        var lang = PatiStay.TEXT[qs.get("lang")] ? qs.get("lang") : "tr";
+        var S = PatiStay.create(lang), x = S.x, app = document.getElementById("app");
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.title = x.title + " · Pati Koy";
+        function set(id, text) { document.getElementById(id).textContent = text; }
+        set("sample", x.sample); set("h1", x.h1); set("back", x.back);
+        document.getElementById("home").href = document.getElementById("back").href = "/?lang=" + lang;
+
+        function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+        function row(k, v, small, cls) { var d = el("div", cls), dt = el("dt", null, k); if (small) dt.append(el("small", null, small)); d.append(dt, el("dd", null, v)); return d; }
+        function best(p) { return p.discountedPrice == null ? p.price : p.discountedPrice; }
+        function message(text, extra) {
+          var c = el("div", "card"), a = el("a", "btn teal", x.newSearch); a.href = "/?lang=" + lang + "#book"; a.style.justifySelf = "start";
+          c.append(el("p", null, text)); if (extra) c.append(extra); c.append(a); app.replaceChildren(c);
+        }
+
+        var ages = (qs.get("childages") || "").split(",").filter(Boolean).map(Number);
+        var q = { checkIn: qs.get("checkin") || "", checkOut: qs.get("checkout") || "", adults: Number(qs.get("adult")), childAges: ages };
+        var pets = Math.min(2, Math.max(0, Math.floor(Number(qs.get("pets"))) || 0));
+        if (!q.checkIn || !q.checkOut || !(q.adults >= 1)) { message(x.bad); return; }
+
+        app.append(el("p", null, x.searching));
+        S.search(q).then(function (r) {
+          if (!r.ok) { message(r.status === 400 ? x.bad : r.message); return; }
+          if (!r.data.available) { message(x.none); return; }
+          var wanted = qs.get("roomtype");
+          var room = r.data.rooms.filter(function (o) { return o.roomTypeId === wanted; })[0];
+          if (room) checkout(r.data, room); else chooseRoom(r.data, wanted ? x.gone : null);
+        });
+
+        function chooseRoom(d, warning) {
+          var c = el("section", "card"); c.append(el("h2", null, x.chooseRoom));
+          if (warning) c.append(el("p", null, warning));
+          d.rooms.forEach(function (o) {
+            var n = el("div", "room"), img = el("img"), info = el("div"), b = el("button", "btn teal", x.select);
+            img.src = o.imagePath || ""; img.alt = "";
+            var low = Math.min.apply(null, o.plans.map(best));
+            info.append(el("b", null, o.roomTypeName), el("small", null, S.nights(d.nights) + " · " + PatiStay.fill(x.from, { p: S.money(low, o.plans[0].currency) })));
+            b.type = "button"; b.setAttribute("aria-label", x.select + ": " + o.roomTypeName);
+            b.addEventListener("click", function () { checkout(d, o); window.scrollTo(0, 0); });
+            n.append(img, info, b); c.append(n);
+          });
+          app.replaceChildren(c);
+        }
+
+        function checkout(d, o) {
+          var cols = el("div", "cols"), main = el("div", "main"), plans = el("section", "card"), sum = el("aside", "card sum");
+          var chosen = o.plans[0];
+          plans.append(el("h2", null, x.choosePlan));
+          o.plans.forEach(function (p, i) {
+            var l = el("label", "plan"), inp = el("input"), info = el("div"), price = el("div", "price");
+            inp.type = "radio"; inp.name = "plan"; inp.checked = i === 0;
+            inp.addEventListener("change", function () { chosen = p; totals(); });
+            info.append(el("b", null, p.rateType || "")); if (p.cancellationNote) info.append(el("small", null, p.cancellationNote));
+            if (p.discountedPrice != null) price.append(el("s", null, S.money(p.price, p.currency)));
+            price.append(el("b", null, S.money(best(p), p.currency)));
+            l.append(inp, info, price); plans.append(l);
+          });
+
+          var extra = el("section", "card"), petLabel = el("label", "pets", x.pets), sel = el("select");
+          [0, 1, 2].forEach(function (n) { var op = el("option", null, n); op.value = n; sel.append(op); });
+          sel.value = pets; sel.addEventListener("change", function () { pets = Number(sel.value); totals(); });
+          petLabel.append(sel);
+          var pay = el("button", "btn", x.pay), done = el("div", "note", x.demo);
+          pay.type = "button"; done.hidden = true; done.tabIndex = -1;
+          pay.addEventListener("click", function () { done.hidden = false; done.focus(); });
+          extra.append(petLabel, pay, done);
+          main.append(plans, extra);
+
+          var img = el("img"), body = el("div"), dl = el("dl"), tot = el("dl", "tot");
+          if (o.imagePath) { img.src = o.imagePath.replace("-640.", "-1280."); img.alt = o.roomTypeName; sum.append(img); }
+          var guests = x.adults + ": " + q.adults + (ages.length ? " · " + x.children + ": " + ages.length + " (" + x.ages + " " + ages.join(", ") + ")" : "");
+          dl.append(row(x.checkIn, S.date(d.checkIn)), row(x.checkOut, S.date(d.checkOut)), row(x.stay, S.nights(d.nights)), row(x.guests, guests));
+          body.append(el("h2", null, o.roomTypeName), el("p", null, x.breakfast), dl, tot);
+          if (d.rooms.length > 1) {
+            var other = el("a", "link", x.otherRoom); other.href = "#";
+            other.addEventListener("click", function (e) { e.preventDefault(); chooseRoom(d); window.scrollTo(0, 0); });
+            body.append(other);
+          }
+          sum.append(body);
+          function totals() {
+            tot.replaceChildren(row(x.roomTotal, S.money(best(chosen), chosen.currency), null, "big"));
+            if (pets) tot.append(row(x.petFee, S.money(S.petFee(pets, d.nights), chosen.currency), x.petPay));
+          }
+          totals();
+          cols.append(main, sum); app.replaceChildren(cols);
+        }
+      })();
+    </script>
+  </body>
+</html>

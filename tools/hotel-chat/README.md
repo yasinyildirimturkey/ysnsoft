@@ -186,6 +186,8 @@ Model her seferinde biraz farklı cevap verebildiği için tek bir geçiş garan
 ## Örnek site, fotoğraflar ve satış sayfası
 
 - `/` örnek otelin tanıtım sitesidir (`public/pati-koy.html`, 5 dil). Fotoğraflar `public/img/<otel-id>/` altında durur ve `/img/<otel-id>/<dosya>` adresinden sunulur; üçüncü taraf sunucuya istek gitmez. Örnek fotoğraflar Unsplash lisansıyla alınmıştır.
+- Ana sayfadaki arama formu `POST /api/availability` ile fiyat ve müsaitliği sayfada gösterir; sohbet açılmaz, dil modeline istek gitmez. Müsaitlik yoksa yakın tarihleri, süre asgari konaklamanın altındaysa gereken gece sayısını bildirir.
+- `/rezervasyon` örnek rezervasyon sayfasıdır (`public/rezervasyon.html`): rezervasyon yapmaz, bilgi istemez, kayıt tutmaz. Gerçek otelde `bookingLink.template` otelin kendi rezervasyon motorunu gösterir. İki sayfanın ortak metinleri `public/stay.js` içindedir.
 - Sohbetteki oda kartlarının fotoğrafı ve çok dilli oda/plan adları sanal PMS verisinden gelir (`mock-pms.json` içinde `names` ve `image`).
 - `/oteller-icin` otellere yönelik satış sayfasıdır: komisyon hesaplayıcı (tarayıcıda çalışır, veri göndermez) ve teklif formu. Talepler panelde “Satış talepleri” sekmesinde görünür; `SALES_LEAD_EMAIL` tanımlıysa ayrıca e-postalanır.
 - Haftalık rapor: `hotel.json` içinde `"report": { "weekday": 1, "hour": 9 }` (0 = pazar) tanımlıysa otele her hafta o gün ve saatten sonra özet e-postası gider. SMTP ayarlı değilse rapor gönderilmez, loga yazılır.
