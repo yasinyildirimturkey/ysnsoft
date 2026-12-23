@@ -164,7 +164,7 @@ export const projectStaticParams = () => getPortfolio('en').map((p) => ({ slug: 
 
 export function projectMetadata(locale: ForeignLocale, slug: string): Metadata {
   const p = getLocalizedProduct(locale, slug);
-  if (!p) return { title: T[locale].notFound, robots: { index: false } };
+  if (!p) notFound();
   const title = clipMeta(`${p.name}: ${p.tagline}`, 50);
   const description = clipMeta(p.shortDesc, 155);
   const path = localePath(locale, projectPath(p));
@@ -352,7 +352,7 @@ export const postStaticParams = () => getBlogPosts('en').map((p) => ({ slug: p.s
 
 export function postMetadata(locale: ForeignLocale, slug: string): Metadata {
   const post = getLocalizedPost(locale, slug);
-  if (!post) return { title: T[locale].postNotFound, robots: { index: false } };
+  if (!post) notFound();
   const title = clipMeta(post.title, 50);
   const description = clipMeta(post.summary, 155);
   const path = localePath(locale, `/blog/${post.slug}`);

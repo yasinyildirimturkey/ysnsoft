@@ -105,7 +105,7 @@ function responsesAyikla(d) {
 
 const SAGLAYICILAR = {
   openai: {
-    anahtar: 'OPENAI_API_KEY', model: () => env('OPENAI_MODEL', 'gpt-5-mini'),
+    anahtar: 'OPENAI_API_KEY', model: () => env('OPENAI_MODEL', 'gpt-5.4-mini'),
     sor: async (soru, model) => responsesAyikla(await postJson('https://api.openai.com/v1/responses',
       { model, input: soru, tools: [{ type: 'web_search' }] },
       { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` })),

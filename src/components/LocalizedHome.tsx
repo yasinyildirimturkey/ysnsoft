@@ -5,6 +5,7 @@ import { I18nProvider } from '@/i18n/I18nProvider';
 import { getDict } from '@/i18n/dictionary';
 import { LOCALES, localePath, OG_LOCALES, type Locale } from '@/i18n/config';
 import { homeGraph, OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { getFaqs, getPortfolio } from '@/data/localized';
 import { landingIndexable } from '@/lib/landing';
 
 /**
@@ -74,8 +75,7 @@ export function homeMetadata(locale: Locale): Metadata {
 export default function LocalizedHome({ locale }: { locale: Locale }) {
   return (
     <>
-      {/* Yapılandırılmış veri Türkçe ana sayfada; diğer dillerde aynı varlıklar tekrarlanmaz */}
-      {locale === 'tr' && <JsonLd data={homeGraph()} />}
+      <JsonLd data={homeGraph(locale, getPortfolio(locale), getFaqs(locale))} />
       <I18nProvider locale={locale} dict={getDict(locale)}>
         <HomeClient />
       </I18nProvider>

@@ -21,15 +21,19 @@ export default function LanguageSwitcher({
   variant = 'menu',
   label,
   className = '',
+  paths,
 }: {
   locale: Locale;
   variant?: 'menu' | 'inline';
   /** Erişilebilirlik etiketi, ör. "Dil" */
   label: string;
   className?: string;
+  /** Adresi dile göre değişen sayfalar (hizmetler) için hazır karşılıklar; verilmezse yol yalnız önekle çevrilir */
+  paths?: Record<Locale, string>;
 }) {
   const pathname = usePathname() || '/';
   const { path } = splitLocale(pathname);
+  const hrefFor = (l: Locale) => paths?.[l] ?? localePath(l, path);
 
   if (variant === 'inline') {
     return (
@@ -38,7 +42,7 @@ export default function LanguageSwitcher({
         {LOCALES.map((l) => (
           <a
             key={l}
-            href={localePath(l, path)}
+            href={hrefFor(l)}
             hrefLang={l}
             lang={l}
             aria-current={l === locale ? 'true' : undefined}
@@ -61,7 +65,7 @@ export default function LanguageSwitcher({
         onChange={(e) => {
           const next = e.target.value as Locale;
           remember(next);
-          window.location.assign(localePath(next, path));
+          window.location.assign(hrefFor(next));
         }}
         className="appearance-none bg-transparent ps-8 pe-3 py-2 text-[13px] font-medium text-[#1D1D1F] rounded-full hover:bg-black/[0.05] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
       >

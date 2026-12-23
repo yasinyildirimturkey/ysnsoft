@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return { title: 'Yazı bulunamadı', robots: { index: false } };
+  if (!post) notFound();
   const title = clipMeta(post.title, 50);
   const description = clipMeta(post.summary, 155);
   return {

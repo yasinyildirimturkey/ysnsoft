@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { OWN_DEVICE_COOKIE, ownDeviceCookieOptions, SESSION_COOKIE, verifySessionToken } from '@/lib/admin-auth';
-import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALES, localePath, type Locale } from '@/i18n/config';
+import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALES, localePath, splitLocale, type Locale } from '@/i18n/config';
+import { getProduct } from '@/data/products';
+import { getLocalizedPost, getLocalizedProduct } from '@/data/localized';
+import { BASE, findIntent, LANGS } from '@/data/intent';
 
 /**
- * Üç görev:
+ * Dört görev:
  * 1. /admin, /posta ve /kasa sayfalarını oturumsuz ziyaretçilere kapatır. API rotaları ayrıca kendi içinde `requireAdmin` /
  *    `requireRole` ile korunur; bu dosya yalnızca sayfa yönlendirmesi içindir, tek başına güvenlik sınırı değildir.
  * 2. Posta alan adında (mail.ysnsoft.com; yerelde mail.localhost) "/" adresi /posta'ya yeniden yazılır ve dil
@@ -12,6 +15,8 @@ import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALES, localePath, type Loca
  * 3. Öneksiz (Türkçe) genel sayfalarda ziyaretçiyi cihazının diline yönlendirir: önce ziyaretçinin dil
  *    seçici ile seçtiği dil (çerez), yoksa tarayıcının/telefonun dil ayarı (Accept-Language).
  *    Arama motoru botları ve dil başlığı göndermeyen istekler Türkçe sayfada kalır.
+ * 4. Var olmayan proje, yazı ve hizmet adreslerine gerçek 404 döndürür. Bu sayfalar akışla sunulduğu için sayfa
+ *    içindeki notFound() durum kodunu değiştiremez (200 kalır, arama motoru "soft 404" sayar).
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -22,7 +27,32 @@ export function proxy(request: NextRequest) {
     // Posta alan adında genel site sayfalarına dil yönlendirmesi uygulanmaz
     return pathname === '/' ? postaGate(request, true) : NextResponse.next();
   }
+  if (isMissingDetail(pathname)) {
+    // Hiçbir rotaya uymayan adres: src/app/global-not-found.tsx, 404 koduyla
+    return NextResponse.rewrite(new URL('/_bulunamadi/404', request.url));
+  }
   return languageRedirect(request) ?? NextResponse.next();
+}
+
+/** Ayrıntı sayfası kalıbına uyan ama verisi olmayan adres mi? (/projeler/x, /en/blog/x, /de/leistungen/x) */
+function isMissingDetail(pathname: string): boolean {
+  for (const l of LANGS) {
+    const slug = detailSlug(pathname, BASE[l]);
+    if (slug) return !findIntent(l, slug);
+  }
+  const { locale, path } = splitLocale(pathname);
+  const project = detailSlug(path, '/projeler');
+  if (project) return !(locale === DEFAULT_LOCALE ? getProduct(project) : getLocalizedProduct(locale, project));
+  const post = detailSlug(path, '/blog');
+  if (post) return !getLocalizedPost(locale, post);
+  return false;
+}
+
+/** '/blog/yazi' + '/blog' → 'yazi'; tek parça değilse null */
+function detailSlug(path: string, base: string): string | null {
+  if (!path.startsWith(`${base}/`)) return null;
+  const rest = path.slice(base.length + 1).replace(/\/$/, '');
+  return rest && !rest.includes('/') ? rest : null;
 }
 
 const MAIL_HOSTS = new Set(['mail.ysnsoft.com', 'mail.localhost']);
@@ -142,6 +172,9 @@ export function pickLocale(header: string | null): Locale | null {
 
 function languageRedirect(request: NextRequest): NextResponse | null {
   if (request.method !== 'GET') return null;
+  // Önekli adreste dil bellidir; hizmet sayfalarının adresi dile göre farklıdır, önekle çevrilemez
+  const { pathname } = request.nextUrl;
+  if (splitLocale(pathname).locale !== DEFAULT_LOCALE || pathname.startsWith(`${BASE.tr}/`)) return null;
   // İstemci tarafı gezinme ve ön yükleme istekleri yönlendirilmez
   if (request.headers.get('rsc') || request.headers.get('next-router-prefetch') || request.headers.get('purpose') === 'prefetch') return null;
   if (BOT_UA.test(request.headers.get('user-agent') || '')) return null;
@@ -159,7 +192,9 @@ function languageRedirect(request: NextRequest): NextResponse | null {
 }
 
 export const config = {
+  // Önekli ve hizmet ayrıntı adresleri yalnız 404 denetimi içindir (languageRedirect onları yönlendirmez).
   // Dil yönlendirmesi yalnız beş dilde karşılığı olan öneksiz sayfalarda çalışır; /posta oturum kapısıdır
   // ("/" posta alan adında /posta'ya yeniden yazılır)
-  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/kasa', '/kasa/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*'],
+  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/kasa', '/kasa/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*',
+    '/:lang(en|de|ru|ar)/projeler/:slug', '/:lang(en|de|ru|ar)/blog/:slug', '/hizmetler/:slug', '/en/services/:slug', '/de/leistungen/:slug'],
 };

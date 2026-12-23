@@ -5,6 +5,8 @@ const PRIVATE = [
   '/admin',
   '/api/',
   '/portal',
+  '/posta',
+  '/kasa',
   '/check/',
   '/angebot/',
   '/feedback/',

@@ -11,7 +11,7 @@ export const SITE_NAME = 'YSNSOFT';
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 /** Proje ve genel sayfaların son içerik güncellemesi (sitemap lastmod) */
-export const CONTENT_UPDATED = '2026-12-07';
+export const CONTENT_UPDATED = '2026-12-22';
 
 /** SERP sınırlarını aşmamak için kelime sınırında temiz kısaltma */
 export function clipMeta(text: string, max: number): string {
@@ -211,24 +211,40 @@ const faqPage = (id: string, faqs: { question: string; answer: string }[]) => ({
   })),
 });
 
-const projectList = (id: string) => ({
+const HOME_PROJECTS_NAME: Record<Locale, string> = {
+  tr: 'YSNSOFT canlı projeler',
+  en: 'YSNSOFT live projects',
+  de: 'YSNSOFT Live-Projekte',
+  ru: 'Живые проекты YSNSOFT',
+  ar: 'مشاريع YSNSOFT الحية',
+};
+
+const projectList = (id: string, locale: Locale = 'tr', items: Product[] = PORTFOLIO) => ({
   '@type': 'ItemList',
   '@id': id,
-  name: 'YSNSOFT canlı projeler',
-  numberOfItems: PORTFOLIO.length,
-  itemListElement: PORTFOLIO.map((p, i) => ({
+  name: HOME_PROJECTS_NAME[locale],
+  numberOfItems: items.length,
+  itemListElement: items.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: p.name,
-    url: projectUrl(p),
+    url: `${SITE_URL}${localePath(locale, projectPath(p))}`,
   })),
 });
 
-/** Ana sayfa: proje listesi + SSS (SSS bölümü sayfada görünür) */
-export function homeGraph() {
+/** Ana sayfa: yerelleştirilmiş proje listesi + SSS (SSS bölümü her dil ana sayfasında görünür) */
+export function homeGraph(
+  locale: Locale = 'tr',
+  portfolio: Product[] = PORTFOLIO,
+  faqs: { question: string; answer: string }[] = FAQS,
+) {
+  const base = locale === 'tr' ? `${SITE_URL}/` : `${SITE_URL}${localePath(locale, '/')}`;
   return {
     '@context': 'https://schema.org',
-    '@graph': [projectList(`${SITE_URL}/#products`), faqPage(`${SITE_URL}/#faq`, FAQS)],
+    '@graph': [
+      projectList(`${base}#products`, locale, portfolio),
+      { ...faqPage(`${base}#faq`, faqs), inLanguage: SCHEMA_LANG[locale] },
+    ],
   };
 }
 
@@ -543,7 +559,7 @@ export function intentGraph(page: IntentPage, lang: Lang) {
       },
       faqPage(`${url}#faq`, c.faqs),
       breadcrumb([
-        { name: HOME_NAME[lang], url: SITE_URL },
+        { name: HOME_NAME[lang], url: `${SITE_URL}${localePath(lang, '/')}` },
         { name: SERVICES_NAME[lang], url: `${SITE_URL}${BASE[lang]}` },
         { name: c.h1, url },
       ]),
@@ -575,7 +591,7 @@ export function hubGraph(lang: Lang, pages: IntentPage[], name: string) {
         })),
       },
       breadcrumb([
-        { name: HOME_NAME[lang], url: SITE_URL },
+        { name: HOME_NAME[lang], url: `${SITE_URL}${localePath(lang, '/')}` },
         { name: SERVICES_NAME[lang], url },
       ]),
     ],

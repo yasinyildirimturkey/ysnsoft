@@ -127,7 +127,7 @@ export function ContactCta({ topic, lang = 'tr' }: { topic?: string; lang?: Loca
   );
 }
 
-export function SiteFooter({ lang = 'tr' }: { lang?: Locale }) {
+export function SiteFooter({ lang = 'tr', languagePaths }: { lang?: Locale; languagePaths?: Record<Locale, string> }) {
   const t = T[lang];
   const intents = hasIntent(lang)
     ? intentsIn(lang).map((p) => ({ key: p.key, href: intentPath(lang, p.content[lang]!.slug), name: p.content[lang]!.h1 }))
@@ -178,7 +178,7 @@ export function SiteFooter({ lang = 'tr' }: { lang?: Locale }) {
             <Link href={localePath(lang, '/blog')} className="hover:underline">{t.blog}</Link>
             <a href="/llms.txt" className="hover:underline">{t.llms}</a>
           </div>
-          <LanguageSwitcher locale={lang} variant="inline" label={LANG_LABEL[lang]} className="mt-4 text-[#6E6E73] text-xs" />
+          <LanguageSwitcher locale={lang} paths={languagePaths} variant="inline" label={LANG_LABEL[lang]} className="mt-4 text-[#6E6E73] text-xs" />
         </div>
       </div>
     </footer>

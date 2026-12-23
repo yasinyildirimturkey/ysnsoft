@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PORTFOLIO } from '@/data/products';
+import { getPortfolio } from '@/data/localized';
 import { BASE, findIntent, HUB, intentPath, intentsIn, type IntentPage, type Lang } from '@/data/intent';
-import { hreflangMap, hubGraph, hubLanguages, intentGraph, intentLanguages, langIndexable, ogBase, projectPath } from '@/lib/seo';
+import { localePath, type Locale } from '@/i18n/config';
+import { clipMeta, hreflangMap, hubGraph, hubLanguages, intentGraph, intentLanguages, langIndexable, ogBase, projectPath } from '@/lib/seo';
 import { Breadcrumbs, chromeText, ContactCta, JsonLd, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
 /**
@@ -22,33 +23,50 @@ export function intentStaticParams(lang: Lang) {
   return intentsIn(lang).map((p) => ({ slug: p.content[lang]!.slug }));
 }
 
+/**
+ * Dil seçicinin hizmet sayfalarındaki hedefleri: adresler dile göre farklıdır (/hizmetler, /en/services, /de/leistungen).
+ * Sayfanın o dilde karşılığı yoksa o dilin hizmet dizinine, hizmet bölümü olmayan dillerde (ru, ar) ana sayfaya gider.
+ */
+function languagePaths(page?: IntentPage): Record<Locale, string> {
+  const to = (l: Lang) => {
+    const c = page?.content[l];
+    return c ? intentPath(l, c.slug) : BASE[l];
+  };
+  return { tr: to('tr'), en: to('en'), de: to('de'), ru: localePath('ru', '/'), ar: localePath('ar', '/') };
+}
+
 export function intentMetadata(lang: Lang, slug: string): Metadata {
   const page = findIntent(lang, slug);
-  if (!page) return { robots: { index: false } };
+  if (!page) notFound();
   const c = page.content[lang]!;
   const path = intentPath(lang, c.slug);
+  const title = clipMeta(c.title, 50);
+  const description = clipMeta(c.description, 155);
   return {
-    title: c.title,
-    description: c.description,
+    title,
+    description,
     alternates: { canonical: path, languages: hreflangMap(intentLanguages(page)) },
-    openGraph: { ...ogBase, locale: L[lang].og, title: c.title, description: c.description, url: path, type: 'article' },
+    openGraph: { ...ogBase, locale: L[lang].og, title, description, url: path, type: 'article' },
     robots: robotsFor(lang),
   };
 }
 
 export function hubMetadata(lang: Lang): Metadata {
   const h = HUB[lang];
+  const title = clipMeta(h.title, 50);
+  const description = clipMeta(h.description, 155);
   return {
-    title: h.title,
-    description: h.description,
+    title,
+    description,
     alternates: { canonical: BASE[lang], languages: hreflangMap(hubLanguages()) },
-    openGraph: { ...ogBase, locale: L[lang].og, title: h.title, description: h.description, url: BASE[lang], type: 'website' },
+    openGraph: { ...ogBase, locale: L[lang].og, title, description, url: BASE[lang], type: 'website' },
     robots: robotsFor(lang),
   };
 }
 
 function ProjectCards({ page, lang }: { page: IntentPage; lang: Lang }) {
-  const projects = page.projects.map((id) => PORTFOLIO.find((p) => p.id === id)).filter((p) => p !== undefined);
+  const portfolio = getPortfolio(lang);
+  const projects = page.projects.map((id) => portfolio.find((p) => p.id === id)).filter((p) => p !== undefined);
   return (
     <section>
       <h2 className="text-2xl font-semibold tracking-tight">{L[lang].proof}</h2>
@@ -59,7 +77,7 @@ function ProjectCards({ page, lang }: { page: IntentPage; lang: Lang }) {
             <h3 className="font-semibold mt-1">{p.name}</h3>
             <p className="text-sm text-[#515154] mt-1.5 leading-relaxed flex-1">{p.tagline}</p>
             <div className="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-black/[0.06] text-sm">
-              <Link href={projectPath(p)} className="font-semibold text-[#0071E3] hover:underline">{L[lang].detail}</Link>
+              <Link href={localePath(lang, projectPath(p))} className="font-semibold text-[#0071E3] hover:underline">{L[lang].detail}</Link>
               <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[#515154] hover:underline">
                 {p.displayDomain} ↗
               </a>
@@ -91,7 +109,7 @@ export function IntentView({ lang, slug }: { lang: Lang; slug: string }) {
       <JsonLd data={intentGraph(page, lang)} />
       <SiteHeader lang={lang} />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 space-y-10">
-        <Breadcrumbs lang={lang} items={[{ name: L[lang].home, href: '/' }, { name: t.services, href: BASE[lang] }, { name: c.h1 }]} />
+        <Breadcrumbs lang={lang} items={[{ name: L[lang].home, href: localePath(lang, '/') }, { name: t.services, href: BASE[lang] }, { name: c.h1 }]} />
 
         <article className="space-y-10">
           <header>
@@ -142,7 +160,7 @@ export function IntentView({ lang, slug }: { lang: Lang; slug: string }) {
           </ul>
         </section>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} languagePaths={languagePaths(page)} />
     </div>
   );
 }
@@ -155,7 +173,7 @@ export function HubView({ lang }: { lang: Lang }) {
       <JsonLd data={hubGraph(lang, pages, h.h1)} />
       <SiteHeader lang={lang} />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-10">
-        <Breadcrumbs lang={lang} items={[{ name: L[lang].home, href: '/' }, { name: chromeText(lang).services }]} />
+        <Breadcrumbs lang={lang} items={[{ name: L[lang].home, href: localePath(lang, '/') }, { name: chromeText(lang).services }]} />
         <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">{h.h1}</h1>
           <p className="text-base sm:text-lg text-[#515154] mt-4 leading-relaxed">{h.lead}</p>
@@ -175,7 +193,7 @@ export function HubView({ lang }: { lang: Lang }) {
         </ul>
         <ContactCta lang={lang} />
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} languagePaths={languagePaths()} />
     </div>
   );
 }
