@@ -26,8 +26,8 @@
   "privacy": {
     "noticeUrl": "https://www.example.com/kvkk",
     "notice": {
-      "tr": "Bu sohbet yapay zekâ destekli bir asistanla yapılır ve hizmet kalitesi için sınırlı süre saklanır. Lütfen kart ya da kimlik bilgisi paylaşmayın.",
-      "en": "This chat is handled by an AI assistant and is stored for a limited time for service quality. Please do not share card or ID details."
+      "tr": "Bu sohbet otomatik bir dijital asistanla yapılır ve hizmet kalitesi için sınırlı süre saklanır. Lütfen kart ya da kimlik bilgisi paylaşmayın.",
+      "en": "This chat is handled by an automated digital assistant and is stored for a limited time for service quality. Please do not share card or ID details."
     },
     "consentLabel": {
       "tr": "Ad ve iletişim bilgilerimin, talebime dönüş yapılması amacıyla otelle paylaşılmasına açık rıza veriyorum.",
