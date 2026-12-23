@@ -6,6 +6,8 @@ const buckets = new Map<string, number[]>();
 
 /** İzin verilirse null, aşıldıysa kaç saniye sonra yeniden denenebileceği. */
 export function rateLimit(name: string, key: string, max: number, windowMs: number): number | null {
+  // Adres öğrenilemediyse sayaç bütün ziyaretçilere ortaktır: gerçek talepler engellenmesin diye sınır geniş tutulur
+  if (key === 'unknown') max *= 20;
   const now = Date.now();
   const id = `${name}:${key}`;
   const hits = (buckets.get(id) ?? []).filter((t) => now - t < windowMs);

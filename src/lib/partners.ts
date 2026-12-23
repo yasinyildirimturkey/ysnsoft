@@ -3,8 +3,8 @@
  * (site kontrolü, teklif, rapor, metin düzeltme, yorum) ve demo alt yazısı ortağın adı/iletişimiyle görünür;
  * YSNSOFT arka planda çalışır. data/partners.json (deploy paketi ezmez).
  */
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 export interface Partner { id: string; name: string; tagline: string; email: string; phone: string; website: string; active: boolean; createdAt: string }
 interface Store { partners: Partner[]; assign: Record<string, string> }
@@ -12,12 +12,11 @@ interface Store { partners: Partner[]; assign: Record<string, string> }
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'partners.json');
 
 function read(): Store {
-  try { const j = JSON.parse(fs.readFileSync(FILE, 'utf8')); return { partners: j.partners ?? [], assign: j.assign ?? {} }; } catch { return { partners: [], assign: {} }; }
+  const j = jsonOku<Partial<Store> | null>(FILE, {});
+  return { partners: j?.partners ?? [], assign: j?.assign ?? {} };
 }
 function write(s: Store) {
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  fs.writeFileSync(`${FILE}.tmp`, JSON.stringify(s, null, 1));
-  fs.renameSync(`${FILE}.tmp`, FILE);
+  jsonYaz(FILE, s);
 }
 
 const clean = (v: unknown, n: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);

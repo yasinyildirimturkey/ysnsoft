@@ -195,6 +195,6 @@ export const config = {
   // Önekli ve hizmet ayrıntı adresleri yalnız 404 denetimi içindir (languageRedirect onları yönlendirmez).
   // Dil yönlendirmesi yalnız beş dilde karşılığı olan öneksiz sayfalarda çalışır; /posta oturum kapısıdır
   // ("/" posta alan adında /posta'ya yeniden yazılır)
-  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/kasa', '/kasa/:path*', '/', '/projeler', '/projeler/:path*', '/blog', '/blog/:path*',
+  matcher: ['/admin', '/admin/:path*', '/posta', '/posta/:path*', '/kasa', '/kasa/:path*', '/', '/projeler', '/projeler/:path*', '/gizlilik', '/blog', '/blog/:path*',
     '/:lang(en|de|ru|ar)/projeler/:slug', '/:lang(en|de|ru|ar)/blog/:slug', '/hizmetler/:slug', '/en/services/:slug', '/de/leistungen/:slug'],
 };

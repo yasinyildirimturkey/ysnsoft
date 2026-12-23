@@ -178,7 +178,7 @@ export async function sunucudanSilBekleyenler(hesapId: number): Promise<number> 
   try {
     await c.connect();
     const kutular = await c.list();
-    const cop = kutular.find((k) => k.specialUse === '\Trash' && k.path.toUpperCase() !== 'INBOX');
+    const cop = kutular.find((k) => k.specialUse === '\\Trash' && k.path.toUpperCase() !== 'INBOX');
     const lock = await c.getMailboxLock('INBOX');
     try {
       for (const mid of midler) {

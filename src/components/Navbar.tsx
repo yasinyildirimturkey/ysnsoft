@@ -312,12 +312,14 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                 {oturumlu ? (
                   <>
                     <span className="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true" />
-                    <span>{t.panel}</span>
+                    <LayoutDashboard className="sm:hidden w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="sr-only sm:not-sr-only">{t.panel}</span>
                   </>
                 ) : (
                   <>
                     <LogIn className="w-3.5 h-3.5 text-[#0071E3]" aria-hidden="true" />
-                    <span>{t.giris}</span>
+                    {/* Telefonda yalnız simge: uzun dillerde menü düğmesi ekrandan taşıyordu (alt çubukta yazılı hâli var) */}
+                    <span className="sr-only sm:not-sr-only">{t.giris}</span>
                   </>
                 )}
                 <ChevronDown
@@ -433,12 +435,12 @@ export default function Navbar({ onOpenContact, onScrollTo }: NavbarProps) {
                 setMoreOpen(false);
                 onOpenContact();
               }}
-              className="apple-pill-btn px-3.5 sm:px-4 py-2 text-[13px] font-semibold flex items-center gap-1.5 group/cta whitespace-nowrap"
+              className="apple-pill-btn px-3.5 sm:px-4 py-2 text-[13px] font-semibold flex max-[339px]:hidden items-center gap-1.5 group/cta whitespace-nowrap"
             >
               <span className="sm:hidden">{t.ctaShort}</span>
               <span className="hidden sm:inline">{t.cta}</span>
               <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 transition-transform group-hover/cta:translate-x-0.5 rtl:group-hover/cta:-translate-x-0.5"
+                className="max-sm:hidden w-3.5 h-3.5 rtl:rotate-180 transition-transform group-hover/cta:translate-x-0.5 rtl:group-hover/cta:-translate-x-0.5"
                 aria-hidden="true"
               />
             </button>

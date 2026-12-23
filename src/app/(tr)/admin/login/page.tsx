@@ -2,7 +2,6 @@
 
 import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   Layers,
   Lock,
@@ -95,7 +94,6 @@ const kayitliEposta = () => {
 const sunucudaBos = () => '';
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const hatirlanan = useSyncExternalStore(degismez, kayitliEposta, sunucudaBos);
   const [yazilanEposta, setEmail] = useState<string | null>(null);
   const email = yazilanEposta ?? hatirlanan;
@@ -145,13 +143,9 @@ export default function AdminLoginPage() {
           // depolama yoksayılır
         }
         const sonra = guvenliSonra(new URLSearchParams(window.location.search).get('sonra'));
-        if (sonra && !sonra.startsWith('/admin')) {
-          // Posta Merkezi ve Şifreli Kasa ayrı kök düzende: tam sayfa geçişi
-          window.location.assign(sonra);
-          return;
-        }
-        router.replace(sonra ?? '/admin');
-        router.refresh();
+        // Her zaman tam sayfa geçişi: bellekte kalan eski panel (ve bu form) yeni oturuma taşınmasın
+        setPassword('');
+        window.location.replace(sonra ?? '/admin');
         return;
       }
       setError(data?.error || 'Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin.');

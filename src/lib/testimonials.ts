@@ -3,8 +3,8 @@
  * Siz panelde onaylayana kadar yayına çıkmaz. Uydurma yorum YOK (2026-11-18'de kaldırılan bölümün yerine).
  * data/testimonials.json (deploy paketi ezmez).
  */
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 export interface Testimonial {
   id: string; prospectId: number; business: string; city: string;
@@ -18,13 +18,12 @@ export interface Testimonial {
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'testimonials.json');
 
 export function readTestimonials(): Testimonial[] {
-  try { const j = JSON.parse(fs.readFileSync(FILE, 'utf8')); return Array.isArray(j) ? j : []; } catch { return []; }
+  const j = jsonOku<unknown>(FILE, []);
+  return Array.isArray(j) ? j : [];
 }
 
 function write(list: Testimonial[]) {
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  fs.writeFileSync(`${FILE}.tmp`, JSON.stringify(list, null, 2));
-  fs.renameSync(`${FILE}.tmp`, FILE);
+  jsonYaz(FILE, list, { bosluk: 2 });
 }
 
 export function addTestimonial(t: Omit<Testimonial, 'id' | 'status' | 'createdAt'>): Testimonial {

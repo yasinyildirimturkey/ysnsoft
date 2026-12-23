@@ -8,7 +8,6 @@
  * kendi şifresini koyar. Bağlantı yalnızca üretildiği anda bir kez gösterilir (72 saat geçerli).
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Check, Copy, KeyRound, Link2, Plus, ShieldCheck, Trash2, UserX, UserCheck } from 'lucide-react';
 import { ADMIN_MODULES, ADMIN_ROLES, MODULE_LABELS, ROLE_INFO, accessLevel, type AdminRole } from '@/lib/roles';
 
@@ -69,7 +68,6 @@ async function post(body: Record<string, unknown>) {
 }
 
 export default function UsersPanel({ notify }: { notify: (message: string) => void }) {
-  const router = useRouter();
   const [data, setData] = useState<UsersResponse | null>(null);
   const [loadError, setLoadError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -131,7 +129,7 @@ export default function UsersPanel({ notify }: { notify: (message: string) => vo
     e.preventDefault();
     if (pw.next !== pw.again) return notify('Hata: yeni şifreler eşleşmiyor.');
     const result = await run({ action: 'change-password', current: pw.current, next: pw.next }, 'Şifreniz değişti; yeni şifrenizle tekrar giriş yapın.');
-    if (result?.relogin) router.replace('/admin/login');
+    if (result?.relogin) window.location.replace('/admin/login');
   };
 
   if (loadError) {

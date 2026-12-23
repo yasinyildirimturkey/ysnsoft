@@ -16,7 +16,7 @@ import confetti from 'canvas-confetti';
 import { submitAppointment } from '@/lib/crm-client';
 import { LOCALE_TAGS } from '@/i18n/config';
 import { fmt } from '@/i18n/format';
-import { useT, useLocale } from '@/i18n/I18nProvider';
+import { useT, useLocale, useLocalePath } from '@/i18n/I18nProvider';
 
 type Day = { label: string; date: string; iso: string };
 
@@ -53,6 +53,7 @@ const TIME_SLOTS = ['10:00', '11:30', '14:00', '15:30', '16:45'];
 export default function MeetingScheduler() {
   const t = useT('meetingScheduler');
   const locale = useLocale();
+  const lp = useLocalePath();
   const DAYS = useSyncExternalStore<Day[] | null>(noSubscribe, () => clientDays(LOCALE_TAGS[locale]), serverDays) ?? [];
   const [pickedIso, setPickedIso] = useState<string | null>(null);
   const selectedDay = DAYS.find((d) => d.iso === pickedIso) ?? DAYS[0] ?? { label: '', date: '', iso: '' };
@@ -258,6 +259,7 @@ export default function MeetingScheduler() {
                 {error && (
                   <p role="alert" className="text-xs text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2">{error}</p>
                 )}
+                <p className="text-[11px] text-[#6E6E73]">{t.privacy} <a href={lp('/gizlilik')} target="_blank" rel="noopener" className="underline hover:text-[#1D1D1F]">{t.privacyLink}</a></p>
                 <button
                   type="submit"
                   disabled={sending}

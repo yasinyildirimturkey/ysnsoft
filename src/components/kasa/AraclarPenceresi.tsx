@@ -7,6 +7,7 @@ import { ASGARI_ANA_PAROLA, type KasaAyar, type KasaIcerik, type KasaKaydi, type
 import { kasaAc, kayitCoz, YanlisParola, yenidenSar } from '@/lib/kasa/kripto';
 import { kasaApi } from '@/lib/kasa/istemci';
 import { csvdenKayitlar, yedekOku } from '@/lib/kasa/ice-aktar';
+import type { GeriYuklemeSonucu } from '@/lib/kasa/geri-yukle';
 import { AnaParolaGirdisi, GucCubugu } from './KilitEkrani';
 
 function Bolum({ simge, baslik, children }: { simge: ReactNode; baslik: string; children: ReactNode }) {
@@ -31,6 +32,7 @@ export default function AraclarPenceresi({
   kayitlar,
   kapat,
   topluEkle,
+  geriYukle,
   ayarDegisti,
   bildir,
 }: {
@@ -40,6 +42,8 @@ export default function AraclarPenceresi({
   kapat: () => void;
   /** Kayıtları şifreleyip ekler; eklenen sayıyı döner (hata fırlatabilir) */
   topluEkle: (girdiler: { id?: string; icerik: KasaIcerik }[]) => Promise<number>;
+  /** Yedekten: eksikleri ekler, sunucuda bozulmuş kayıtları onarır */
+  geriYukle: (girdiler: { id: string; icerik: KasaIcerik }[]) => Promise<GeriYuklemeSonucu>;
   ayarDegisti: (a: KasaAyar) => void;
   bildir: (mesaj: string, ton?: 'tamam' | 'hata') => void;
 }) {
@@ -67,8 +71,9 @@ export default function AraclarPenceresi({
         bozuk++;
       }
     }
-    const n = girdiler.length ? await topluEkle(girdiler) : 0;
-    bildir(n ? `${n} kayıt yedekten geri yüklendi${bozuk ? `; ${bozuk} kayıt çözülemedi` : ''}.` : bozuk ? `${bozuk} kayıt çözülemedi.` : 'Yedekteki bütün kayıtlar kasada zaten var.', n || !bozuk ? 'tamam' : 'hata');
+    const s = girdiler.length ? await geriYukle(girdiler) : { eklenen: 0, onarilan: 0 };
+    const n = s.eklenen + s.onarilan;
+    bildir(n ? `${n} kayıt yedekten geri yüklendi${s.onarilan ? ` (${s.onarilan} bozuk kayıt onarıldı)` : ''}${bozuk ? `; ${bozuk} kayıt çözülemedi` : ''}.` : bozuk ? `${bozuk} kayıt çözülemedi.` : 'Yedekteki bütün kayıtlar kasada zaten var.', n || !bozuk ? 'tamam' : 'hata');
     setBekleyenYedek(null);
     setYedekParola('');
   };
@@ -95,7 +100,7 @@ export default function AraclarPenceresi({
       const yeniler = sonuc.filter((k) => !gorulen.has(imza(k)) && !!gorulen.add(imza(k)));
       const n = yeniler.length ? await topluEkle(yeniler.map((icerik) => ({ icerik }))) : 0;
       const atlanan = sonuc.length - n;
-      bildir(n ? `${n} kayıt içe aktarıldı${atlanan ? `; ${atlanan} kayıt zaten vardı` : ''}. Şimdi CSV dosyasını bilgisayarınızdan silin.` : 'Dosyadaki bütün kayıtlar kasada zaten var.');
+      bildir(n ? `${n} kayıt içe aktarıldı${atlanan ? `; ${atlanan} kayıt zaten vardı` : ''}. İki adımlı doğrulama anahtarları ve ek alanlar aktarılmaz; eksik olmadığını kontrol ettikten sonra CSV dosyasını silin.` : 'Dosyadaki bütün kayıtlar kasada zaten var.');
     } catch (e) {
       setIceHata(mesaj(e, 'İçe aktarılamadı.'));
     } finally {

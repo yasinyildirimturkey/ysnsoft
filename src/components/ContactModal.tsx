@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { submitLead } from '@/lib/crm-client';
-import { useT, useLocale } from '@/i18n/I18nProvider';
+import { useT, useLocale, useLocalePath } from '@/i18n/I18nProvider';
 
 // Sunucuya giden değerler dilden bağımsızdır; görünen metinler t.products / t.budgets içinde aynı sırayla durur
 const PRODUCT_VALUES = [
@@ -36,6 +36,7 @@ interface ContactModalProps {
 export default function ContactModal({ isOpen, onClose, prefilledProduct }: ContactModalProps) {
   const t = useT('contactModal');
   const locale = useLocale();
+  const lp = useLocalePath();
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -261,7 +262,7 @@ export default function ContactModal({ isOpen, onClose, prefilledProduct }: Cont
 
               <div className="flex items-center gap-2 text-[11px] text-[#6E6E73] pt-1">
                 <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                <span>{t.privacy}</span>
+                <span>{t.privacy} <a href={lp('/gizlilik')} target="_blank" rel="noopener" className="underline hover:text-[#1D1D1F]">{t.privacyLink}</a></span>
               </div>
 
               {error && (

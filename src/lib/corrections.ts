@@ -2,8 +2,8 @@
  * Müşterinin demo metni için önerdiği düzeltmeler (/korrektur/<kod>). Siz panelde "Uygula" deyince demoya yazılır.
  * data/text-corrections.json (deploy paketi ezmez).
  */
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 export interface Correction {
   id: string; prospectId: number; token: string; business: string;
@@ -14,13 +14,12 @@ export interface Correction {
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'text-corrections.json');
 
 export function readCorrections(): Correction[] {
-  try { const j = JSON.parse(fs.readFileSync(FILE, 'utf8')); return Array.isArray(j) ? j : []; } catch { return []; }
+  const j = jsonOku<unknown>(FILE, []);
+  return Array.isArray(j) ? j : [];
 }
 
 function write(list: Correction[]) {
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  fs.writeFileSync(`${FILE}.tmp`, JSON.stringify(list, null, 1));
-  fs.renameSync(`${FILE}.tmp`, FILE);
+  jsonYaz(FILE, list);
 }
 
 export function addCorrection(c: Omit<Correction, 'id' | 'status' | 'createdAt'>): Correction {

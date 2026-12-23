@@ -3,14 +3,15 @@
  * Gün önerisi yalnız o bölgeden durak seçer; atama yoksa kısıt yok (tek satışçı dönemi gibi).
  * data/sales-regions.json (deploy paketi ezmez). Anahtar: kullanıcı id.
  */
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 export interface SalesRegion { cities: string[]; plz: string[] }
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'sales-regions.json');
 
 export function readRegions(): Record<string, SalesRegion> {
-  try { const j = JSON.parse(fs.readFileSync(FILE, 'utf8')); return j && typeof j === 'object' ? j : {}; } catch { return {}; }
+  const j = jsonOku<Record<string, SalesRegion> | null>(FILE, {});
+  return j && typeof j === 'object' ? j : {};
 }
 
 export function regionOf(userId: string): SalesRegion | null {
@@ -29,9 +30,7 @@ export function cleanRegion(input: { cities?: unknown; plz?: unknown }): SalesRe
 export function saveRegion(userId: string, region: SalesRegion) {
   const all = readRegions();
   if (region.cities.length || region.plz.length) all[userId] = region; else delete all[userId];
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  fs.writeFileSync(`${FILE}.tmp`, JSON.stringify(all, null, 1));
-  fs.renameSync(`${FILE}.tmp`, FILE);
+  jsonYaz(FILE, all);
 }
 
 /** suggest-day için CLI argümanları */

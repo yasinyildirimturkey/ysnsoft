@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { clearFailedAttempts, clientKey, lockedForSeconds, recordFailedAttempt } from '@/lib/admin-auth';
+import { BILINMEYEN_ISTEMCI, clearFailedAttempts, clientKey, lockedForSeconds, recordFailedAttempt } from '@/lib/admin-auth';
 import { acceptInvite, audit, inviteTarget, MIN_PASSWORD_LENGTH } from '@/lib/admin-users';
 
 const noStore = { 'Cache-Control': 'no-store' };
@@ -25,7 +25,8 @@ async function readBody(request: Request): Promise<{ token: string; password: st
  */
 export async function POST(request: Request) {
   const key = `invite:${clientKey(request)}`;
-  const locked = lockedForSeconds(key);
+  // Belirteç 256 bit; adres bilinmiyorsa ortak kilit yalnız gerçek davetlileri engellerdi
+  const locked = key === `invite:${BILINMEYEN_ISTEMCI}` ? 0 : lockedForSeconds(key);
   if (locked > 0) {
     return json({ success: false, error: `Çok fazla hatalı deneme. ${Math.ceil(locked / 60)} dakika sonra tekrar deneyin.` }, 429);
   }

@@ -4,8 +4,8 @@
  * KGLEX'teki gibi tek kapı: her bildirim notify() üzerinden geçer; aynı konu kısa sürede tekrar gelirse birleştirilir.
  */
 import crypto from 'node:crypto';
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 import { loadUsers } from '@/lib/admin-users';
 import { can } from '@/lib/roles';
 import { pushToUsers } from '@/lib/webpush';
@@ -17,13 +17,10 @@ const SEEN = path.join(DATA, 'notif-seen.json');
 export interface AppNotification { id: string; at: string; kind: string; title: string; body: string; url?: string; key?: string; count?: number }
 
 function read<T>(file: string, fallback: T): T {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')) as T; } catch { return fallback; }
+  return jsonOku(file, fallback);
 }
 function write(file: string, value: unknown) {
-  fs.mkdirSync(DATA, { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(value));
-  fs.renameSync(tmp, file);
+  jsonYaz(file, value, { onemsiz: true });
 }
 
 /** Aday modülünü kullanan aktif ekip üyeleri (bildirimlerin gideceği kişiler). */

@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import type { IletiDetay, PostaHesap, PostaKlasor } from '@/lib/posta/tipler';
+import type { IletiDetay, PostaHesap, PostaKlasor, PostaTasarimTema } from '@/lib/posta/tipler';
 
 export const cn = (...a: ClassValue[]) => twMerge(clsx(a));
 
@@ -156,6 +156,21 @@ export interface YazmaBaslangic {
   kaynakId: number | null;
   /** Kaynak iletide (satır içi olmayan) ek var mı — "özgün ekleri de ilet" kutusu için */
   kaynakEkSayisi: number;
+  // Geri alınan / gönderilemeyen ileti yeniden açılırken korunan ayarlar
+  bcc?: string;
+  tema?: PostaTasarimTema;
+  ustEtiket?: string;
+  butonMetin?: string;
+  butonUrl?: string;
+  imzaModu?: 'tam' | 'kisa' | 'yok';
+  iletEkleri?: boolean;
+}
+
+/** Gönderim bekleyen iletinin, gerektiğinde eksiksiz yeniden açılabilmesi için gereken her şey */
+export interface YazmaPaketi {
+  b: YazmaBaslangic;
+  ekler: File[];
+  taslakId: string;
 }
 
 /** Yanıt / tümünü yanıtla / ilet için form başlangıcı */
@@ -349,6 +364,7 @@ export interface TaslakKayit {
   hesapId: number | null;
   kime: string;
   cc: string;
+  bcc?: string;
   konu: string;
   metin: string;
   guncelleme: string;

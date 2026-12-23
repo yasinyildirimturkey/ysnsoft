@@ -85,7 +85,7 @@ ${body}
 export const notFound = () => page('Nicht gefunden', `<div class="card"><h1>Seite nicht gefunden</h1><p class="mut">Unter dieser Adresse gibt es keine Seite. Bitte prüfen Sie den Link.</p></div>`, 404);
 
 /** HTML formundan gelen gövde (application/x-www-form-urlencoded). */
-export async function formBody(request: Request): Promise<URLSearchParams> {
-  const text = (await request.text()).slice(0, 20_000);
+export async function formBody(request: Request, azami = 20_000): Promise<URLSearchParams> {
+  const text = (await request.text()).slice(0, azami);
   return new URLSearchParams(text);
 }

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, X, Send, Bot, User, ArrowRight, ExternalLink, Calendar, Calculator, CheckCircle2 } from 'lucide-react';
-import { useT, useLocale } from '@/i18n/I18nProvider';
+import { useT, useLocale, useLocalePath } from '@/i18n/I18nProvider';
 
 interface Message {
   id: string;
@@ -22,6 +22,7 @@ const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute:
 export default function AiAssistant() {
   const t = useT('aiAssistant');
   const locale = useLocale();
+  const lp = useLocalePath();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -319,6 +320,7 @@ export default function AiAssistant() {
 
           {/* Quick Input Form */}
           <div className="p-3 bg-white border-t border-gray-100">
+            <p className="text-[11px] leading-snug text-[#6E6E73] mb-2">{t.privacy} <a href={lp('/gizlilik')} target="_blank" rel="noopener" className="underline hover:text-[#1D1D1F]">{t.privacyLink}</a></p>
             <form
               onSubmit={e => {
                 e.preventDefault();

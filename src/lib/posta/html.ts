@@ -62,13 +62,40 @@ function tehlikeliAdres(deger: string, oznitelik: string): boolean {
 
 const TEHLIKELI_CSS = /expression\s*\(|javascript\s*:|vbscript\s*:|-moz-binding|behavior\s*:|data\s*:\s*text\/html/gi;
 
-/** CSS'teki betik taşıyabilen yapıları etkisizleştirir (CSS kaçışları ve yorumlar çözülerek). */
-function temizStil(css: string): string {
+/** Yorumları atar. (Düzenli ifade kapanmamış "/*" dizilerinde karesel sürede çalışıyordu.) */
+function cssYorumAt(css: string): string {
+  let sonuc = '';
+  let i = 0;
+  for (;;) {
+    const bas = css.indexOf('/*', i);
+    if (bas < 0) return sonuc + css.slice(i);
+    sonuc += css.slice(i, bas);
+    const son = css.indexOf('*/', bas + 2);
+    if (son < 0) return sonuc;
+    i = son + 2;
+  }
+}
+
+function cssKacisCoz(css: string): string {
   const cozulmus = css
     .replace(/\\([0-9a-fA-F]{1,6})\s?/g, (_, h: string) => { const k = parseInt(h, 16); return k > 0 && k < 0x110000 && !(k >= 0xd800 && k <= 0xdfff) ? String.fromCodePoint(k) : '\ufffd'; })
-    .replace(/\\(.)/g, '$1')
-    .replace(/\/\*[\s\S]*?\*\//g, '');
-  return cozulmus.replace(TEHLIKELI_CSS, 'x-engelli(').replace(/<\/?\s*style/gi, '');
+    .replace(/\\(.)/g, '$1');
+  return cssYorumAt(cozulmus);
+}
+
+/**
+ * CSS'teki betik taşıyabilen yapıları etkisizleştirir. Kaçışlar değişmeyene kadar çözülür (iç içe kaçış) ve "<" hiç
+ * bırakılmaz: CSS'te gerekmez, <style> içinden HTML'e çıkmanın tek yoludur.
+ */
+function temizStil(css: string): string {
+  let c = css;
+  for (let tur = 0; tur < 8; tur++) {
+    const yeni = cssKacisCoz(c);
+    if (yeni === c) break;
+    c = yeni;
+  }
+  if (c.includes('\\')) c = c.replaceAll('\\', '');
+  return c.replace(TEHLIKELI_CSS, 'x-engelli(').replaceAll('<', '');
 }
 
 // ── Ayrıştırıcı ──────────────────────────────────────────────
@@ -81,6 +108,7 @@ type Jeton =
   | { t: 'ham'; ad: string; v: string };
 
 const BOSLUK = /[\t\n\f\r ]/;
+const AZAMI_OZNITELIK = 200;
 
 /** Tarayıcı ayrıştırıcısına yakın etiket okuyucu. Yorumlar, <!...>, <?...> ve EOF'ta yarım kalan etiketler düşer. */
 function ayristir(html: string): Jeton[] {
@@ -132,6 +160,7 @@ function ayristir(html: string): Jeton[] {
     const ad = s.slice(adBas, j).toLowerCase();
     // Öznitelikler (WHATWG: tırnaklar yalnız "=" sonrasında değer ayırıcıdır)
     const oz: Oznitelik[] = [];
+    const gorulen = new Set<string>();
     let kendiKapanan = false;
     let bitti = false;
     while (j < n) {
@@ -164,7 +193,10 @@ function ayristir(html: string): Jeton[] {
           j = k2;
         }
       }
-      if (!oz.some((o) => o.ad === ozAd)) oz.push({ ad: ozAd, deger: deger === null ? null : varlikCoz(deger) });
+      // Tekrarlar ve olağandışı uzun öznitelik listeleri düşer (liste taraması tek iletiyle sunucuyu kilitleyebiliyordu)
+      if (gorulen.has(ozAd) || gorulen.size >= AZAMI_OZNITELIK) continue;
+      gorulen.add(ozAd);
+      oz.push({ ad: ozAd, deger: deger === null ? null : varlikCoz(deger) });
     }
     if (!bitti) { i = n; break; } // EOF'ta yarım etiket: tarayıcı da düşürür
     i = j;
@@ -252,12 +284,13 @@ export function temizHtml(girdi: string): string {
 
 export interface SatirIciGorsel { cid: string; tur: string | null; boyut: number; oku: () => Buffer | null }
 
-const UZAK = /^\s*(?:https?:)?\/\//i;
-const CSS_UZAK_VAR = /url\(\s*['"]?\s*(?:https?:)?\/\/|@import/i;
+/** Tarayıcı gibi: sekme/satır sonları atılır, ters bölü düz bölü sayılır ("ht\\tps://", "https:\\\\host" kaçamakları). */
+const uzakAdres = (deger: string) => /^(?:https?:|\/\/)/i.test(deger.replace(/[\t\n\r]/g, '').replace(/\\/g, '/').replace(/^[\u0000-\u0020]+/, ''));
+const CSS_UZAK_VAR = /url\(\s*(?:['"]\s*)?(?:https?:|\/\/)|image-set\(|@import/i;
 const AZAMI_GOMULU = 2 * 1024 * 1024;
 
 function cssUzakEngelle(css: string): string {
-  return css.replace(/url\(\s*(['"]?)\s*(?:https?:)?\/\/[^)]*\)/gi, 'none').replace(/@import\s+[^;]*;?/gi, '');
+  return css.replace(/(?:-webkit-)?image-set\([^;}]*/gi, 'none').replace(/url\(\s*(?:['"]\s*)?(?:https?:|\/\/)[^)]*\)?/gi, 'none').replace(/@import\s+[^;]*;?/gi, '');
 }
 
 /** cid değerini karşılaştırma için yalınlaştırır ("cid:<a@b>" → "a@b"). */
@@ -297,7 +330,7 @@ export function gosterimHtml(saklanan: string, gorseller: SatirIciGorsel[], uzak
         const d = gom(o.deger);
         return d ? [{ ad: o.ad, deger: d }] : [];
       }
-      if ((o.ad === 'src' || o.ad === 'background' || o.ad === 'poster') && UZAK.test(o.deger)) {
+      if ((o.ad === 'src' || o.ad === 'background' || o.ad === 'poster') && uzakAdres(o.deger)) {
         uzakVar = true;
         return uzakGorseller ? [o] : [{ ad: `data-engelli-${o.ad}`, deger: o.deger }];
       }
@@ -331,6 +364,13 @@ export function metniHtmlYap(metin: string): string {
 
 /** HTML'den kaba düz metin (önizleme ve arama için). */
 export function htmlMetne(html: string): string {
-  return varlikCoz(String(html || '').replace(/<(style|head|title|script)\b[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<br\s*\/?>|<\/p>|<\/div>|<\/tr>/gi, '\n').replace(/<[^>]+>/g, ' '))
+  // Düzenli ifade yerine ayrıştırıcı: kapanmamış etiketlerde de doğrusal sürede biter
+  const parcalar: string[] = [];
+  for (const j of ayristir(String(html || ''))) {
+    if (j.t === 'metin') parcalar.push(j.v);
+    else if (j.t === 'ham') { if (j.ad === 'textarea') parcalar.push(j.v); }
+    else parcalar.push(j.ad === 'br' || (j.t === 'kapa' && ['p', 'div', 'tr'].includes(j.ad)) ? '\n' : ' ');
+  }
+  return varlikCoz(parcalar.join(''))
     .replace(/[ \t\u00a0]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 }

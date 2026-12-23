@@ -47,6 +47,7 @@ import {
   taslakKaydet,
   taslakSil,
   type YazmaBaslangic,
+  type YazmaPaketi,
 } from './yardimcilar';
 
 const AZAMI_EK = 20 * 1024 * 1024;
@@ -91,7 +92,7 @@ export default function YazmaPaneli({
   onAc: () => void;
   onKapat: () => void;
   onGonderildi: (y: GonderYaniti) => void;
-  onGecikmeliGonder?: (form: FormData, ozet: { kime: string; konu: string; geriTaslak: YazmaBaslangic }) => void;
+  onGecikmeliGonder?: (form: FormData, ozet: { kime: string; konu: string; paket: YazmaPaketi }) => void;
   onZamanlandi: (zamanIso: string) => void;
   taslakId?: string | null;
   onTaslakDegisti?: () => void;
@@ -102,16 +103,16 @@ export default function YazmaPaneli({
   const [kime, setKime] = useState(baslangic.kime);
   const [kimeOdak, setKimeOdak] = useState(false);
   const [cc, setCc] = useState(baslangic.cc);
-  const [bcc, setBcc] = useState('');
-  const [ccAcik, setCcAcik] = useState(!!baslangic.cc);
+  const [bcc, setBcc] = useState(baslangic.bcc ?? '');
+  const [ccAcik, setCcAcik] = useState(!!(baslangic.cc || baslangic.bcc));
   const [konu, setKonu] = useState(baslangic.konu);
   const [metin, setMetin] = useState(baslangic.metin);
-  const [tema, setTema] = useState<PostaTasarimTema>(baslangic.tur === 'yeni' ? 'kurumsal' : 'yanit');
-  const [ustEtiket, setUstEtiket] = useState('');
-  const [butonMetin, setButonMetin] = useState('');
-  const [butonUrl, setButonUrl] = useState('');
-  const [butonAcik, setButonAcik] = useState(false);
-  const [imzaModu, setImzaModu] = useState<'tam' | 'kisa' | 'yok'>('tam');
+  const [tema, setTema] = useState<PostaTasarimTema>(baslangic.tema ?? (baslangic.tur === 'yeni' ? 'kurumsal' : 'yanit'));
+  const [ustEtiket, setUstEtiket] = useState(baslangic.ustEtiket ?? '');
+  const [butonMetin, setButonMetin] = useState(baslangic.butonMetin ?? '');
+  const [butonUrl, setButonUrl] = useState(baslangic.butonUrl ?? '');
+  const [butonAcik, setButonAcik] = useState(!!(baslangic.butonMetin || baslangic.butonUrl));
+  const [imzaModu, setImzaModu] = useState<'tam' | 'kisa' | 'yok'>(baslangic.imzaModu ?? 'tam');
   const imza = imzaModu === 'tam';
   const [cevirAcik, setCevirAcik] = useState(false);
   const [cevirMesgul, setCevirMesgul] = useState(false);
@@ -155,7 +156,7 @@ export default function YazmaPaneli({
   const [zamanMesgul, setZamanMesgul] = useState(false);
 
   const [dosyalar, setDosyalar] = useState<File[]>(() => baslangicEkler ?? []);
-  const [iletEkleri, setIletEkleri] = useState(baslangic.kaynakEkSayisi > 0);
+  const [iletEkleri, setIletEkleri] = useState(baslangic.iletEkleri ?? baslangic.kaynakEkSayisi > 0);
   const [gonderiliyor, setGonderiliyor] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
   const dosyaRef = useRef<HTMLInputElement>(null);
@@ -223,6 +224,7 @@ export default function YazmaPaneli({
         hesapId,
         kime,
         cc,
+        bcc,
         konu,
         metin,
         guncelleme: new Date().toISOString(),
@@ -230,7 +232,7 @@ export default function YazmaPaneli({
       onTaslakDegisti?.();
     }, 2000);
     return () => window.clearTimeout(t);
-  }, [aktifTaslakId, hesapId, kime, cc, konu, metin, onTaslakDegisti]);
+  }, [aktifTaslakId, hesapId, kime, cc, bcc, konu, metin, onTaslakDegisti]);
 
   const aiCevirUygula = async (hedefDil: 'EN' | 'DE' | 'RU' | 'AR' | 'TR') => {
     if (cevirMesgul || (!konu.trim() && !metin.trim())) return;
@@ -615,7 +617,7 @@ export default function YazmaPaneli({
         cc: cc.trim() || undefined,
         bcc: bcc.trim() || undefined,
         konu: konu.trim(),
-        metin,
+        metin: `${metin}${kisaImzaEki}`,
         tema,
         ustEtiket: ustEtiket.trim() || undefined,
         butonMetin: butonMetin.trim() || undefined,
@@ -624,6 +626,9 @@ export default function YazmaPaneli({
         gonderimZamani: zamanIso,
       });
       setZamanMenuAcik(false);
+      // Zamanlanan ileti taslaklarda kalırsa ikinci kez gönderilebiliyordu
+      taslakSil(aktifTaslakId);
+      onTaslakDegisti?.();
       onZamanlandi(zamanIso);
     } catch (e) {
       setHata(e instanceof Error ? e.message : 'Zamanlanamadı.');
@@ -721,8 +726,6 @@ export default function YazmaPaneli({
     }
     if (imza) form.set('imza', '1');
     if (kisaImzaEki) form.set('metin', `${metin}${kisaImzaEki}`);
-    taslakSil(aktifTaslakId);
-    onTaslakDegisti?.();
     if (baslangic.kaynakId) {
       form.set('yanitlananId', String(baslangic.kaynakId));
       form.set('tur', baslangic.tur === 'ilet' ? 'ilet' : 'yanit');
@@ -732,16 +735,16 @@ export default function YazmaPaneli({
 
     // 8 saniyelik Geri Al (Undo Send) desteği
     if (onGecikmeliGonder) {
+      // Taslak, ileti gerçekten gidene kadar durur (sayfa yenilenirse yazılanlar kaybolmasın); gidince ana ekran siler
+      taslakKaydet({ id: aktifTaslakId, hesapId, kime, cc, bcc, konu, metin, guncelleme: new Date().toISOString() });
+      onTaslakDegisti?.();
       onGecikmeliGonder(form, {
         kime: kime.trim(),
         konu: konu.trim() || '(konusuz)',
-        geriTaslak: {
-          ...baslangic,
-          hesapId,
-          kime: kime.trim(),
-          cc: cc.trim(),
-          konu: konu.trim(),
-          metin,
+        paket: {
+          b: { ...baslangic, hesapId, kime: kime.trim(), cc: cc.trim(), bcc: bcc.trim(), konu: konu.trim(), metin, tema, ustEtiket, butonMetin, butonUrl, imzaModu, iletEkleri },
+          ekler: dosyalar,
+          taslakId: aktifTaslakId,
         },
       });
       return;
@@ -751,6 +754,8 @@ export default function YazmaPaneli({
     setHata(null);
     try {
       const y = await postaApi.gonder(form);
+      taslakSil(aktifTaslakId);
+      onTaslakDegisti?.();
       onGonderildi(y);
     } catch (err) {
       setHata(err instanceof Error ? err.message : 'Gönderilemedi.');

@@ -12,9 +12,11 @@ interface ProspectRow { id: number; name: string; city?: string | null; offer_pa
 const PACKAGE_LABEL: Record<string, string> = { start: 'Start', business: 'Business', premium: 'Premium' };
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
+const kurulumKaydiVar = (prospectId: number) => getRealInvoices().some((i) => i.prospectId === prospectId && i.kind !== 'monthly');
+
 export async function recordWonInvoice(prospectId: number): Promise<'created' | 'exists' | 'no-offer' | 'error'> {
   try {
-    if (getRealInvoices().some((i) => i.prospectId === prospectId && i.kind !== 'monthly')) return 'exists';
+    if (kurulumKaydiVar(prospectId)) return 'exists';
     const res = await runWebscout<{ rows?: ProspectRow[] }>(['query', '--id', String(prospectId), '--min-score', '0', '--limit', '1']);
     const p = res.rows?.[0];
     if (!p) return 'error';
@@ -23,6 +25,9 @@ export async function recordWonInvoice(prospectId: number): Promise<'created' | 
       await notify({ kind: 'won', title: 'Kazanıldı — teklif tutarı yok', body: `${p.name}: teklif girilmediği için muhasebe kaydı açılmadı; elle ekleyin.`, url: '/admin?m=muhasebe' }).catch(() => {});
       return 'no-offer';
     }
+    // Yukarıdaki sorgu sürerken aynı aday için başka istek kayıt açmış olabilir (çift tıklama). Buradan saveInvoice'a
+    // kadar bekleme (await) yoktur; araya başka istek giremez.
+    if (kurulumKaydiVar(prospectId)) return 'exists';
     const pkg = PACKAGE_LABEL[p.offer_package ?? ''] ?? p.offer_package ?? 'Web sitesi';
     const monthlyFee = Number(p.offer_monthly) > 0 ? Number(p.offer_monthly) : 0;
     const monthly = monthlyFee ? ` + ${monthlyFee} €/ay bakım (her ay ayrı kayıt)` : '';

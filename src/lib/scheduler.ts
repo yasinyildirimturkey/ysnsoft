@@ -15,6 +15,7 @@ import { createMonthlyRecords, markOverdue, overdueSummary } from '@/lib/won-inv
 import { createMonthlyReports } from '@/lib/customer-care';
 import { can } from '@/lib/roles';
 import { runWebscout, webscoutAvailability } from '@/lib/webscout';
+import { veriYedekle } from '@/lib/yedek';
 
 const DIR = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'scheduler');
 const TZ = 'Europe/Berlin';
@@ -168,14 +169,33 @@ ${w.hot.length ? `<p style="margin:0 0 6px"><b>Bu hafta önce bunlar</b> (demosu
   return { ...res, recipients: to.length };
 }
 
-interface Job { name: string; at: number; run: (day: string) => Promise<Record<string, unknown>> }
+/** Posta, kasa, iş verileri ve aday veritabanı. Biri başarısız olsa da diğeri denenir; eksik yedek hata sayılır ve ekibe bildirilir. */
+async function backupAll(day: string) {
+  const hatalar: string[] = [];
+  const sonuc: Record<string, unknown> = {};
+  try { sonuc.veri = veriYedekle(day); } catch (e) { hatalar.push(e instanceof Error ? e.message : 'veri yedeği alınamadı'); }
+  try {
+    const w = await backupWebscout(day);
+    sonuc.webscout = w;
+    if ('ok' in w && !w.ok) hatalar.push('aday veritabanı yedeği alınamadı');
+  } catch (e) { hatalar.push(e instanceof Error ? e.message : 'aday veritabanı yedeği alınamadı'); }
+  if (hatalar.length) {
+    const mesaj = hatalar.join('; ').slice(0, 280);
+    await notify({ kind: 'system', title: 'Gece yedeği alınamadı', body: mesaj, url: '/admin', key: `yedek:${day}` }, { push: false }).catch(() => {});
+    throw new Error(mesaj);
+  }
+  return sonuc;
+}
+
+/** `tekrar`: yinelenmesi zararsız iş; hata alırsa aynı gün en çok 3 kez denenir (e-posta gönderen işler bir kez çalışır). */
+interface Job { name: string; at: number; tekrar?: boolean; run: (day: string) => Promise<Record<string, unknown>> }
 const JOBS: Job[] = [
   { name: 'sabah-ozeti', at: 7 * 60 + 15, run: () => sendMorningSummary() },
-  { name: 'gece-yedek', at: 3 * 60, run: (day) => backupWebscout(day) },
+  { name: 'gece-yedek', at: 3 * 60, tekrar: true, run: (day) => backupAll(day) },
   // Kazanılan müşterilerin aylık bakım kaydı (ayda bir; her gün kontrol edilir, kaçmaz)
-  { name: 'aylik-bakim', at: 6 * 60, run: (day) => createMonthlyRecords(day) },
+  { name: 'aylik-bakim', at: 6 * 60, tekrar: true, run: (day) => createMonthlyRecords(day) },
   // Vadesi geçen tahsilatlar (sabah özetinden önce çalışır ki özet güncel olsun)
-  { name: 'vade-kontrol', at: 6 * 60 + 5, run: (day) => markOverdue(day) },
+  { name: 'vade-kontrol', at: 6 * 60 + 5, tekrar: true, run: (day) => markOverdue(day) },
   { name: 'yarin-plan', at: 18 * 60, run: (day) => suggestTomorrow(day) },
   // Pazartesi 07:30 haftalık patron raporu (diğer günler "pazartesi değil" diye atlanır)
   { name: 'haftalik-rapor', at: 7 * 60 + 30, run: (day) => sendWeeklyReport(day) },
@@ -214,6 +234,7 @@ async function sendPostaMorningBriefing(): Promise<Record<string, unknown>> {
   return { ...ozet, sent: r.sent };
 }
 
+const denemeler = new Map<string, number>();
 let running = false;
 async function tick() {
   if (running) return;
@@ -227,6 +248,10 @@ async function tick() {
         record(job.name, { ok: true, ...(await job.run(day)) });
       } catch (e) {
         record(job.name, { ok: false, error: e instanceof Error ? e.message.slice(0, 300) : 'hata' });
+        const anahtar = `${job.name}-${day}`;
+        const n = (denemeler.get(anahtar) ?? 0) + 1;
+        denemeler.set(anahtar, n);
+        if (job.tekrar && n < 3) fs.rmSync(path.join(DIR, `${anahtar}.done`), { force: true });
       }
     }
     cleanup();

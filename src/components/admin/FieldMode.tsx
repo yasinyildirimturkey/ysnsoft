@@ -98,7 +98,7 @@ function fmtDay(iso: string) {
 // Günün listesi her başarılı yüklemede saklanır; bağlantı koparsa bu kopya gösterilir.
 // Bağlantı yokken girilen ziyaret sonuçları kuyruğa alınır, internet gelince sırayla gönderilir.
 interface CachedDay { at: string; rows: FieldRow[] }
-interface QueuedVisit { id: number; name: string; body: Record<string, unknown>; at: string }
+interface QueuedVisit { id: number; name: string; body: Record<string, unknown>; at: string; hata?: string }
 interface TodayReminder { id: number; name: string; city: string; type: string; phone?: string | null; count?: number; at?: string | null }
 interface TodaySummary { today: string; today_planned: number; items: TodayReminder[]; total: number }
 
@@ -137,24 +137,32 @@ function readQueue(): QueuedVisit[] {
 function writeQueue(q: QueuedVisit[]) {
   try { if (q.length) localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); else localStorage.removeItem(QUEUE_KEY); } catch { /* yok say */ }
 }
+const ayni = (a: QueuedVisit, b: QueuedVisit) => a.id === b.id && a.at === b.at;
 function enqueue(v: QueuedVisit) { writeQueue([...readQueue(), v]); }
 
-/** Kuyruktakileri sırayla gönderir. Ağ hatasında durur (sonra yeniden denenir); sunucu reddederse o kayıt atılır. */
+/**
+ * Kuyruktakileri sırayla gönderir. Kayıt ancak sunucu kabul edince silinir: ağ/sunucu hatasında durur ve sonra yeniden
+ * denenir; sunucu kaydı geçersiz bulursa nedeni yazılıp kuyrukta tutulur (kullanıcı görüp kendisi kaldırır).
+ */
 async function flushQueue(): Promise<{ sent: number; left: number }> {
-  let q = readQueue();
   let sent = 0;
-  while (q.length) {
+  for (const v of readQueue()) {
+    if (v.hata) continue;
     try {
-      const res = await fetch('/api/admin/prospects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q[0].body) });
-      if (res.status === 401 || res.status === 403) break; // oturum kapalı: girişten sonra gönderilir
-      sent += res.ok ? 1 : 0;
+      const res = await fetch('/api/admin/prospects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v.body) });
+      const j = (await res.json().catch(() => null)) as { success?: boolean; error?: string } | null;
+      if (res.ok && j && j.success !== false) {
+        sent++;
+        writeQueue(readQueue().filter((x) => !ayni(x, v)));
+      } else if (res.ok || [400, 404, 409, 413, 422].includes(res.status)) {
+        if (res.ok && !j) break; // ara sayfa (ör. otel wifi girişi): kabul edilmiş sayılmaz
+        writeQueue(readQueue().map((x) => (ayni(x, v) ? { ...x, hata: j?.error || `Sunucu reddetti (${res.status})` } : x)));
+      } else break; // oturum kapalı ya da sunucu hatası: sonra yeniden denenir
     } catch {
       break; // hâlâ bağlantı yok
     }
-    q = q.slice(1);
-    writeQueue(q);
   }
-  return { sent, left: q.length };
+  return { sent, left: readQueue().length };
 }
 
 const isTodayStr = (d: string) => Boolean(d) && d === isoDay();
@@ -183,6 +191,7 @@ export default function FieldMode() {
 
   const [offlineAt, setOfflineAt] = useState<string | null>(null);
   const [queued, setQueued] = useState(0);
+  const [reddedilen, setReddedilen] = useState<QueuedVisit[]>([]);
   const [today, setToday] = useState<TodaySummary | null>(null);
   const [order, setOrder] = useState<LocalOrder | null>(null);
   const [suggestion, setSuggestion] = useState<{ city: string | null; stops: { id: number; name: string; kind: string; score: number }[] } | null>(null);
@@ -219,6 +228,7 @@ export default function FieldMode() {
   const flush = useCallback(async () => {
     const r = await flushQueue();
     setQueued(r.left);
+    setReddedilen(readQueue().filter((v) => v.hata));
     if (r.sent) void load(date);
   }, [date, load]);
 
@@ -384,9 +394,25 @@ export default function FieldMode() {
             İnternet yok: {new Date(offlineAt).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} itibarıyla kayıtlı liste gösteriliyor.
           </p>
         )}
-        {queued > 0 && (
+        {reddedilen.map((v) => (
+          <div key={`${v.id}-${v.at}`} role="alert" className="mt-2 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm px-3 py-2 flex items-center justify-between gap-3">
+            <span><b>{v.name}</b>: ziyaret sonucu kaydedilemedi ({v.hata}). Yeniden girin, sonra buradan kaldırın.</span>
+            <button
+              type="button"
+              className="shrink-0 font-semibold underline min-h-11"
+              onClick={() => {
+                writeQueue(readQueue().filter((x) => !ayni(x, v)));
+                setReddedilen((l) => l.filter((x) => !ayni(x, v)));
+                setQueued(readQueue().length);
+              }}
+            >
+              Kaldır
+            </button>
+          </div>
+        ))}
+        {queued > reddedilen.length && (
           <p role="status" className="p-3 rounded-xl bg-blue-50 text-blue-900 text-sm flex items-center justify-between gap-2">
-            <span>{queued} ziyaret sonucu telefonda bekliyor; internet gelince gönderilecek.</span>
+            <span>{queued - reddedilen.length} ziyaret sonucu telefonda bekliyor; internet gelince gönderilecek.</span>
             <button type="button" onClick={() => void flush()} className="font-semibold underline shrink-0">Şimdi dene</button>
           </p>
         )}

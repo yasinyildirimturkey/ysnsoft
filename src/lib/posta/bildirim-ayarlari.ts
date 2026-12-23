@@ -2,8 +2,8 @@
  * Kullanıcı bazlı Posta bildirim tercihleri (YALNIZCA SUNUCU).
  * Kayıt: data/posta-bildirim-ayarlari.json (kullanıcı e-posta → BildirimAyarlari).
  */
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 import type { BildirimAyarlari, PostaKategori } from '@/lib/posta/tipler';
 
 const DATA = path.join(/* turbopackIgnore: true */ process.cwd(), 'data');
@@ -23,7 +23,7 @@ const SAAT_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 function tumunuOku(): Record<string, BildirimAyarlari> {
   try {
-    const raw = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+    const raw = jsonOku<unknown>(FILE, {});
     return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, BildirimAyarlari>) : {};
   } catch {
     return {};
@@ -31,10 +31,7 @@ function tumunuOku(): Record<string, BildirimAyarlari> {
 }
 
 function tumunuYaz(harita: Record<string, BildirimAyarlari>) {
-  fs.mkdirSync(DATA, { recursive: true });
-  const tmp = `${FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(harita, null, 2));
-  fs.renameSync(tmp, FILE);
+  jsonYaz(FILE, harita, { bosluk: 2 });
 }
 
 export function ayarlariTemizle(g: Partial<BildirimAyarlari> | null | undefined): BildirimAyarlari {

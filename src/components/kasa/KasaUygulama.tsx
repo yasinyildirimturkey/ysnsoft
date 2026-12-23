@@ -5,6 +5,7 @@ import { AlertCircle, ArrowLeft, AtSign, Copy, CreditCard, ExternalLink, KeyRoun
 import { useOnay } from '@/components/posta/Pencere';
 import { KATEGORILER, type KasaAyar, type KasaIcerik, type KasaKategori, type KasaKaydi, type SifreliKayit } from '@/lib/kasa/tipler';
 import { kasaAc, kasaKur, kayitCoz, kayitSifrele, YanlisParola } from '@/lib/kasa/kripto';
+import { yedektenGeriYukle } from '@/lib/kasa/geri-yukle';
 import { KasaApiHatasi, kasaApi } from '@/lib/kasa/istemci';
 import KilitEkrani from './KilitEkrani';
 import KayitPenceresi, { guvenliAdres } from './KayitPenceresi';
@@ -154,11 +155,14 @@ export default function KasaUygulama() {
   useEffect(() => {
     if (asama !== 'acik') return;
     sonHareket.current = Date.now();
-    const hareket = () => {
-      sonHareket.current = Date.now();
-    };
     const denetle = () => {
-      if (Date.now() - sonHareket.current > KILIT_DK * 60_000) kilitle(`${KILIT_DK} dakika işlem yapılmadığı için kasa kilitlendi.`);
+      const doldu = Date.now() - sonHareket.current > KILIT_DK * 60_000;
+      if (doldu) kilitle(`${KILIT_DK} dakika işlem yapılmadığı için kasa kilitlendi.`);
+      return doldu;
+    };
+    // Uykudan uyanınca ilk tuş süreyi sıfırlamasın: önce sürenin dolup dolmadığına bakılır
+    const hareket = () => {
+      if (!denetle()) sonHareket.current = Date.now();
     };
     const olaylar = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
     olaylar.forEach((o) => window.addEventListener(o, hareket, { passive: true }));
@@ -207,6 +211,24 @@ export default function KasaUygulama() {
         eklenen += parca.length;
       }
       return eklenen;
+    },
+    [anahtar],
+  );
+
+  /** Yedekteki kayıtları geri yükler, ardından listeyi sunucudan tazeler (yarıda kalsa da ekran gerçeği göstersin). */
+  const geriYukle = useCallback(
+    async (girdiler: { id: string; icerik: KasaIcerik }[]) => {
+      if (!anahtar) throw new Error('Kasa kilitli.');
+      try {
+        return await yedektenGeriYukle(anahtar, girdiler);
+      } finally {
+        const y = await kasaApi.oku().catch(() => null);
+        if (y) {
+          const c = await hepsiniCoz(anahtar, y.kayitlar);
+          setKayitlar(c.kayitlar);
+          setBozuk(c.bozuk);
+        }
+      }
     },
     [anahtar],
   );
@@ -415,7 +437,7 @@ export default function KasaUygulama() {
       </main>
 
       {pencere?.tur === 'kayit' && <KayitPenceresi key={pencere.no} kayit={pencere.kayit} kapat={() => setPencere(null)} kaydet={kaydet} sil={(k) => void sil(k)} bildir={bildir} />}
-      {pencere?.tur === 'araclar' && <AraclarPenceresi ayar={ayar} anahtar={anahtar} kayitlar={kayitlar} kapat={() => setPencere(null)} topluEkle={topluEkle} ayarDegisti={setAyar} bildir={bildir} />}
+      {pencere?.tur === 'araclar' && <AraclarPenceresi ayar={ayar} anahtar={anahtar} kayitlar={kayitlar} kapat={() => setPencere(null)} topluEkle={topluEkle} geriYukle={geriYukle} ayarDegisti={setAyar} bildir={bildir} />}
       {onayPenceresi}
       <Bildirim duyuru={duyuru} kapat={duyuruKapat} />
     </div>

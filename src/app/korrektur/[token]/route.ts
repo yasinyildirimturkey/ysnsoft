@@ -61,7 +61,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
   const d = await load(token);
   if (!d) return notFound();
   if (rateLimit('korrektur', clientKey(request), 5, 60 * 60_000)) return view(token, d.biz.name, d.texts, false, 'Zu viele Versuche. Bitte rufen Sie uns an.', d.brand);
-  const f = await formBody(request);
+  // 60 metin × 2 alan; kodlanmış ü/ö/ä altı karakter tutar. Kısa sınır, uzun formda müşterinin yazdıklarını kesiyordu
+  const f = await formBody(request, 1_000_000);
   const known = new Set(d.texts);
   const changes: { from: string; to: string }[] = [];
   for (let i = 0; i < 80; i++) {

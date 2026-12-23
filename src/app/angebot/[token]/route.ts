@@ -1,5 +1,5 @@
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 import { clientKey } from '@/lib/admin-auth';
 import { notify } from '@/lib/notifications';
 import { bizForToken, contact, esc, formBody, notFound, page } from '@/lib/public-pages';
@@ -90,10 +90,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
     message: clip(f.get('message'), 1500), offer: { package: found.biz.offer_package, setup: found.biz.offer_setup, monthly: found.biz.offer_monthly, addons: found.biz.offer_addons ?? null },
   };
   try {
-    let list: unknown[] = [];
-    try { list = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { /* ilk kayıt */ }
-    fs.mkdirSync(path.dirname(FILE), { recursive: true });
-    fs.writeFileSync(FILE, JSON.stringify([entry, ...(Array.isArray(list) ? list : [])].slice(0, 500), null, 2));
+    const list = jsonOku<unknown>(FILE, []);
+    jsonYaz(FILE, [entry, ...(Array.isArray(list) ? list : [])].slice(0, 500), { bosluk: 2 });
   } catch {
     return view(token, false, 'Ihre Nachricht konnte nicht gespeichert werden. Bitte rufen Sie uns an.');
   }

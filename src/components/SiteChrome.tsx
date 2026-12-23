@@ -12,23 +12,23 @@ export function JsonLd({ data }: { data: unknown }) {
 }
 
 const T = {
-  tr: { nav: 'Ana menü', services: 'Hizmetler', projects: 'Projeler', blog: 'Blog', login: 'Giriş', quote: 'Teklif Al', crumbs: 'Sayfa yolu',
+  tr: { privacy: 'Gizlilik ve KVKK', nav: 'Ana menü', services: 'Hizmetler', projects: 'Projeler', blog: 'Blog', login: 'Giriş', quote: 'Teklif Al', quoteShort: 'Teklif', crumbs: 'Sayfa yolu',
     ctaTopic: (t: string) => `${t} benzeri bir proje mi düşünüyorsunuz?`, ctaTitle: 'Projenizi konuşalım',
     ctaLead: 'İhtiyacınızı yazın veya arayın; kapsamı birlikte netleştirip size yazılı teklif gönderelim.', whatsapp: 'WhatsApp ile yazın',
     tagline: 'Kurumsal web siteleri, SaaS ürünleri ve özel yazılım.', place: CONTACT.place, home: 'Ana Sayfa', allProjects: 'Tüm Projeler', llms: 'Yapay zekâ özeti (llms.txt)' },
-  en: { nav: 'Main menu', services: 'Services', projects: 'Projects', blog: 'Blog', login: 'Sign in', quote: 'Get a quote', crumbs: 'Breadcrumb',
+  en: { privacy: 'Privacy', nav: 'Main menu', services: 'Services', projects: 'Projects', blog: 'Blog', login: 'Sign in', quote: 'Get a quote', quoteShort: 'Quote', crumbs: 'Breadcrumb',
     ctaTopic: (t: string) => `Planning a project like ${t}?`, ctaTitle: 'Let’s talk about your project',
     ctaLead: 'Write or call us; we will clarify the scope together and send you a written quote.', whatsapp: 'Message us on WhatsApp',
     tagline: 'Corporate websites, SaaS products and custom software.', place: 'Pendik, Istanbul, Turkey', home: 'Home', allProjects: 'All projects', llms: 'AI summary (llms.txt)' },
-  de: { nav: 'Hauptmenü', services: 'Leistungen', projects: 'Projekte', blog: 'Blog', login: 'Anmelden', quote: 'Angebot anfragen', crumbs: 'Seitenpfad',
+  de: { privacy: 'Datenschutz', nav: 'Hauptmenü', services: 'Leistungen', projects: 'Projekte', blog: 'Blog', login: 'Anmelden', quote: 'Angebot anfragen', quoteShort: 'Angebot', crumbs: 'Seitenpfad',
     ctaTopic: (t: string) => `Ein Projekt wie ${t} geplant?`, ctaTitle: 'Sprechen wir über Ihr Projekt',
     ctaLead: 'Schreiben oder rufen Sie uns an; wir klären den Umfang und senden Ihnen ein schriftliches Angebot.', whatsapp: 'Per WhatsApp schreiben',
     tagline: 'Websites, SaaS-Produkte und individuelle Software.', place: 'Pendik, Istanbul, Türkei', home: 'Startseite', allProjects: 'Alle Projekte', llms: 'KI-Zusammenfassung (llms.txt)' },
-  ru: { nav: 'Главное меню', services: 'Услуги', projects: 'Проекты', blog: 'Блог', login: 'Вход', quote: 'Запросить предложение', crumbs: 'Навигационная цепочка',
+  ru: { privacy: 'Конфиденциальность', nav: 'Главное меню', services: 'Услуги', projects: 'Проекты', blog: 'Блог', login: 'Вход', quote: 'Запросить предложение', quoteShort: 'Заявка', crumbs: 'Навигационная цепочка',
     ctaTopic: (t: string) => `Планируете проект, похожий на ${t}?`, ctaTitle: 'Давайте обсудим ваш проект',
     ctaLead: 'Напишите или позвоните нам: вместе уточним объём работ, и мы пришлём вам письменное предложение.', whatsapp: 'Написать в WhatsApp',
     tagline: 'Корпоративные сайты, SaaS-продукты и разработка ПО на заказ.', place: 'Пендик, Стамбул, Турция', home: 'Главная', allProjects: 'Все проекты', llms: 'Сводка для ИИ (llms.txt)' },
-  ar: { nav: 'القائمة الرئيسية', services: 'الخدمات', projects: 'المشاريع', blog: 'المدونة', login: 'دخول', quote: 'اطلب عرض سعر', crumbs: 'مسار الصفحة',
+  ar: { privacy: 'الخصوصية', nav: 'القائمة الرئيسية', services: 'الخدمات', projects: 'المشاريع', blog: 'المدونة', login: 'دخول', quote: 'اطلب عرض سعر', quoteShort: 'عرض سعر', crumbs: 'مسار الصفحة',
     ctaTopic: (t: string) => `هل تخطط لمشروع مشابه لـ ${t}؟`, ctaTitle: 'لنتحدث عن مشروعك',
     ctaLead: 'راسلنا أو اتصل بنا، وسنحدد معًا نطاق العمل ثم نرسل إليك عرض سعر مكتوبًا.', whatsapp: 'راسلنا عبر واتساب',
     tagline: 'مواقع مؤسسية ومنتجات SaaS وبرمجيات مخصصة.', place: 'بنديك، إسطنبول، تركيا', home: 'الرئيسية', allProjects: 'جميع المشاريع', llms: 'ملخص للذكاء الاصطناعي (llms.txt)' },
@@ -59,7 +59,7 @@ export function SiteHeader({ lang = 'tr' }: { lang?: Locale }) {
           <Link href={servicesHref(lang)} className="hidden md:inline px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F] transition-colors">
             {t.services}
           </Link>
-          <Link href={localePath(lang, '/projeler')} className="px-2.5 sm:px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F] transition-colors">
+          <Link href={localePath(lang, '/projeler')} className="max-[359px]:hidden px-2.5 sm:px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F] transition-colors">
             {t.projects}
           </Link>
           <Link href={localePath(lang, '/blog')} className="hidden sm:inline px-3 py-2 rounded-full hover:bg-black/[0.05] hover:text-[#1D1D1F] transition-colors">
@@ -70,10 +70,11 @@ export function SiteHeader({ lang = 'tr' }: { lang?: Locale }) {
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-[#1D1D1F] font-semibold border border-black/[0.12] hover:border-[#0071E3]/45 hover:bg-[#F5F5F7] transition-colors whitespace-nowrap"
           >
             <LogIn className="w-3.5 h-3.5 text-[#0071E3]" aria-hidden="true" />
-            <span>{t.login}</span>
+            <span className="sr-only sm:not-sr-only">{t.login}</span>
           </Link>
           <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="apple-pill-btn px-3.5 sm:px-4 py-2 text-[13px] font-semibold whitespace-nowrap">
-            {t.quote}
+            <span className="sm:hidden">{t.quoteShort}</span>
+            <span className="hidden sm:inline">{t.quote}</span>
           </a>
         </nav>
       </div>
@@ -176,6 +177,7 @@ export function SiteFooter({ lang = 'tr', languagePaths }: { lang?: Locale; lang
             <Link href={servicesHref(lang)} className="hover:underline">{t.services}</Link>
             <Link href={localePath(lang, '/projeler')} className="hover:underline">{t.allProjects}</Link>
             <Link href={localePath(lang, '/blog')} className="hover:underline">{t.blog}</Link>
+            <Link href={localePath(lang, '/gizlilik')} className="hover:underline">{t.privacy}</Link>
             <a href="/llms.txt" className="hover:underline">{t.llms}</a>
           </div>
           <LanguageSwitcher locale={lang} paths={languagePaths} variant="inline" label={LANG_LABEL[lang]} className="mt-4 text-[#6E6E73] text-xs" />

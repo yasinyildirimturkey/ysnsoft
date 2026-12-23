@@ -9,6 +9,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 const DATA = path.join(/* turbopackIgnore: true */ process.cwd(), 'data');
 const VAPID_FILE = path.join(DATA, 'push-vapid.json');
@@ -30,17 +31,14 @@ export interface PushSubscriptionRecord {
 }
 
 function writeJson(file: string, value: unknown) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(value, null, 1));
-  fs.renameSync(tmp, file);
+  jsonYaz(file, value, { onemsiz: true });
 }
 
 /** VAPID anahtarı (yoksa üretir). publicKey: tarayıcının istediği ham 65 baytlık nokta (base64url). */
 export function vapidKeys(): Vapid {
   try {
-    const v = JSON.parse(fs.readFileSync(VAPID_FILE, 'utf8')) as Vapid;
-    if (v.publicKey && v.privateKey) return v;
+    const v = jsonOku<Vapid | null>(VAPID_FILE, null);
+    if (v?.publicKey && v.privateKey) return v;
   } catch { /* ilk kullanım */ }
   const ecdh = crypto.createECDH('prime256v1');
   ecdh.generateKeys();
@@ -97,7 +95,7 @@ export function encryptPayload(payload: Buffer, uaPublicB64: string, authB64: st
 
 // ── Abonelikler ──
 export function listSubscriptions(): PushSubscriptionRecord[] {
-  try { return JSON.parse(fs.readFileSync(SUBS_FILE, 'utf8')) as PushSubscriptionRecord[]; } catch { return []; }
+  return jsonOku<PushSubscriptionRecord[]>(SUBS_FILE, []);
 }
 function saveSubscriptions(list: PushSubscriptionRecord[]) { writeJson(SUBS_FILE, list); }
 

@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: hreflangMap(langs) },
       }));
     }),
+    ...localized('/gizlilik', 0.3, CONTENT_UPDATED, 'yearly'),
     ...localized('/blog', 0.7, BLOG_POSTS[0]?.isoDate ?? CONTENT_UPDATED, 'weekly'),
     ...BLOG_POSTS.flatMap((p) => localized(`/blog/${p.slug}`, 0.6, p.isoDate, 'yearly')),
     // Almanca şehir + sektör sayfaları: yalnız Impressum/Datenschutz tanımlanıp indeksleme açılınca

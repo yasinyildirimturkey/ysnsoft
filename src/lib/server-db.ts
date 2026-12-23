@@ -1,41 +1,15 @@
-import fs from 'fs';
 import path from 'path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
-function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-}
-
 function readJsonFile<T>(filename: string, defaultData: T): T {
-  ensureDataDir();
-  const filePath = path.join(DATA_DIR, filename);
-  if (!fs.existsSync(filePath)) {
-    try {
-      fs.writeFileSync(filePath, JSON.stringify(defaultData, null, 2), 'utf-8');
-    } catch (e) {
-      console.error(`Failed to write initial ${filename}:`, e);
-    }
-    return defaultData;
-  }
-  try {
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(raw) as T;
-  } catch (e) {
-    console.error(`Error reading ${filename}:`, e);
-    return defaultData;
-  }
+  return jsonOku(path.join(DATA_DIR, filename), defaultData);
 }
 
 function writeJsonFile<T>(filename: string, data: T): boolean {
-  ensureDataDir();
-  const filePath = path.join(DATA_DIR, filename);
   try {
-    const tmpPath = filePath + '.tmp';
-    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
-    fs.renameSync(tmpPath, filePath);
+    jsonYaz(path.join(DATA_DIR, filename), data, { bosluk: 2 });
     return true;
   } catch (e) {
     console.error(`Error writing ${filename}:`, e);

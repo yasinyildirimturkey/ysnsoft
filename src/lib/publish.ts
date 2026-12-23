@@ -9,6 +9,7 @@ import { spawn } from 'node:child_process';
 import dns from 'node:dns/promises';
 import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 const DATA = path.join(/* turbopackIgnore: true */ process.cwd(), 'data');
 const SITES_FILE = path.join(DATA, 'published-sites.json');
@@ -70,12 +71,8 @@ export function gate(cmd: string, dir?: string, timeoutMs = 120_000): Promise<{ 
 // ── Kayıtlar ──
 
 export interface Published { prospectId: number; domain: string; at: string; by: string }
-const readJson = <T,>(f: string, d: T): T => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) as T; } catch { return d; } };
-const writeJson = (f: string, v: unknown) => {
-  fs.mkdirSync(DATA, { recursive: true });
-  fs.writeFileSync(`${f}.tmp`, JSON.stringify(v, null, 1));
-  fs.renameSync(`${f}.tmp`, f);
-};
+const readJson = jsonOku;
+const writeJson = (f: string, v: unknown) => jsonYaz(f, v);
 
 export const publishedOf = (id: number) => readJson<Published[]>(SITES_FILE, []).find((p) => p.prospectId === id) ?? null;
 export function savePublished(p: Published) {

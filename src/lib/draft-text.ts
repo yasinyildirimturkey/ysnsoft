@@ -35,6 +35,8 @@ export function editableTexts(html: string, limit = 60): string[] {
   const list: string[] = [];
   for (const s of segments(body)) {
     const words = s.text.split(' ').filter((w) => /\p{L}/u.test(w)).length;
+    // Yayında Impressum/Datenschutz bağlantılarına dönüşen satır düzenlemeye açılmaz (yasal zorunluluk)
+    if (/Impressum und Datenschutz folgen/i.test(s.text)) continue;
     if (!s.isText || words < 3 || /vorher|nachher/i.test(s.text) || seen.has(s.text)) continue;
     seen.add(s.text);
     list.push(s.text);

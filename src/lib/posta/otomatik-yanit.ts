@@ -3,8 +3,8 @@
  * - Ayarlar: data/posta-otomatik-yanit.json
  * - Döngü koruması: aynı (hesapId + gönderen) için 24 saatte en fazla 1 yanıt; noreply/bülten/kendi adreslerimiz hariç.
  */
-import fs from 'node:fs';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 import type { OtomatikYanitAyari } from '@/lib/posta/tipler';
 import { postaGonder } from '@/lib/posta/gonder';
 import { hesapKaydi, hesapKayitlari } from '@/lib/posta/depo';
@@ -18,7 +18,7 @@ const YANIT_YASAK_RE =
 
 function okuHarita(): Record<string, OtomatikYanitAyari> {
   try {
-    const raw = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+    const raw = jsonOku<unknown>(FILE, {});
     return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, OtomatikYanitAyari>) : {};
   } catch {
     return {};
@@ -26,10 +26,7 @@ function okuHarita(): Record<string, OtomatikYanitAyari> {
 }
 
 function yazJson(file: string, val: unknown) {
-  fs.mkdirSync(DATA, { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(val, null, 2));
-  fs.renameSync(tmp, file);
+  jsonYaz(file, val, { bosluk: 2, onemsiz: file === LOG_FILE });
 }
 
 export function otomatikYanitListesi(): OtomatikYanitAyari[] {
@@ -57,7 +54,7 @@ export function otomatikYanitKaydet(g: Partial<OtomatikYanitAyari> & { hesapId: 
 
 function logOku(): Record<string, number> {
   try {
-    const raw = JSON.parse(fs.readFileSync(LOG_FILE, 'utf8'));
+    const raw = jsonOku<unknown>(LOG_FILE, {});
     return raw && typeof raw === 'object' ? (raw as Record<string, number>) : {};
   } catch {
     return {};

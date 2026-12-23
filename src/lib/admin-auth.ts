@@ -10,6 +10,7 @@
  * Yetki matrisi `src/lib/roles.ts` içindedir.
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { isIP } from 'node:net';
 import { NextResponse } from 'next/server';
 import { authenticateUser, findUserById } from '@/lib/admin-users';
 import { can, type AccessLevel, type AdminModule, type AdminRole } from '@/lib/roles';
@@ -102,7 +103,7 @@ function readCookie(request: Request, name: string): string | null {
   for (const part of header.split(';')) {
     const eq = part.indexOf('=');
     if (eq > -1 && part.slice(0, eq).trim() === name) {
-      return decodeURIComponent(part.slice(eq + 1).trim());
+      try { return decodeURIComponent(part.slice(eq + 1).trim()); } catch { return null; } // bozuk çerez = çerez yok
     }
   }
   return null;
@@ -171,27 +172,44 @@ const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_WINDOW_MS = 3 * 60 * 1000;
 const failedAttempts = new Map<string, { count: number; resetAt: number }>();
 
+/** Adres öğrenilemediğinde dönen anahtar (bütün ziyaretçiler ortak): buna göre kimse kilitlenmez, bkz. rate-limit.ts */
+export const BILINMEYEN_ISTEMCI = 'unknown';
+
+/**
+ * İstemcinin adresi. X-Forwarded-For'un BAŞINI ziyaretçi kendisi yazabilir; güvenilen değer, kendi vekilimizin
+ * (iisnode, web.config enableXFF) sona eklediğidir. Önüne CDN / ikinci vekil konursa VEKIL_SAYISI=2 yapılmalıdır.
+ */
 export function clientKey(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  return forwarded?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const zincir = (request.headers.get('x-forwarded-for') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  const vekil = Math.max(1, Number(process.env.VEKIL_SAYISI) || 1);
+  let adres = zincir.length ? zincir[Math.max(0, zincir.length - vekil)] : '';
+  adres = adres.replace(/^\[([^\]]+)\](?::\d+)?$/, '$1').replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1').replace(/^::ffff:(?=\d+\.)/i, '').toLowerCase();
+  if (!isIP(adres)) return BILINMEYEN_ISTEMCI;
+  if (isIP(adres) === 4) return adres;
+  // IPv6: bir abone genelde bütün /64 bloğunu kullanır; adres değiştirerek sınır aşılmasın
+  const [bas, son = ''] = adres.split('%')[0].split('::');
+  const sol = bas ? bas.split(':') : [];
+  const sag = son ? son.split(':') : [];
+  const tam = adres.includes('::') ? [...sol, ...Array(Math.max(0, 8 - sol.length - sag.length)).fill('0'), ...sag] : sol;
+  return `${tam.slice(0, 4).map((h) => parseInt(h, 16).toString(16)).join(':')}::/64`;
 }
 
 /** Kilitliyse kalan süreyi saniye olarak, değilse 0 döner. */
-export function lockedForSeconds(key: string): number {
+export function lockedForSeconds(key: string, max = MAX_FAILED_ATTEMPTS): number {
   const entry = failedAttempts.get(key);
   if (!entry) return 0;
   if (entry.resetAt <= Date.now()) {
     failedAttempts.delete(key);
     return 0;
   }
-  return entry.count >= MAX_FAILED_ATTEMPTS ? Math.ceil((entry.resetAt - Date.now()) / 1000) : 0;
+  return entry.count >= max ? Math.ceil((entry.resetAt - Date.now()) / 1000) : 0;
 }
 
-export function recordFailedAttempt(key: string): void {
+export function recordFailedAttempt(key: string, windowMs = LOCK_WINDOW_MS): void {
   const now = Date.now();
   const entry = failedAttempts.get(key);
   if (!entry || entry.resetAt <= now) {
-    failedAttempts.set(key, { count: 1, resetAt: now + LOCK_WINDOW_MS });
+    failedAttempts.set(key, { count: 1, resetAt: now + windowMs });
   } else {
     entry.count += 1;
   }

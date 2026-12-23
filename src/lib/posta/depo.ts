@@ -1,11 +1,11 @@
 /**
- * Posta Merkezi deposu (YALNIZCA SUNUCU): node:sqlite, data/posta/posta.db; ekler data/posta/ekler/ altÄ±nda.
+ * Posta Merkezi deposu (YALNIZCA SUNUCU): node:sqlite, data/posta/posta.db; ekler data/posta/ekler/ altında.
  *
- * - BÃ¼tÃ¼n SQL parametrelidir; LIKE aramasÄ±nda % ve _ kaÃ§Ä±ÅŸlanÄ±r.
- * - Liste sorgularÄ± gÃ¶vde (metin/html) kolonlarÄ±nÄ± HÄ°Ã‡ seÃ§mez; Ã¶nizleme iÃ§e alÄ±rken ayrÄ±ca yazÄ±lÄ±r.
- * - iisnode birden Ã§ok sÃ¼reÃ§ aÃ§abilir: WAL + busy_timeout, (hesap_id, message_id) tekil dizini Ã§ift kaydÄ± sÃ¼reÃ§ler arasÄ±nda da Ã¶nler.
- * - Diskteki ek adlarÄ±nÄ± biz Ã¼retiriz (UUID); gÃ¶nderenin dosya adÄ± yalnÄ±z veritabanÄ±nda durur, yol olarak hiÃ§ kullanÄ±lmaz.
- * - POSTA_VERI_DIZINI ortam deÄŸiÅŸkeni yalnÄ±z sÄ±nama iÃ§indir (duman testi geÃ§ici klasÃ¶r kullanÄ±r).
+ * - Bütün SQL parametrelidir; LIKE aramasında % ve _ kaçışlanır.
+ * - Liste sorguları gövde (metin/html) kolonlarını HİÇ seçmez; önizleme içe alırken ayrıca yazılır.
+ * - iisnode birden çok süreç açabilir: WAL + busy_timeout, (hesap_id, message_id) tekil dizini çift kaydı süreçler arasında da önler.
+ * - Diskteki ek adlarını biz üretiriz (UUID); gönderenin dosya adı yalnız veritabanında durur, yol olarak hiç kullanılmaz.
+ * - POSTA_VERI_DIZINI ortam değişkeni yalnız sınama içindir (duman testi geçici klasör kullanır).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS kategori_kurallari (
 CREATE TABLE IF NOT EXISTS posta_sablonlari (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   ad TEXT NOT NULL,
-  kategori TEXT NOT NULL DEFAULT 'Ã–zel',
+  kategori TEXT NOT NULL DEFAULT 'Özel',
   tema TEXT NOT NULL DEFAULT 'kurumsal',
   ust_etiket TEXT,
   konu TEXT NOT NULL DEFAULT '',
@@ -171,7 +171,7 @@ CREATE TABLE IF NOT EXISTS rehber_kisiler (
   email TEXT NOT NULL UNIQUE,
   sirket TEXT,
   telefon TEXT,
-  grup TEXT NOT NULL DEFAULT 'MÃ¼ÅŸteri',
+  grup TEXT NOT NULL DEFAULT 'Müşteri',
   vip INTEGER NOT NULL DEFAULT 0,
   site TEXT,
   notlar TEXT,
@@ -211,7 +211,7 @@ CREATE TABLE IF NOT EXISTS posta_takvim_ayarlari (
 );
 `;
 
-/** VeritabanÄ± baÄŸlantÄ±sÄ± (sÃ¼reÃ§ baÅŸÄ±na tek; ilk aÃ§Ä±lÄ±ÅŸta ÅŸema kurulur). */
+/** Veritabanı bağlantısı (süreç başına tek; ilk açılışta şema kurulur). */
 export function vt(): DatabaseSync {
   const yol = path.join(veriDizini(), 'posta.db');
   if (db && dbYolu === yol) return db;
@@ -221,7 +221,10 @@ export function vt(): DatabaseSync {
   const yeni = new DatabaseSync(yol);
   yeni.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON;');
   yeni.exec(SEMA);
-  // Mevcut veritabanlarÄ± iÃ§in gÃ¼venli geÃ§iÅŸ: hesap sÄ±ralama kolonu (sira)
+  // Eski sürüm varsayılan kategori/grup adlarını bozuk kodlamayla yazmıştı ("Özel", "Müşteri"): kayıtlar düzeltilir
+  yeni.prepare('UPDATE posta_sablonlari SET kategori = ? WHERE kategori = ?').run('Özel', '\u00c3\u2013zel');
+  yeni.prepare('UPDATE rehber_kisiler SET grup = ? WHERE grup = ?').run('Müşteri', 'M\u00c3\u00bc\u00c5\u0178teri');
+  // Mevcut veritabanları için güvenli geçiş: hesap sıralama kolonu (sira)
   const kolonlar = yeni.prepare('PRAGMA table_info(hesaplar)').all().map((c) => String(c.name));
   if (!kolonlar.includes('sira')) {
     yeni.exec('ALTER TABLE hesaplar ADD COLUMN sira INTEGER NOT NULL DEFAULT 0');
@@ -238,7 +241,7 @@ export function vt(): DatabaseSync {
   if (!etkKolonlar.includes('tampon_dk')) yeni.exec('ALTER TABLE posta_etkinlikler ADD COLUMN tampon_dk INTEGER');
   if (!etkKolonlar.includes('katilimcilar')) yeni.exec('ALTER TABLE posta_etkinlikler ADD COLUMN katilimcilar TEXT');
   if (!etkKolonlar.includes('durum')) yeni.exec("ALTER TABLE posta_etkinlikler ADD COLUMN durum TEXT NOT NULL DEFAULT 'PLANLANDI'");
-  // Mevcut veritabanlarÄ± iÃ§in gÃ¼venli geÃ§iÅŸ: iletiler kategori & hatÄ±rlatma kolonlarÄ±
+  // Mevcut veritabanları için güvenli geçiş: iletiler kategori & hatırlatma kolonları
   const iletiKolonlari = yeni.prepare('PRAGMA table_info(iletiler)').all().map((c) => String(c.name));
   if (!iletiKolonlari.includes('kategori')) yeni.exec('ALTER TABLE iletiler ADD COLUMN kategori TEXT');
   if (!iletiKolonlari.includes('kategori_kaynak')) yeni.exec('ALTER TABLE iletiler ADD COLUMN kategori_kaynak TEXT');
@@ -252,19 +255,19 @@ export function vt(): DatabaseSync {
   if (!silinenKolonlari.includes('sunucu_bekliyor')) yeni.exec('ALTER TABLE silinenler ADD COLUMN sunucu_bekliyor INTEGER NOT NULL DEFAULT 0');
   db = yeni;
   dbYolu = yol;
-  // HenÃ¼z sÄ±nÄ±flanmamÄ±ÅŸ mevcut gelen iletileri bir kerede otomatik tasnif et
+  // Henüz sınıflanmamış mevcut gelen iletileri bir kerede otomatik tasnif et
   kategorisizleriSinifla();
   return yeni;
 }
 
-/** SÄ±nama iÃ§in: baÄŸlantÄ±yÄ± kapat (geÃ§ici klasÃ¶r silinebilsin). */
+/** Sınama için: bağlantıyı kapat (geçici klasör silinebilsin). */
 export function vtKapat() {
   if (db) { try { db.close(); } catch { /* yok say */ } }
   db = null;
   dbYolu = '';
 }
 
-/** Birden Ã§ok yazmayÄ± tek iÅŸlemde yapar. */
+/** Birden çok yazmayı tek işlemde yapar. */
 export function islem<T>(fn: () => T): T {
   const d = vt();
   d.exec('BEGIN IMMEDIATE');
@@ -282,9 +285,9 @@ const simdi = () => new Date().toISOString();
 const sayi = (v: unknown) => Number(v ?? 0);
 const metinYaDaNull = (v: unknown) => (v === null || v === undefined ? null : String(v));
 
-// â”€â”€ Hesaplar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Hesaplar ─────────────────────────────────────────────────
 
-/** Sunucu iÃ§i hesap kaydÄ± (ÅŸifreli parolalarla). TarayÄ±cÄ±ya ASLA bu biÃ§imde dÃ¶nmez: `hesapGenel` kullanÄ±n. */
+/** Sunucu içi hesap kaydı (şifreli parolalarla). Tarayıcıya ASLA bu biçimde dönmez: `hesapGenel` kullanın. */
 export interface HesapKaydi {
   id: number;
   etiket: string;
@@ -350,7 +353,7 @@ export function hesapKayitlari(yalnizAktif = false): HesapKaydi[] {
   return rows.map((r) => hesapSatiri(r as Record<string, unknown>));
 }
 
-/** Hesap baÅŸÄ±na gelen kutusu okunmamÄ±ÅŸ sayÄ±sÄ±. */
+/** Hesap başına gelen kutusu okunmamış sayısı. */
 export function okunmamisSayaclari(): Record<number, number> {
   const rows = vt().prepare('SELECT hesap_id, COUNT(*) AS n FROM iletiler WHERE gelen = 1 AND arsiv = 0 AND cop = 0 AND okundu = 0 GROUP BY hesap_id').all();
   const out: Record<number, number> = {};
@@ -359,8 +362,8 @@ export function okunmamisSayaclari(): Record<number, number> {
 }
 
 /**
- * YalnÄ±zca Ã–nemli (IS, MUSTERI, FINANS, GUNCELLEME veya sÄ±nÄ±flanmamÄ±ÅŸ) okunmamÄ±ÅŸ gelen ileti sayÄ±sÄ±.
- * Mobilde uygulama ikonu sayacÄ± (App Badge) iÃ§in kullanÄ±lÄ±r; bildirimde kapatÄ±lan hesaplar hariÃ§ tutulabilir.
+ * Yalnızca Önemli (IS, MUSTERI, FINANS, GUNCELLEME veya sınıflanmamış) okunmamış gelen ileti sayısı.
+ * Mobilde uygulama ikonu sayacı (App Badge) için kullanılır; bildirimde kapatılan hesaplar hariç tutulabilir.
  */
 export function onemliOkunmamisSayisi(kapaliHesaplar: number[] = []): number {
   const kapali = kapaliHesaplar.filter((n) => Number.isInteger(n) && n > 0);
@@ -375,7 +378,7 @@ export function onemliOkunmamisSayisi(kapaliHesaplar: number[] = []): number {
   return sayi(row?.n);
 }
 
-/** TarayÄ±cÄ±ya dÃ¶nen biÃ§im: parola yok, yalnÄ±z `...ParolaVar`. */
+/** Tarayıcıya dönen biçim: parola yok, yalnız `...ParolaVar`. */
 export function hesapGenel(h: HesapKaydi, okunmamis = 0): PostaHesap {
   return {
     id: h.id, etiket: h.etiket, email: h.email, gonderenAd: h.gonderenAd, renk: h.renk,
@@ -401,7 +404,7 @@ export function hesapEkle(h: HesapYazimi): number {
     const adet = sayi(d.prepare('SELECT COUNT(*) AS n FROM hesaplar').get()?.n);
     const sonSira = sayi(d.prepare('SELECT COALESCE(MAX(sira), 0) AS m FROM hesaplar').get()?.m);
     const renk = h.renk || HESAP_RENKLERI[adet % HESAP_RENKLERI.length];
-    // Ä°lk hesap kendiliÄŸinden varsayÄ±lan olur
+    // İlk hesap kendiliğinden varsayılan olur
     const varsayilan = h.varsayilan || adet === 0;
     if (varsayilan) d.prepare('UPDATE hesaplar SET varsayilan = 0').run();
     const r = d.prepare(`INSERT INTO hesaplar (etiket, email, gonderen_ad, renk, imap_host, imap_port, imap_secure, imap_user, imap_pass,
@@ -414,7 +417,7 @@ export function hesapEkle(h: HesapYazimi): number {
   });
 }
 
-/** GÃ¼nceller; `...PassSifreli` verilmezse kayÄ±tlÄ± parola korunur. */
+/** Günceller; `...PassSifreli` verilmezse kayıtlı parola korunur. */
 export function hesapGuncelle(id: number, h: HesapYazimi): void {
   islem(() => {
     const d = vt();
@@ -429,7 +432,7 @@ export function hesapGuncelle(id: number, h: HesapYazimi): void {
   });
 }
 
-/** HesaplarÄ±n gÃ¶rÃ¼ntÃ¼lenme sÄ±rasÄ±nÄ± kalÄ±cÄ± olarak gÃ¼nceller. */
+/** Hesapların görüntülenme sırasını kalıcı olarak günceller. */
 export function hesapSiraKaydet(idler: number[]): void {
   if (!idler.length) return;
   islem(() => {
@@ -439,7 +442,7 @@ export function hesapSiraKaydet(idler: number[]): void {
   });
 }
 
-/** HesabÄ± ve yereldeki bÃ¼tÃ¼n iletilerini/eklerini siler (sunucudaki kutuya dokunulmaz). */
+/** Hesabı ve yereldeki bütün iletilerini/eklerini siler (sunucudaki kutuya dokunulmaz). */
 export function hesapSil(id: number): boolean {
   const dosyalar = vt().prepare('SELECT e.dosya FROM ekler e JOIN iletiler i ON i.id = e.ileti_id WHERE i.hesap_id = ?').all(id).map((r) => String(r.dosya));
   const silindi = islem(() => {
@@ -458,11 +461,11 @@ export function senkronSonucuYaz(id: number, hata: string | null) {
   else vt().prepare('UPDATE hesaplar SET son_senkron = ?, son_hata = NULL WHERE id = ?').run(simdi(), id);
 }
 
-// â”€â”€ Ek dosyalarÄ± â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Ek dosyaları ─────────────────────────────────────────────
 
 const DOSYA_ADI = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 
-/** Diskteki ek yolunu gÃ¼venle Ã§Ã¶zer; data/posta/ekler dÄ±ÅŸÄ±na Ã§Ä±kan ya da bizim Ã¼retmediÄŸimiz ad reddedilir. */
+/** Diskteki ek yolunu güvenle çözer; data/posta/ekler dışına çıkan ya da bizim üretmediğimiz ad reddedilir. */
 export function ekYolu(dosya: string): string | null {
   if (!DOSYA_ADI.test(dosya)) return null;
   const kok = path.resolve(eklerDizini());
@@ -476,7 +479,7 @@ export function ekDosyasiniSil(dosya: string) {
   if (yol) { try { fs.rmSync(yol, { force: true }); } catch { /* yok say */ } }
 }
 
-// â”€â”€ Ä°letiler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── İletiler ─────────────────────────────────────────────────
 
 export interface IletiYazimi {
   hesapId: number;
@@ -505,8 +508,8 @@ export interface IletiYazimi {
 export interface EkYazimi { ad: string; tur: string | null; boyut: number; dosya: string; cid: string | null; satirIci: boolean }
 
 /**
- * Ä°letiyi ve eklerini tek iÅŸlemde yazar. AynÄ± (hesap, Message-ID) zaten varsa (baÅŸka sÃ¼reÃ§ az Ã¶nce yazdÄ±ysa da) null dÃ¶ner.
- * Ek dosyalarÄ± Ã§aÄŸÄ±ran tarafÄ±ndan Ã¶nceden diske yazÄ±lmÄ±ÅŸ olmalÄ±dÄ±r; null dÃ¶nerse Ã§aÄŸÄ±ran onlarÄ± siler.
+ * İletiyi ve eklerini tek işlemde yazar. Aynı (hesap, Message-ID) zaten varsa (başka süreç az önce yazdıysa da) null döner.
+ * Ek dosyaları çağıran tarafından önceden diske yazılmış olmalıdır; null dönerse çağıran onları siler.
  */
 export function iletiEkle(i: IletiYazimi, ekler: EkYazimi[]): number | null {
   return islem(() => {
@@ -525,7 +528,7 @@ export function iletiEkle(i: IletiYazimi, ekler: EkYazimi[]): number | null {
   });
 }
 
-/** Verilen Message-ID'lerden bu hesapta kayÄ±tlÄ± olanlar (id + okundu). */
+/** Verilen Message-ID'lerden bu hesapta kayıtlı olanlar (id + okundu). */
 export function kayitliMidler(hesapId: number, midler: string[]): Map<string, { id: number; okundu: boolean }> {
   const out = new Map<string, { id: number; okundu: boolean }>();
   for (let i = 0; i < midler.length; i += 400) {
@@ -536,7 +539,7 @@ export function kayitliMidler(hesapId: number, midler: string[]): Map<string, { 
   return out;
 }
 
-/** KalÄ±cÄ± silinmiÅŸ (mezar taÅŸÄ±) Message-ID'ler. */
+/** Kalıcı silinmiş (mezar taşı) Message-ID'ler. */
 export function silinmisMidler(hesapId: number, midler: string[]): Set<string> {
   const out = new Set<string>();
   for (let i = 0; i < midler.length; i += 400) {
@@ -574,7 +577,7 @@ const KLASOR_KOSULU: Record<PostaKlasor, string> = {
 };
 export const KLASORLER = Object.keys(KLASOR_KOSULU) as PostaKlasor[];
 
-/** LIKE desenindeki Ã¶zel karakterleri kaÃ§Ä±ÅŸlar (ESCAPE '\'). */
+/** LIKE desenindeki özel karakterleri kaçışlar (ESCAPE '\'). */
 export function likeKacis(q: string): string {
   return q.replace(/[\\%_]/g, (c) => `\\${c}`);
 }
@@ -649,7 +652,7 @@ export function iletiListesi(o: {
   return { iletiler: rows.map((r) => ozetSatiri(r as Record<string, unknown>)), toplam };
 }
 
-/** Gelen kutusu kategori sayaÃ§larÄ± (seÃ§ili hesap veya marka grubu varsa ona gÃ¶re). */
+/** Gelen kutusu kategori sayaçları (seçili hesap veya marka grubu varsa ona göre). */
 export function kategoriSayaclari(hesapId?: number | null, hesapIdler?: number[] | null): Record<PostaKategoriFiltre, KategoriSayac> {
   const sonuc = Object.fromEntries(KATEGORI_FILTRELERI.map((k) => [k, { toplam: 0, okunmamis: 0 }])) as Record<PostaKategoriFiltre, KategoriSayac>;
   let where = 'gelen = 1 AND arsiv = 0 AND cop = 0';
@@ -681,9 +684,9 @@ export function kategoriSayaclari(hesapId?: number | null, hesapIdler?: number[]
   return sonuc;
 }
 
-// â”€â”€ Kategori KurallarÄ± & Tasnif â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Kategori Kuralları & Tasnif ──────────────────────────────
 
-/** Kendi hesaplarÄ±mÄ±zÄ±n alan adlarÄ± (genel saÄŸlayÄ±cÄ±lar hariÃ§). */
+/** Kendi hesaplarımızın alan adları (genel sağlayıcılar hariç). */
 export function kendiAlanAdlari(): string[] {
   const rows = vt().prepare('SELECT email FROM hesaplar').all();
   const genel = new Set(['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'yandex.com', 'icloud.com']);
@@ -711,7 +714,7 @@ function metaCoz(ham: unknown): BaslikMeta | null {
   try { return JSON.parse(ham) as BaslikMeta; } catch { return null; }
 }
 
-/** HenÃ¼z kategori atanmamÄ±ÅŸ gelen iletileri otomatik sÄ±nÄ±flar. */
+/** Henüz kategori atanmamış gelen iletileri otomatik sınıflar. */
 export function kategorisizleriSinifla(): number {
   const d = vt();
   const rows = d.prepare('SELECT id, kimden_ad, kimden_adres, konu, onizleme, metin, baslik_meta FROM iletiler WHERE gelen = 1 AND kategori IS NULL LIMIT 5000').all();
@@ -738,7 +741,7 @@ export function kategorisizleriSinifla(): number {
   });
 }
 
-/** Elle deÄŸiÅŸtirilmemiÅŸ tÃ¼m gelen iletileri kurallar + sezgi ile yeniden tasnif eder. */
+/** Elle değiştirilmemiş tüm gelen iletileri kurallar + sezgi ile yeniden tasnif eder. */
 export function yenidenSinifla(): { taranan: number; degisen: number } {
   const d = vt();
   const rows = d.prepare("SELECT id, kimden_ad, kimden_adres, konu, onizleme, metin, baslik_meta, kategori, kategori_kaynak FROM iletiler WHERE gelen = 1 AND (kategori_kaynak IS NULL OR kategori_kaynak <> 'ELLE')").all();
@@ -767,11 +770,11 @@ export function yenidenSinifla(): { taranan: number; degisen: number } {
   return { taranan: rows.length, degisen };
 }
 
-/** GÃ¶nderici veya @alan kuralÄ± ekler/gÃ¼nceller ve mevcut (elle deÄŸiÅŸmemiÅŸ) iletilere uygular. */
+/** Gönderici veya @alan kuralı ekler/günceller ve mevcut (elle değişmemiş) iletilere uygular. */
 export function kuralEkle(hamGonderen: string, kategori: PostaKategori): { kural: KategoriKurali; uygulanan: number } {
   const temiz = hamGonderen.trim().toLowerCase();
   const gonderen = temiz.startsWith('@') ? `@${temiz.slice(1).replace(/^@+/, '')}` : yalinEposta(temiz);
-  if (!gonderen || !gonderen.includes('@') || gonderen.length > 200) throw new Error('GeÃ§erli bir e-posta adresi veya @alan.adi girin.');
+  if (!gonderen || !gonderen.includes('@') || gonderen.length > 200) throw new Error('Geçerli bir e-posta adresi veya @alan.adi girin.');
   const now = simdi();
   const d = vt();
   islem(() => {
@@ -795,7 +798,7 @@ export function kuralSil(id: number): boolean {
   return false;
 }
 
-/** Tek iletinin kategorisini deÄŸiÅŸtirir (null = otomatiÄŸe dÃ¶n); istenirse gÃ¶nderici kuralÄ± ekler. */
+/** Tek iletinin kategorisini değiştirir (null = otomatiğe dön); istenirse gönderici kuralı ekler. */
 export function iletiKategoriGuncelle(
   id: number,
   kategori: PostaKategori | null,
@@ -834,7 +837,7 @@ export function iletiKategoriGuncelle(
   return { kategori, kategoriKaynak: 'ELLE', kural: kuralSonuc };
 }
 
-/** Toplu kategori atamasÄ± (ELLE). */
+/** Toplu kategori ataması (ELLE). */
 export function topluKategoriGuncelle(idler: number[], kategori: PostaKategori): number {
   if (!idler.length) return 0;
   const yer = idler.map(() => '?').join(',');
@@ -842,7 +845,7 @@ export function topluKategoriGuncelle(idler: number[], kategori: PostaKategori):
   return Number(r.changes);
 }
 
-// â”€â”€ Ã–zel E-Posta ÅablonlarÄ± â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Özel E-Posta Şablonları ──────────────────────────────────
 
 function gecerliTema(t: unknown): PostaTasarimTema {
   return t === 'kurumsal' || t === 'koyu' || t === 'minimal' || t === 'yanit' || t === 'duz' ? t : 'kurumsal';
@@ -853,7 +856,7 @@ export function ozelSablonlar(): PostaSablon[] {
   return rows.map((r) => ({
     id: String(sayi(r.id)),
     ad: String(r.ad),
-    kategori: String(r.kategori || 'Ã–zel'),
+    kategori: String(r.kategori || 'Özel'),
     tema: gecerliTema(r.tema),
     ustEtiket: metinYaDaNull(r.ust_etiket),
     konu: String(r.konu || ''),
@@ -875,8 +878,8 @@ export function sablonEkle(g: {
   butonUrl?: string | null;
 }): PostaSablon {
   const ad = g.ad.trim().slice(0, 120);
-  if (!ad) throw new Error('Åablon adÄ± gerekli.');
-  const kategori = (g.kategori || 'Ã–zel').trim().slice(0, 40) || 'Ã–zel';
+  if (!ad) throw new Error('Şablon adı gerekli.');
+  const kategori = (g.kategori || 'Özel').trim().slice(0, 40) || 'Özel';
   const tema = gecerliTema(g.tema);
   const ustEtiket = (g.ustEtiket || '').trim().slice(0, 60) || null;
   const konu = (g.konu || '').trim().slice(0, 500);
@@ -907,7 +910,7 @@ export function sablonSil(id: number): boolean {
   return Number(r.changes) > 0;
 }
 
-// â”€â”€ HatÄ±rlatma, Abonelikten Ã‡Ä±kÄ±ÅŸ, KonuÅŸma Zinciri & ZamanlÄ± GÃ¶nderim â”€â”€
+// ── Hatırlatma, Abonelikten Çıkış, Konuşma Zinciri & Zamanlı Gönderim ──
 
 export function hatirlatmaGuncelle(idler: number[], zaman: string | null): number {
   if (!idler.length) return 0;
@@ -916,7 +919,7 @@ export function hatirlatmaGuncelle(idler: number[], zaman: string | null): numbe
   return Number(r.changes);
 }
 
-/** List-Unsubscribe baÅŸlÄ±ÄŸÄ±ndan gÃ¼venli https:// veya mailto: baÄŸlantÄ±sÄ± ayÄ±klar. */
+/** List-Unsubscribe başlığından güvenli https:// veya mailto: bağlantısı ayıklar. */
 export function abonelikCikisUrlBul(iletiId: number): string | null {
   const r = vt().prepare('SELECT baslik_meta FROM iletiler WHERE id = ?').get(iletiId) as Record<string, unknown> | undefined;
   const meta = metaCoz(r?.baslik_meta);
@@ -927,12 +930,12 @@ export function abonelikCikisUrlBul(iletiId: number): string | null {
   return mailtoEsles ? mailtoEsles[1] : null;
 }
 
-const ZINCIR_ONEK_RX = /^\s*((re|ynt|yan[Ä±i]t|fw|fwd|ilt|aw|sv)\s*:\s*)+/i;
+const ZINCIR_ONEK_RX = /^\s*((re|ynt|yan[ıi]t|fw|fwd|ilt|aw|sv)\s*:\s*)+/i;
 function zincirKonuNorm(konu: string): string {
   return konu.replace(ZINCIR_ONEK_RX, '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
 }
 
-/** AynÄ± konuÅŸma zincirindeki diÄŸer iletileri dÃ¶ndÃ¼rÃ¼r (Message-ID/In-Reply-To veya ortak konu). */
+/** Aynı konuşma zincirindeki diğer iletileri döndürür (Message-ID/In-Reply-To veya ortak konu). */
 export function konusmaZinciri(ileti: IletiKaydi): IletiOzet[] {
   const temel = zincirKonuNorm(ileti.konu);
   const adaylar = vt()
@@ -1087,7 +1090,7 @@ export function aiAnalizKaydet(id: number, analiz: IletiAiAnaliz): void {
   vt().prepare('UPDATE iletiler SET ai_analiz = ? WHERE id = ?').run(JSON.stringify(analiz), id);
 }
 
-/** HenÃ¼z AI analizi yapÄ±lmamÄ±ÅŸ son okunmamÄ±ÅŸ Ã¶nemli gelen iletileri dÃ¶ner (toplu tarama iÃ§in). */
+/** Henüz AI analizi yapılmamış son okunmamış önemli gelen iletileri döner (toplu tarama için). */
 export function analizBekleyenIletiler(limit = 8): IletiKaydi[] {
   const rows = vt()
     .prepare(
@@ -1116,7 +1119,7 @@ export function analizBekleyenIletiler(limit = 8): IletiKaydi[] {
   }));
 }
 
-// â”€â”€ Posta GÃ¶revler Merkezi â”€â”€
+// ── Posta Görevler Merkezi ──
 
 function gorevSatiri(r: Record<string, unknown>): PostaGorev {
   return {
@@ -1149,7 +1152,7 @@ export function gorevEkle(g: {
   sonTarih?: string | null;
 }): PostaGorev {
   const baslik = g.baslik.trim().slice(0, 240);
-  if (!baslik) throw new Error('GÃ¶rev baÅŸlÄ±ÄŸÄ± gerekli.');
+  if (!baslik) throw new Error('Görev başlığı gerekli.');
   const res = vt()
     .prepare('INSERT INTO posta_gorevler (ileti_id, hesap_id, baslik, notlar, oncelik, son_tarih, tamamlandi, olusturma) VALUES (?, ?, ?, ?, ?, ?, 0, ?)')
     .run(
@@ -1198,7 +1201,7 @@ export function ozelNotGuncelle(id: number, not: string | null): string | null {
   return temiz;
 }
 
-/** 22 hesaptaki tÃ¼m dosya eklerini (satÄ±r iÃ§i logolar hariÃ§) belgeler galerisi iÃ§in listeler. */
+/** 22 hesaptaki tüm dosya eklerini (satır içi logolar hariç) belgeler galerisi için listeler. */
 export function eklerMerkezi(o: { hesapId?: number | null; tur?: string | null; q?: string | null; limit?: number } = {}): EkMerkeziOgesi[] {
   const kosul: string[] = ['e.satir_ici = 0', 'i.cop = 0'];
   const params: SQLInputValue[] = [];
@@ -1246,7 +1249,7 @@ export function eklerMerkezi(o: { hesapId?: number | null; tur?: string | null; 
 }
 
 /**
- * GÃ¶nderilmiÅŸ olup son 30 gÃ¼n iÃ§inde (en az `gunEsik` gÃ¼n Ã¶nce) gÃ¶nderilen ve karÅŸÄ± taraftan henÃ¼z yanÄ±t gelmemiÅŸ iletiler.
+ * Gönderilmiş olup son 30 gün içinde (en az `gunEsik` gün önce) gönderilen ve karşı taraftan henüz yanıt gelmemiş iletiler.
  */
 export function cevapBekleyenler(gunEsik = 2): CevapBekleyenOge[] {
   const simdiMs = Date.now();
@@ -1303,7 +1306,7 @@ export function cevapBekleyenler(gunEsik = 2): CevapBekleyenOge[] {
   return sonuc;
 }
 
-/** Sabah 09:00 brifing bildirimi iÃ§in Ã¶zet sayÄ±larÄ± hesaplar. */
+/** Sabah 09:00 brifing bildirimi için özet sayıları hesaplar. */
 export function sabahBrifingOzeti(): {
   okunmamisOnemli: number;
   vipOkunmamis: number;
@@ -1357,17 +1360,17 @@ export function ekKaydi(id: number): EkKaydi | null {
   return r ? ekSatiri(r as Record<string, unknown>) : null;
 }
 
-/** Yerel bayrak gÃ¼ncellemesi. Etkilenen satÄ±r sayÄ±sÄ±nÄ± dÃ¶ner. */
+/** Yerel bayrak güncellemesi. Etkilenen satır sayısını döner. */
 export function bayrakGuncelle(idler: number[], kolon: 'okundu' | 'yildizli' | 'arsiv' | 'cop', deger: boolean, ek?: { yalnizCop?: boolean; copKaldir?: boolean }): number {
   if (!idler.length) return 0;
   const yer = idler.map(() => '?').join(',');
-  // kolon adÄ± yukarÄ±daki sabit kÃ¼meden gelir (kullanÄ±cÄ± girdisi deÄŸil)
+  // kolon adı yukarıdaki sabit kümeden gelir (kullanıcı girdisi değil)
   const ekKosul = ek?.yalnizCop ? ' AND cop = 1' : '';
   const r = vt().prepare(`UPDATE iletiler SET ${kolon} = ?${ek?.copKaldir ? ', arsiv = 0' : ''} WHERE id IN (${yer})${ekKosul}`).run(deger ? 1 : 0, ...idler);
   return Number(r.changes);
 }
 
-/** Okundu/okunmadÄ± deÄŸiÅŸen iletilerin (hesap, Message-ID) bilgisi â€” sunucuya \Seen yazmak iÃ§in. */
+/** Okundu/okunmadı değişen iletilerin (hesap, Message-ID) bilgisi — sunucuya \Seen yazmak için. */
 export function iletiKimlikleri(idler: number[]): Array<{ id: number; hesapId: number; messageId: string; gelen: boolean }> {
   if (!idler.length) return [];
   return vt().prepare(`SELECT id, hesap_id, message_id, gelen FROM iletiler WHERE id IN (${idler.map(() => '?').join(',')})`).all(...idler)
@@ -1375,8 +1378,8 @@ export function iletiKimlikleri(idler: number[]): Array<{ id: number; hesapId: n
 }
 
 /**
- * YalnÄ±z Ã§Ã¶pteki iletileri yerelden kalÄ±cÄ± siler; ek dosyalarÄ±nÄ± kaldÄ±rÄ±r ve mezar taÅŸÄ± yazar
- * (senkron aynÄ± iletiyi sunucudan yeniden iÃ§e almasÄ±n). Sunucudaki kopyaya dokunulmaz.
+ * Yalnız çöpteki iletileri yerelden kalıcı siler; ek dosyalarını kaldırır ve mezar taşı yazar
+ * (senkron aynı iletiyi sunucudan yeniden içe almasın). Sunucudaki kopyaya dokunulmaz.
  */
 export function kaliciSil(idler: number[]): number {
   if (!idler.length) return 0;
@@ -1424,7 +1427,7 @@ export function sunucuSilmeTamam(hesapId: number, midler: string[]) {
   islem(() => { for (const m of midler) s.run(hesapId, m); });
 }
 
-// â”€â”€ Ä°letiÅŸim & Rehber KÃ¼tÃ¼phanesi â”€â”€
+// ── İletişim & Rehber Kütüphanesi ──
 
 const OTOMATIK_ADRES =
   /(?:no[-_.]?reply|noreply|donotreply|mailer-daemon|postmaster|bounce|newsletter|notifications?|alerts?|updates?|billing@|support@|automated|robot|daemon|calendar-notification|accounts\.google)/i;
@@ -1438,7 +1441,7 @@ function rehberSatir(r: Record<string, unknown>, istatistik?: Map<string, { sayi
     email,
     sirket: r.sirket ? String(r.sirket) : null,
     telefon: r.telefon ? String(r.telefon) : null,
-    grup: String(r.grup || 'MÃ¼ÅŸteri'),
+    grup: String(r.grup || 'Müşteri'),
     vip: sayi(r.vip) === 1,
     site: r.site ? String(r.site) : null,
     notlar: r.notlar ? String(r.notlar) : null,
@@ -1448,7 +1451,7 @@ function rehberSatir(r: Record<string, unknown>, istatistik?: Map<string, { sayi
   };
 }
 
-/** KayÄ±tlÄ± rehber kiÅŸilerini (VIP Ã¼stte, alfabetik) ve her biri iÃ§in yazÄ±ÅŸma istatistiÄŸini dÃ¶ner. */
+/** Kayıtlı rehber kişilerini (VIP üstte, alfabetik) ve her biri için yazışma istatistiğini döner. */
 export function rehberKisileri(): RehberKisi[] {
   const d = vt();
   const rows = d
@@ -1468,11 +1471,11 @@ export function rehberKisileri(): RehberKisi[] {
 
 export function rehberEkle(g: RehberKisiGirdisi): RehberKisi {
   const email = g.email.trim().toLowerCase().slice(0, 254);
-  if (!email || !email.includes('@')) throw new Error('GeÃ§erli bir e-posta adresi girin.');
+  if (!email || !email.includes('@')) throw new Error('Geçerli bir e-posta adresi girin.');
   const ad = (g.ad || '').trim().slice(0, 120) || email.split('@')[0];
   const sirket = (g.sirket || '').trim().slice(0, 120) || null;
   const telefon = (g.telefon || '').trim().slice(0, 40) || null;
-  const grup = (g.grup || 'MÃ¼ÅŸteri').trim().slice(0, 40) || 'MÃ¼ÅŸteri';
+  const grup = (g.grup || 'Müşteri').trim().slice(0, 40) || 'Müşteri';
   const vip = g.vip ? 1 : 0;
   const site = (g.site || '').trim().slice(0, 120) || null;
   const notlar = (g.notlar || '').trim().slice(0, 2000) || null;
@@ -1502,7 +1505,7 @@ export function rehberGuncelle(id: number, g: Partial<RehberKisiGirdisi>): Rehbe
   const email = typeof g.email === 'string' && g.email.trim() ? g.email.trim().toLowerCase().slice(0, 254) : String(mevcut.email);
   const sirket = g.sirket !== undefined ? ((g.sirket || '').trim().slice(0, 120) || null) : (mevcut.sirket ? String(mevcut.sirket) : null);
   const telefon = g.telefon !== undefined ? ((g.telefon || '').trim().slice(0, 40) || null) : (mevcut.telefon ? String(mevcut.telefon) : null);
-  const grup = typeof g.grup === 'string' && g.grup.trim() ? g.grup.trim().slice(0, 40) : String(mevcut.grup || 'MÃ¼ÅŸteri');
+  const grup = typeof g.grup === 'string' && g.grup.trim() ? g.grup.trim().slice(0, 40) : String(mevcut.grup || 'Müşteri');
   const vip = g.vip !== undefined ? (g.vip ? 1 : 0) : sayi(mevcut.vip);
   const site = g.site !== undefined ? ((g.site || '').trim().slice(0, 120) || null) : (mevcut.site ? String(mevcut.site) : null);
   const notlar = g.notlar !== undefined ? ((g.notlar || '').trim().slice(0, 2000) || null) : (mevcut.notlar ? String(mevcut.notlar) : null);
@@ -1518,8 +1521,8 @@ export function rehberSil(id: number): boolean {
 }
 
 /**
- * Ä°letilerden Ã¶nemli gerÃ§ek kiÅŸileri (yÄ±ldÄ±zlÄ±, MÃ¼ÅŸteri/Ä°ÅŸ/Finans veya sÄ±k yazÄ±ÅŸÄ±lan) otomatik keÅŸfeder.
- * Otomatik/noreply adresleri, kendi hesaplarÄ±mÄ±zÄ± ve rehberde zaten kayÄ±tlÄ± olanlarÄ± eler.
+ * İletilerden önemli gerçek kişileri (yıldızlı, Müşteri/İş/Finans veya sık yazışılan) otomatik keşfeder.
+ * Otomatik/noreply adresleri, kendi hesaplarımızı ve rehberde zaten kayıtlı olanları eler.
  */
 export function rehberOnerileri(limit = 40): RehberOneri[] {
   const d = vt();
@@ -1573,9 +1576,9 @@ export function rehberOnerileri(limit = 40): RehberOneri[] {
   return sonuc;
 }
 
-// â”€â”€ GÃ¼nlÃ¼k AI Brifing, GÃ¶nderen Temizleyici & BaÄŸlam KartÄ± â”€â”€
+// ── Günlük AI Brifing, Gönderen Temizleyici & Bağlam Kartı ──
 
-/** Son 48 saatteki (yoksa en son) okunmamÄ±ÅŸ Ã¶nemli gelen iletileri dÃ¶ner. */
+/** Son 48 saatteki (yoksa en son) okunmamış önemli gelen iletileri döner. */
 export function brifingIletileri(limit = 15): IletiOzet[] {
   const d = vt();
   const sinir = new Date(Date.now() - 48 * 3_600_000).toISOString();
@@ -1609,7 +1612,7 @@ export interface TemizlikGonderen {
   kategori: PostaKategori | null;
 }
 
-/** Gelen kutusunda en Ã§ok ileti biriktiren gÃ¶nderenleri listeler (Temizlik Merkezi). */
+/** Gelen kutusunda en çok ileti biriktiren gönderenleri listeler (Temizlik Merkezi). */
 export function temizlikGonderenleri(o: {
   hesapId?: number | null;
   hesapIdler?: number[] | null;
@@ -1654,7 +1657,7 @@ export function temizlikGonderenleri(o: {
   });
 }
 
-/** Belirli bir gÃ¶ndericiden gelen tÃ¼m gelen kutusu iletilerine toplu temizlik uygular. */
+/** Belirli bir göndericiden gelen tüm gelen kutusu iletilerine toplu temizlik uygular. */
 export function gonderenTemizle(o: {
   adres: string;
   islem: 'arsivle' | 'cope-at' | 'okundu' | 'onemsiz-kural';
@@ -1694,7 +1697,7 @@ export function gonderenTemizle(o: {
   return { etkilenen };
 }
 
-/** Belirli bir e-posta adresiyle olan son yazÄ±ÅŸmalar, paylaÅŸÄ±lan ekler ve aÃ§Ä±k gÃ¶revler (Mini CRM). */
+/** Belirli bir e-posta adresiyle olan son yazışmalar, paylaşılan ekler ve açık görevler (Mini CRM). */
 export function gonderenBaglami(adresHam: string): {
   adres: string;
   toplamIleti: number;
@@ -1720,7 +1723,7 @@ export function gonderenBaglami(adresHam: string): {
 
   const ekRows = d
     .prepare(
-      `SELECT e.id, e.ileti_id, e.dosya_ad, e.icerik_turu, e.boyut, i.tarih
+      `SELECT e.id, e.ileti_id, e.ad AS dosya_ad, e.tur AS icerik_turu, e.boyut, i.tarih
        FROM ekler e
        JOIN iletiler i ON i.id = e.ileti_id
        WHERE i.cop = 0 AND e.satir_ici = 0 AND (LOWER(i.kimden_adres) = ? OR LOWER(i.kime) LIKE ? ESCAPE '\\')
@@ -1997,7 +2000,7 @@ export function faturaOzeti(ay?: string | null): {
   if (idler.length) {
     const yer = idler.map(() => '?').join(',');
     const ekRows = d
-      .prepare(`SELECT id, ileti_id, dosya_ad, boyut FROM ekler WHERE satir_ici = 0 AND ileti_id IN (${yer})`)
+      .prepare(`SELECT id, ileti_id, ad AS dosya_ad, boyut FROM ekler WHERE satir_ici = 0 AND ileti_id IN (${yer})`)
       .all(...idler) as Record<string, unknown>[];
     for (const e of ekRows) {
       const iid = sayi(e.ileti_id);

@@ -51,6 +51,7 @@ import {
   yazmaHazirla,
   type TaslakKayit,
   type YazmaBaslangic,
+  type YazmaPaketi,
   type YazmaTuru,
 } from './yardimcilar';
 import { Bekleme, Bildirim, Hosgeldin, Marka, TelefonCubugu, type Duyuru } from './Parcalar';
@@ -125,9 +126,11 @@ export default function PostaUygulama() {
     form: FormData;
     kime: string;
     konu: string;
-    geriTaslak: YazmaBaslangic;
+    paket: YazmaPaketi;
     kalan: number;
   } | null>(null);
+  const [ucustaki, setUcustaki] = useState(0);
+  const [acilmayiBekleyen, setAcilmayiBekleyen] = useState<{ paket: YazmaPaketi; neden: string }[]>([]);
   const [zamanliAcik, setZamanliAcik] = useState(false);
   const [zamanlilar, setZamanlilar] = useState<ZamanliGonderim[]>([]);
   const [seciliId, setSeciliId] = useState<number | null>(null);
@@ -540,13 +543,50 @@ export default function PostaUygulama() {
 
   const gonderildi = useCallback(
     (y: GonderYaniti) => {
-      setYazma(null);
       if (y.durum === 'SIMULATED') duyur('İleti GÖNDERİLMEDİ: gerçek gönderim bu ortamda kapalı. Gönderilenler’e yalnız kayıt olarak eklendi.', 'uyari');
       else duyur('İleti gönderildi.');
       if (klasor === 'gonderilen') void liste.yenile();
       void cevapBekleyenSayisiniYukle();
     },
     [duyur, klasor, liste, cevapBekleyenSayisiniYukle],
+  );
+
+  // Yazma penceresi açık mı: geri açılan ileti, o sırada yazılanın yerine geçmesin
+  const yazmaAcikRef = useRef(false);
+  useEffect(() => {
+    yazmaAcikRef.current = yazma !== null;
+  }, [yazma]);
+
+  /** Geri alınan / gönderilemeyen iletiyi ekleri ve ayarlarıyla açar; başka ileti yazılıyorsa bekletir. */
+  const paketiAc = useCallback((paket: YazmaPaketi, neden: string) => {
+    if (yazmaAcikRef.current) {
+      setAcilmayiBekleyen((l) => [...l, { paket, neden }]);
+      return false;
+    }
+    yazmaAcikRef.current = true;
+    setYazma({ no: Date.now(), b: paket.b, ekler: paket.ekler, taslakId: paket.taslakId });
+    setYazmaKucuk(false);
+    return true;
+  }, []);
+
+  const hemenGonder = useCallback(
+    (g: { form: FormData; paket: YazmaPaketi }) => {
+      setUcustaki((n) => n + 1);
+      postaApi
+        .gonder(g.form)
+        .then((y) => {
+          taslakSil(g.paket.taslakId);
+          setTaslaklar(taslaklariOku());
+          gonderildi(y);
+        })
+        .catch((err) => {
+          const hata = err instanceof Error ? err.message : 'Gönderilemedi.';
+          const acildi = paketiAc(g.paket, 'Gönderilemedi');
+          duyur(`${hata} ${acildi ? 'İleti yeniden açıldı.' : 'İleti bekletiliyor; “Yeniden aç” ile dönebilirsiniz.'}`, 'hata');
+        })
+        .finally(() => setUcustaki((n) => n - 1));
+    },
+    [gonderildi, paketiAc, duyur],
   );
 
   // 8 saniyelik Geri Al (Undo Send) geri sayımı
@@ -556,41 +596,50 @@ export default function PostaUygulama() {
     const t = window.setTimeout(() => {
       if (aktif.kalan <= 1) {
         setBekleyenGonderim(null);
-        postaApi
-          .gonder(aktif.form)
-          .then((y) => gonderildi(y))
-          .catch((err) => {
-            duyur(err instanceof Error ? err.message : 'Gönderilemedi. Taslak yeniden açıldı.', 'hata');
-            setYazma({ no: Date.now(), b: aktif.geriTaslak });
-            setYazmaKucuk(false);
-          });
+        hemenGonder(aktif);
       } else {
         setBekleyenGonderim((cur) => (cur && cur.id === aktif.id ? { ...cur, kalan: cur.kalan - 1 } : cur));
       }
     }, 1000);
     return () => window.clearTimeout(t);
-  }, [bekleyenGonderim, gonderildi, duyur]);
+  }, [bekleyenGonderim, hemenGonder]);
+
+  // Gönderim bitmeden sayfadan çıkılırsa tarayıcı uyarır (yazılanlar taslaklarda da durur)
+  const gonderimSuruyor = bekleyenGonderim !== null || ucustaki > 0 || acilmayiBekleyen.length > 0;
+  useEffect(() => {
+    if (!gonderimSuruyor) return;
+    const uyar = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener('beforeunload', uyar);
+    return () => window.removeEventListener('beforeunload', uyar);
+  }, [gonderimSuruyor]);
 
   const gecikmeliGonderBaslat = useCallback(
-    (form: FormData, ozet: { kime: string; konu: string; geriTaslak: YazmaBaslangic }) => {
-      // Önceki bekleyen varsa hemen gönder
-      if (bekleyenGonderim) {
-        void postaApi.gonder(bekleyenGonderim.form).then(gonderildi).catch(() => undefined);
-      }
+    (form: FormData, ozet: { kime: string; konu: string; paket: YazmaPaketi }) => {
+      // Önceki bekleyen varsa hemen gönderilir; hatası gizlenmez
+      if (bekleyenGonderim) hemenGonder(bekleyenGonderim);
       setYazma(null);
-      setBekleyenGonderim({ id: Date.now(), form, kime: ozet.kime, konu: ozet.konu, geriTaslak: ozet.geriTaslak, kalan: 8 });
+      setBekleyenGonderim({ id: Date.now(), form, ...ozet, kalan: 8 });
     },
-    [bekleyenGonderim, gonderildi],
+    [bekleyenGonderim, hemenGonder],
   );
 
   const gonderimiGeriAl = useCallback(() => {
     if (!bekleyenGonderim) return;
-    const taslak = bekleyenGonderim.geriTaslak;
+    const { paket } = bekleyenGonderim;
     setBekleyenGonderim(null);
-    setYazma({ no: Date.now(), b: taslak });
-    setYazmaKucuk(false);
-    duyur('Gönderim iptal edildi, taslak yeniden açıldı.');
-  }, [bekleyenGonderim, duyur]);
+    duyur(paketiAc(paket, 'Gönderimi iptal edildi') ? 'Gönderim iptal edildi, ileti yeniden açıldı.' : 'Gönderim iptal edildi; ileti bekletiliyor.');
+  }, [bekleyenGonderim, paketiAc, duyur]);
+
+  const bekleyeniAc = () => {
+    const [ilk, ...kalan] = acilmayiBekleyen;
+    if (!ilk) return;
+    if (yazma) {
+      duyur('Önce açık olan iletiyi gönderin ya da kapatın.', 'uyari');
+      return;
+    }
+    setAcilmayiBekleyen(kalan);
+    paketiAc(ilk.paket, ilk.neden);
+  };
 
   const takipYaz = useCallback(
     (oge: CevapBekleyenOge) => {
@@ -1303,7 +1352,10 @@ export default function PostaUygulama() {
           onKucult={() => setYazmaKucuk(true)}
           onAc={() => setYazmaKucuk(false)}
           onKapat={() => setYazma(null)}
-          onGonderildi={gonderildi}
+          onGonderildi={(y) => {
+            setYazma(null);
+            gonderildi(y);
+          }}
           onGecikmeliGonder={gecikmeliGonderBaslat}
           onZamanlandi={zamanlandi}
         />
@@ -1534,6 +1586,7 @@ export default function PostaUygulama() {
                         hesapId: t.hesapId,
                         kime: t.kime,
                         cc: t.cc,
+                        bcc: t.bcc,
                         konu: t.konu,
                         metin: t.metin,
                         kaynakId: null,
@@ -1613,6 +1666,20 @@ export default function PostaUygulama() {
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Geri Al
+            </button>
+          </div>
+        </div>
+      )}
+
+      {acilmayiBekleyen.length > 0 && (
+        <div role="status" className="fixed z-[74] inset-x-4 top-[calc(4.5rem+env(safe-area-inset-top))] flex justify-center pointer-events-none">
+          <div className="pointer-events-auto flex items-center gap-3 max-w-lg pl-4 pr-2 py-2.5 rounded-full bg-amber-50 border border-amber-300 text-amber-950 text-[13px] shadow-lg">
+            <span className="truncate">
+              {acilmayiBekleyen[0].neden}: <b>{acilmayiBekleyen[0].paket.b.konu || '(konusuz)'}</b>
+              {acilmayiBekleyen.length > 1 ? ` (+${acilmayiBekleyen.length - 1})` : ''}
+            </span>
+            <button type="button" onClick={bekleyeniAc} className="shrink-0 h-8 px-3 rounded-full bg-[#1D1D1F] text-white text-[12px] font-bold">
+              Yeniden aç
             </button>
           </div>
         </div>

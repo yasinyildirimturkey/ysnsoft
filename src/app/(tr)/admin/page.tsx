@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type { SeoAuditResult } from '@/app/api/seo-geo/route';
 import { 
   getStoredGeoSettings,
@@ -77,7 +76,6 @@ type AdminMenu = (typeof ADMIN_MENUS)[number];
 const isAdminMenu = (v: string | null): v is AdminMenu => (ADMIN_MENUS as readonly string[]).includes(v ?? '');
 
 export default function AdminDashboardPage() {
-  const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [activeMenu, setMenuState] = useState<AdminMenu>('overview');
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -228,7 +226,7 @@ export default function AdminDashboardPage() {
 
       if (!session.authenticated || !session.user) {
         setIsAuthenticated(false);
-        router.replace('/admin/login');
+        window.location.replace('/admin/login');
         return;
       }
       setIsAuthenticated(true);
@@ -291,7 +289,7 @@ export default function AdminDashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [router]);
+  }, []);
 
   // Site Control Center Handlers
   // Gerçek kontrol: sunucu siteye HTTPS isteği atar (eskiden rastgele "20-45 ms · 200 OK" üretiliyordu)
@@ -531,8 +529,9 @@ export default function AdminDashboardPage() {
     } catch {
       // ağ hatasında da giriş sayfasına dön; çerez süresi dolunca oturum zaten biter
     }
-    setIsAuthenticated(false);
-    router.replace('/admin/login');
+    // Tam sayfa geçişi: sayfa bellekte canlı tutulduğundan (cacheComponents) istemci içi geçişte bir sonraki kullanıcı
+    // öncekinin kayıtlarını görüyordu
+    window.location.replace('/admin/login');
   };
 
   const filteredLeads = leads.filter(l => {

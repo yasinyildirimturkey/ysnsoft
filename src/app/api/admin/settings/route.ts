@@ -1,7 +1,7 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
 import { requireRole } from '@/lib/admin-auth';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 
 /**
  * Şirket / iletişim ayarları (teklif belgesinde kullanılır).
@@ -27,7 +27,7 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
 
 function read(): Settings {
   try {
-    const raw = JSON.parse(fs.readFileSync(FILE, 'utf8')) as Partial<Settings>;
+    const raw = jsonOku<Partial<Settings>>(FILE, {});
     return { ...DEFAULTS, ...Object.fromEntries(FIELDS.filter((k) => typeof raw[k] === 'string').map((k) => [k, raw[k]])) };
   } catch {
     return DEFAULTS;
@@ -48,9 +48,7 @@ export async function PUT(request: Request) {
   const next = { ...read() };
   for (const k of FIELDS) if (typeof body[k] === 'string') next[k] = (body[k] as string).trim().slice(0, 300);
   try {
-    fs.mkdirSync(path.dirname(FILE), { recursive: true });
-    fs.writeFileSync(`${FILE}.tmp`, JSON.stringify(next, null, 2));
-    fs.renameSync(`${FILE}.tmp`, FILE);
+    jsonYaz(FILE, next, { bosluk: 2 });
   } catch {
     return NextResponse.json({ success: false, error: 'Ayarlar kaydedilemedi.' }, { status: 500 });
   }

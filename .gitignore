@@ -70,6 +70,13 @@ next-env.d.ts
 /data/notifications.json
 /data/notif-seen.json
 /data/last-crash.json
+/data/geo-settings.json
+/data/posta-bildirim-ayarlari.json
+/data/posta-otomatik-yanit.json
+/data/posta-otomatik-yanit-log.json
+/data/yedekler/
+/data/*.yedek
+/data/*.bozuk-*
 # Posta Merkezi: iletiler, ekler ve şifreli posta kutusu parolaları yalnız sunucuda
 /data/posta/
 /data/kasa/

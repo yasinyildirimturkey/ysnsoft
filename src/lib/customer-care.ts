@@ -7,9 +7,9 @@
  * data/customer-care.json (deploy paketi ezmez).
  */
 import dns from 'node:dns/promises';
-import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
+import { jsonOku, jsonYaz } from '@/lib/json-depo';
 import tls from 'node:tls';
 import { notify } from '@/lib/notifications';
 import { publicHttpsUrl } from '@/lib/public-host';
@@ -35,15 +35,11 @@ const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'custo
 export const PERIOD_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 function read(): Store {
-  try {
-    const j = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-    return { gbp: j.gbp ?? {}, reports: j.reports ?? {} };
-  } catch { return { gbp: {}, reports: {} }; }
+  const j = jsonOku<Partial<Store> | null>(FILE, {});
+  return { gbp: j?.gbp ?? {}, reports: j?.reports ?? {} };
 }
 function write(s: Store) {
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  fs.writeFileSync(`${FILE}.tmp`, JSON.stringify(s, null, 1));
-  fs.renameSync(`${FILE}.tmp`, FILE);
+  jsonYaz(FILE, s);
 }
 
 export function gbpDone(prospectId: number, period: string): Partial<Record<GbpTask, string>> {

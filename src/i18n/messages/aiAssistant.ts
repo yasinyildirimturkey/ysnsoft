@@ -47,6 +47,8 @@ const tr = {
   errorUnavailable: 'Asistan şu anda yanıt veremiyor. Lütfen biraz sonra tekrar deneyin.',
   errorConnection: 'Bağlantı sırasında bir hata oluştu. Lütfen tekrar deneyiniz.',
   thinking: 'YSNSOFT AI düşünüyor...',
+  privacy: 'Mesajlarınız yanıt için harici bir yapay zekâ hizmetine (Çin) gönderilir. Kişisel veya gizli bilgi yazmayın.',
+  privacyLink: 'Gizlilik metni',
   placeholder: 'Örn: KGLEX UYAP botu ve HaritaPlan nasıl çalışır?...',
   footerNote: 'YSNSOFT Akıllı Çözüm & Mimari Danışmanı',
 };
@@ -97,6 +99,8 @@ const en: Messages = {
   errorUnavailable: 'The assistant cannot respond right now. Please try again shortly.',
   errorConnection: 'A connection error occurred. Please try again.',
   thinking: 'YSNSOFT AI is thinking...',
+  privacy: 'Your messages are sent to an external AI service (China) to generate replies. Do not enter personal or confidential information.',
+  privacyLink: 'Privacy policy',
   placeholder: 'e.g. How do the KGLEX UYAP bot and HaritaPlan work?...',
   footerNote: 'YSNSOFT Smart Solutions & Architecture Advisor',
 };
@@ -145,6 +149,8 @@ const de: Messages = {
   errorUnavailable: 'Der Assistent kann im Moment nicht antworten. Bitte versuchen Sie es in Kürze erneut.',
   errorConnection: 'Bei der Verbindung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
   thinking: 'YSNSOFT AI denkt nach...',
+  privacy: 'Ihre Nachrichten werden zur Beantwortung an einen externen KI-Dienst (China) gesendet. Bitte keine persönlichen oder vertraulichen Angaben eingeben.',
+  privacyLink: 'Datenschutzerklärung',
   placeholder: 'z. B. Wie funktionieren der KGLEX UYAP-Bot und HaritaPlan?...',
   footerNote: 'YSNSOFT – intelligenter Lösungs- & Architekturberater',
 };
@@ -193,6 +199,8 @@ const ru: Messages = {
   errorUnavailable: 'Ассистент сейчас не может ответить. Пожалуйста, повторите попытку чуть позже.',
   errorConnection: 'Произошла ошибка соединения. Пожалуйста, повторите попытку.',
   thinking: 'YSNSOFT AI думает...',
+  privacy: 'Ваши сообщения передаются внешнему ИИ-сервису (Китай) для ответа. Не вводите личные или конфиденциальные сведения.',
+  privacyLink: 'Политика конфиденциальности',
   placeholder: 'Например: как работают бот KGLEX для UYAP и HaritaPlan?...',
   footerNote: 'YSNSOFT — интеллектуальный консультант по решениям и архитектуре',
 };
@@ -241,6 +249,8 @@ const ar: Messages = {
   errorUnavailable: 'يتعذّر على المساعد الرد حاليًا. يُرجى المحاولة مرة أخرى بعد قليل.',
   errorConnection: 'حدث خطأ أثناء الاتصال. يُرجى المحاولة مرة أخرى.',
   thinking: 'YSNSOFT AI يفكّر...',
+  privacy: 'تُرسل رسائلكم إلى خدمة ذكاء اصطناعي خارجية (الصين) لإعداد الرد. لا تكتبوا معلومات شخصية أو سرية.',
+  privacyLink: 'سياسة الخصوصية',
   placeholder: 'مثال: كيف يعمل روبوت UYAP في KGLEX وHaritaPlan؟...',
   footerNote: 'YSNSOFT — مستشار الحلول الذكية والبنية',
 };

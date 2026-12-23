@@ -40,6 +40,9 @@ function zip(files) {
   return Buffer.concat([...local, cd, end]);
 }
 
+const LEGAL_LINKS = '<a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>';
+const hasLegalLinks = (h) => /<a\b[^>]*href="impressum\.html"/i.test(h) && /<a\b[^>]*href="datenschutz\.html"/i.test(h);
+
 /** Taslak HTML'ini yayın sürümüne çevirir; ne yapıldığını ve elde kalan işleri döner. */
 export function toLiveHtml(html, { token, name, phone }) {
   const notes = [];
@@ -63,7 +66,17 @@ export function toLiveHtml(html, { token, name, phone }) {
   h = h.replace(/<div class="panel reveal">\s*<h3>(?:(?!<\/h3>)[\s\S])*?Nachricht schreiben<\/h3>\s*<form class="msg"[\s\S]*?<\/form>\s*<\/div>/i, '');
   h = h.replace(/<p class="demo-note">[\s\S]*?<\/p>/gi, '');
   if (forms) notes.push(`${forms} form çıkarıldı (taslakta çalışmıyordu); yerine ${tel ? 'telefon düğmesi' : 'hiçbir şey'} kondu. Form isteniyorsa nereye gideceği (e-posta / takvim) müşteriyle kararlaştırılmalı.`);
-  h = h.replace('Impressum und Datenschutz folgen in der fertigen Website', '<a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>');
+  h = h.replace('Impressum und Datenschutz folgen in der fertigen Website', LEGAL_LINKS);
+  // Müşteri o satırı değiştirmişse bağlantılar yine de eklenir: Impressum ve Datenschutz her sayfadan erişilebilir olmalı
+  if (!hasLegalLinks(h)) h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<p style="text-align:center;padding:12px;margin:0;font-size:14px">${LEGAL_LINKS}</p>\n</body>`);
+  // Arama açıklaması, sayfada görünen (müşterinin düzelttiği) tanıtım metniyle aynı olsun
+  const lead = h.match(/<p class="lead">([^<]+)<\/p>/i)?.[1]?.replace(/\s+/g, ' ').trim();
+  if (lead) h = h.replace(/<meta name="description" content="[^"]*">/i, () => `<meta name="description" content="${lead.replace(/"/g, '&quot;')}">`);
+  // İç not: ziyaretçiye gösterilmez
+  if (/bitte vor der Veröffentlichung prüfen/i.test(h)) {
+    h = h.replace(/<p class="note">[^<]*bitte vor der Veröffentlichung prüfen\.?<\/p>\s*/gi, '');
+    notes.push('Açılış saatleri OpenStreetMap ya da eski siteden alındı: yayından önce müşteriyle doğrulanmalı.');
+  }
   h = h.replace('Entwurf: YSNSOFT', 'Webdesign: YSNSOFT');
   // Taslaktaki "burada ... olacak" ipuçları yayında görünmez; ilgili iş kontrol listesine yazılır
   if (/<p class="note">Hier stehen in der fertigen Website[^<]*<\/p>/i.test(h)) {
@@ -191,6 +204,8 @@ export function publishPack(db, id, legalIn) {
   const live = toLiveHtml(readFileSync(join(src, 'index.html'), 'utf8'), { token: d.token, name: biz.name, phone: biz.phone });
   const body = live.html.replace(/<style[\s\S]*?<\/style>/gi, '');
   if (/Hier stellen Sie|Kurze Beschreibung|Platzhalter|Hier stehen in der fertigen Website/i.test(body)) problems.push('Sayfada yer tutucu metin var (ör. "Hier stellen Sie…", "Kurze Beschreibung…"): metin düzeltme ile gerçek metin girilmeli.');
+  if (!hasLegalLinks(live.html)) problems.push('Sayfada Impressum / Datenschutz bağlantısı yok; taslağı yeniden üretin.');
+  if (/bitte vor der Veröffentlichung prüfen/i.test(body)) problems.push('Sayfada iç not kaldı ("bitte vor der Veröffentlichung prüfen").');
   if (/class="draft"|demo-note|\(Entwurf\)/i.test(body)) problems.push('Sayfada taslak izi kaldı; taslağı yeniden üretin.');
 
   const address = [biz.address, [biz.postcode, biz.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
