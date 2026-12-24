@@ -5,6 +5,8 @@ REM Rapor: raporlar\<tarih>-ysnsoft[-en|-de].md, gecmis-ysnsoft[-en|-de].csv
 REM izle.mjs, D:\hukuk\kglex\pazarlama\ai-gorunurluk kopyasidir (28.11.2026); sorular: sorular-ysnsoft[-en|-de].json
 cd /d "%~dp0"
 if not exist raporlar mkdir raporlar
-node izle.mjs --proje=ysnsoft >> raporlar\son-calisma.log 2>&1
-node izle.mjs --proje=ysnsoft --dil=en >> raporlar\son-calisma.log 2>&1
-node izle.mjs --proje=ysnsoft --dil=de >> raporlar\son-calisma.log 2>&1
+REM (24.12.2026) Otomatik olcum KAPALI: Gorev Zamanlayici cagirsa da olcmez. Elle olcum: ELLE-OLC.bat
+if /i not "%~1"=="elle" exit /b 0
+node izle.mjs --proje=ysnsoft %SAGLAYICI% >> raporlar\son-calisma.log 2>&1
+node izle.mjs --proje=ysnsoft --dil=en %SAGLAYICI% >> raporlar\son-calisma.log 2>&1
+node izle.mjs --proje=ysnsoft --dil=de %SAGLAYICI% >> raporlar\son-calisma.log 2>&1

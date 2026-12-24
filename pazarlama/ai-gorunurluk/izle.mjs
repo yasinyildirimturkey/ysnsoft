@@ -205,8 +205,12 @@ function cozumle(metin, kaynaklar) {
 
 const secilen = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const istenen = Object.entries(SAGLAYICILAR).filter(([ad]) => !secilen.length || secilen.includes(ad));
-const aktif = istenen.filter(([, s]) => process.env[s.anahtar]);
-const atlanan = istenen.filter(([, s]) => !process.env[s.anahtar]).map(([ad, s]) => `${ad} (${s.anahtar} yok)`);
+// (24.12.2026) Claude OTOMATİK SORULMAZ (web aramalı sorular API kredisinin neredeyse tamamını tüketiyordu); diğerleri haftalık.
+// Elle ölçmek için adını verin: node izle.mjs claude (varsa --proje=… --dil=… --kume=… ile)
+const YALNIZ_ELLE = ['claude'];
+const elleKaldi = secilen.length ? [] : YALNIZ_ELLE;
+const aktif = istenen.filter(([ad, s]) => process.env[s.anahtar] && !elleKaldi.includes(ad));
+const atlanan = istenen.filter(([ad, s]) => !process.env[s.anahtar] || elleKaldi.includes(ad)).map(([ad, s]) => (elleKaldi.includes(ad) ? `${ad} (yalnız elle ölçülür)` : `${ad} (${s.anahtar} yok)`));
 if (!aktif.length) { console.error(`Sorgulanacak sağlayıcı yok. .env dosyasına anahtar ekleyin. Atlanan: ${atlanan.join(', ')}`); process.exit(1); }
 
 // (02.11.2026) Tek çalıştırma kilidi: platform paneli ("Şimdi Ölç"), Pazartesi zamanlayıcısı ve IZLE.bat aynı kilidi görür.
